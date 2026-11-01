@@ -1,0 +1,63 @@
+stt:
+  url: "wss://api.vachana.ai/stt/v3/stream"
+  sample_rate: 8000
+  language_code: "en-IN"
+  vad_threshold: 0.7
+  min_speech_ms: 200
+  min_silence_ms_baseline: 500
+  min_silence_ms_vanistu: 1500
+  frame_bytes: 1024
+  frame_interval_ms: 64
+
+tts:
+  sse_url: "https://api.vachana.ai/api/v1/tts/sse"
+  rest_url: "https://api.vachana.ai/api/v1/tts/inference"
+  ws_url: "wss://api.vachana.ai/api/v1/tts"
+  model: "timbre-v2.5"
+  voice: "Poorvi"
+  language: "hi-en"
+  sample_rate: 8000
+  speed_min: 0.85
+  speed_max: 1.15
+  wps_ref: 2.8
+
+audio:
+  sample_rate: 8000
+  frame_rate_hz: 50
+  hop_length_ms: 20
+  win_length_ms: 40
+  n_mels: 40
+  fmin: 70
+  fmax: 400
+
+stu:
+  L: 150
+  K: 24
+  n_feat: 43
+  d: 24
+  d_hidden: 32
+  n_classes: 4
+
+gatekeeper:
+  prob_end_threshold: 0.8
+  consecutive_end_frames: 3
+  speech_barge_in_threshold: 0.7
+  barge_in_window_ms: 200
+  merge_window_sec: 2.0
+  connectives:
+    - "aur"
+    - "ki"
+    - "ke"
+    - "toh"
+    - "to"
+    - "lekin"
+    - "matlab"
+    - "woh"
+    - "mera"
+    - "meri"
+    - "mere"
+    - "umm"
+    - "uh"
+    - "ya"
+    - "par"
+    - "kyunki"

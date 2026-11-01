@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+
+# Data & checkpoints
+data/
+checkpoints/
+*.wav
+*.mp3
+
+# Logs & temp
+*.log
+.pytest_cache/

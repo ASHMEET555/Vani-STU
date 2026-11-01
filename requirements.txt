@@ -1,0 +1,16 @@
+torch
+torchaudio
+librosa
+soundfile
+numpy
+scipy
+edge-tts
+websockets
+httpx
+fastapi
+uvicorn
+silero-vad
+noisereduce
+pytest
+python-dotenv
+pyyaml
