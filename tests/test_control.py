@@ -1,24 +1,52 @@
-"""Unit tests for text rules and pace computation."""
+"""Unit tests for database-backed text rules and pace computation."""
 
+import tempfile
+from pathlib import Path
+from src.control.lexicon_db import LexiconDatabase
 from src.control.pace import calculate_speech_pace, compute_tts_speed
 from src.control.text_rules import TextRuleGate
 
 
+def test_lexicon_db_crud():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        db_path = Path(tmpdir) / "test_lexicon.db"
+        db = LexiconDatabase(db_path=db_path)
+
+        # Check seeded count
+        tokens = db.get_all_tokens()
+        assert "aur" in tokens
+        assert "lekin" in tokens
+        assert "matlab" in tokens
+
+        # Add custom token
+        db.add_token("phir", category="conjunction", notes="then / next")
+        assert "phir" in db.get_all_tokens()
+
+        # Gate with this db
+        gate = TextRuleGate(db=db)
+        assert gate.is_incomplete("maine bola phir...")
+        assert not gate.is_incomplete("maine bola khatam ho gaya")
+
+        # Remove token
+        db.remove_token("phir")
+        gate.reload()
+        assert not gate.is_incomplete("maine bola phir")
+
+
 def test_text_rule_incomplete():
-    gate = TextRuleGate()
-    assert gate.is_incomplete("Bhaiya mera refund status aur")
-    assert gate.is_incomplete("Maine pay kiya lekin...")
-    assert gate.is_incomplete("Payment ho gaya matlab?")
-    assert not gate.is_incomplete("Mera refund kab aayega?")
-    assert not gate.is_incomplete("Check karke bataiye please.")
+    with tempfile.TemporaryDirectory() as tmpdir:
+        gate = TextRuleGate(db_path=Path(tmpdir) / "test.db")
+        assert gate.is_incomplete("Bhaiya mera refund status aur")
+        assert gate.is_incomplete("Maine pay kiya lekin...")
+        assert gate.is_incomplete("Payment ho gaya matlab?")
+        assert not gate.is_incomplete("Mera refund kab aayega?")
+        assert not gate.is_incomplete("Check karke bataiye please.")
 
 
 def test_pace_computation():
-    # 6 words in 2000 ms = 3.0 wps
     wps = calculate_speech_pace("Bhaiya mera refund status update karo", 2000)
     assert round(wps, 1) == 3.0
 
-    # speed clipped to [0.85, 1.15]
     assert compute_tts_speed(3.0, wps_ref=2.8) == 1.07
     assert compute_tts_speed(6.0, wps_ref=2.8) == 1.15
     assert compute_tts_speed(1.0, wps_ref=2.8) == 0.85
