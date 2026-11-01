@@ -2,6 +2,7 @@
 
 import tempfile
 from pathlib import Path
+from scripts.import_lexicon_from_dataset import import_from_csv_or_txt
 from src.control.lexicon_db import LexiconDatabase
 from src.control.pace import calculate_speech_pace, compute_tts_speed
 from src.control.text_rules import TextRuleGate
@@ -41,6 +42,22 @@ def test_text_rule_incomplete():
         assert gate.is_incomplete("Payment ho gaya matlab?")
         assert not gate.is_incomplete("Mera refund kab aayega?")
         assert not gate.is_incomplete("Check karke bataiye please.")
+
+
+def test_import_from_kaggle_csv():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        db_path = Path(tmpdir) / "test_lexicon.db"
+        csv_path = Path(tmpdir) / "sample_kaggle_stopwords.csv"
+        db = LexiconDatabase(db_path=db_path)
+
+        # Write sample Kaggle style CSV with mix of conjunctions and terminal verbs
+        csv_path.write_text("word\naur\nlekin\nhai\ntha\nkaro\nchunki\n", encoding="utf-8")
+
+        count = import_from_csv_or_txt(csv_path, db=db, column_name="word")
+        # chunki should be added, hai/tha/karo should NOT be classified as incomplete connectives
+        tokens = db.get_all_tokens()
+        assert "chunki" in tokens
+        assert "hai" not in tokens  # terminal copula correctly excluded
 
 
 def test_pace_computation():
