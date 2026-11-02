@@ -1,0 +1,26 @@
+[
+  {
+    "type": "connected",
+    "message": "STT service ready \u2014 VAD service connected",
+    "request_id": "01a19c9a-d53d-75bf-bca4-6de159852264",
+    "config": {
+      "sample_rate": 16000,
+      "chunk_size": 512,
+      "partials_enabled": false,
+      "partial_interval_ms": 450,
+      "partial_max_window_s": 15.0,
+      "language_code": "en-IN",
+      "format": "verbatim"
+    },
+    "timestamp": "2026-11-02T14:12:35.334181+00:00"
+  },
+  {
+    "type": "speech_start",
+    "utterance_id": "u1de33eea",
+    "timestamp": "2026-11-02T14:12:35.826255+00:00"
+  },
+  {
+    "code": null,
+    "reason": null
+  }
+]

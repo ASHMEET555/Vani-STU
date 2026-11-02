@@ -60,7 +60,11 @@ class PrismaSTTStream:
 
     @property
     def is_connected(self) -> bool:
-        return self.ws is not None and not self.ws.closed
+        if self.ws is None:
+            return False
+        if hasattr(self.ws, "state"):
+            return self.ws.state.name == "OPEN"
+        return not getattr(self.ws, "closed", True)
 
     async def connect(self):
         """Establish WebSocket connection with specified telephony headers."""
@@ -86,7 +90,7 @@ class PrismaSTTStream:
         # websockets connect with custom headers
         self.ws = await websockets.connect(
             self.url,
-            extra_headers=headers,
+            additional_headers=headers,
             ping_interval=10,
             ping_timeout=10,
         )
@@ -132,8 +136,11 @@ class PrismaSTTStream:
                 STTEvent(event_type="error", data={"error": str(e)}, wall_clock_time=time.time())
             )
         finally:
+            code = getattr(self.ws, "close_code", None)
+            reason = getattr(self.ws, "close_reason", None)
+            logger.info("WebSocket connection closed. code=%s, reason=%s", code, reason)
             await self._emit_event(
-                STTEvent(event_type="closed", data={}, wall_clock_time=time.time())
+                STTEvent(event_type="closed", data={"code": code, "reason": reason}, wall_clock_time=time.time())
             )
 
     async def send_audio_chunk(self, pcm_bytes: bytes, enforce_realtime_pacing: bool = False):
@@ -142,7 +149,9 @@ class PrismaSTTStream:
         If enforce_realtime_pacing is True, sleep to match 64 ms per frame cadence.
         """
         if not self.is_connected:
-            raise RuntimeError("WebSocket is not connected")
+            code = getattr(self.ws, "close_code", None) if self.ws else None
+            reason = getattr(self.ws, "close_reason", None) if self.ws else None
+            raise RuntimeError(f"WebSocket is not connected (code={code}, reason={reason})")
 
         self._audio_buffer.extend(pcm_bytes)
 
@@ -156,6 +165,8 @@ class PrismaSTTStream:
                 if wait_time > 0:
                     await asyncio.sleep(wait_time)
 
+            if not self.is_connected:
+                break
             await self.ws.send(frame)
             self._last_send_time = time.time()
 
@@ -172,7 +183,6 @@ class PrismaSTTStream:
         """Flush remaining buffer (pad if needed) and cleanly close socket."""
         self._is_running = False
         if self._audio_buffer and self.is_connected:
-            # Pad with zeros to 1024 bytes if there is leftover audio
             pad_len = FRAME_BYTES - len(self._audio_buffer)
             self._audio_buffer.extend(b"\x00" * pad_len)
             try:
@@ -188,6 +198,6 @@ class PrismaSTTStream:
             except asyncio.CancelledError:
                 pass
 
-        if self.ws and not self.ws.closed:
+        if self.ws and self.is_connected:
             await self.ws.close()
             self.ws = None
