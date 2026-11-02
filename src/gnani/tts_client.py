@@ -6,6 +6,7 @@ import logging
 import time
 from typing import AsyncGenerator, Dict, Optional
 import httpx
+from .cache import GnaniApiCache
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +24,7 @@ class TimbreTTSClient:
         default_model: str = "timbre-v2.5",
         default_language: str = "hi-IN",
         sample_rate: int = 8000,
+        enable_cache: bool = True,
     ):
         self.api_key = api_key.strip()
         self.sse_url = sse_url
@@ -32,6 +34,7 @@ class TimbreTTSClient:
         self.default_model = default_model
         self.default_language = default_language
         self.sample_rate = sample_rate
+        self.cache = GnaniApiCache() if enable_cache else None
 
     def _get_headers(self) -> Dict[str, str]:
         return {
@@ -50,14 +53,27 @@ class TimbreTTSClient:
         """
         Stream synthesized speech chunks via SSE.
         Yields raw binary audio chunks as they arrive.
-        Records time to first chunk (TTFB/TTFC).
+        Checks disk cache first to conserve API credits.
         """
+        v = voice or self.default_voice
+        sp = max(0.85, min(1.15, float(speed)))
+
+        # Check cache first
+        if self.cache:
+            cached_audio = self.cache.get_tts_audio(text, v, sp, self.default_model)
+            if cached_audio:
+                # Yield in chunks to preserve streaming semantics without API consumption
+                chunk_size = 1024
+                for i in range(0, len(cached_audio), chunk_size):
+                    yield cached_audio[i : i + chunk_size]
+                return
+
         payload = {
             "text": text,
-            "voice": voice or self.default_voice,
+            "voice": v,
             "model": self.default_model,
             "language": language or self.default_language,
-            "speed": max(0.85, min(1.15, float(speed))),
+            "speed": sp,
             "audio_config": {
                 "sample_rate": sample_rate or self.sample_rate,
                 "container": "wav",
@@ -68,6 +84,7 @@ class TimbreTTSClient:
         first_chunk_received = False
         headers = self._get_headers()
         headers["Accept"] = "text/event-stream"
+        collected_chunks = []
 
         async with httpx.AsyncClient(timeout=30.0) as client:
             async with client.stream(
@@ -93,7 +110,6 @@ class TimbreTTSClient:
                         if not data_str or data_str == "[DONE]":
                             continue
                         try:
-                            # If payload is JSON or base64 audio chunk
                             parsed = json.loads(data_str)
                             import base64
                             audio_b64 = parsed.get("audio") or parsed.get("audio_content")
@@ -102,15 +118,19 @@ class TimbreTTSClient:
                             else:
                                 chunk = b""
                         except Exception:
-                            # Or binary/raw chunk
                             chunk = data_str.encode("utf-8")
 
                         if chunk:
                             if not first_chunk_received:
                                 first_chunk_received = True
                                 ttfc = (time.time() - t_start) * 1000
-                                logger.info("Timbre TTS TTFC (Time to First Chunk): %.2f ms", ttfc)
+                                logger.info("Timbre TTS TTFC: %.2f ms", ttfc)
+                            collected_chunks.append(chunk)
                             yield chunk
+
+        # Cache complete synthesized audio
+        if self.cache and collected_chunks:
+            self.cache.save_tts_audio(text, v, sp, self.default_model, b"".join(collected_chunks))
 
     async def synthesize_rest(
         self,
@@ -123,13 +143,22 @@ class TimbreTTSClient:
         """
         Non-streaming REST synthesis for testing and baseline comparison.
         Returns the complete audio bytes.
+        Checks disk cache first to conserve API credits.
         """
+        v = voice or self.default_voice
+        sp = max(0.85, min(1.15, float(speed)))
+
+        if self.cache:
+            cached_audio = self.cache.get_tts_audio(text, v, sp, self.default_model)
+            if cached_audio:
+                return cached_audio
+
         payload = {
             "text": text,
-            "voice": voice or self.default_voice,
+            "voice": v,
             "model": self.default_model,
             "language": language or self.default_language,
-            "speed": max(0.85, min(1.15, float(speed))),
+            "speed": sp,
             "audio_config": {
                 "sample_rate": sample_rate or self.sample_rate,
                 "container": "wav",
@@ -149,11 +178,15 @@ class TimbreTTSClient:
                 raise RuntimeError(f"Timbre REST error ({resp.status_code}): {resp.text}")
 
             logger.info("Timbre REST synthesis completed in %.2f ms", elapsed_ms)
-            # Check content type; if json, extract base64 audio
             content_type = resp.headers.get("content-type", "")
             if "json" in content_type:
                 data = resp.json()
                 import base64
                 b64 = data.get("audio") or data.get("audio_content") or ""
-                return base64.b64decode(b64)
-            return resp.content
+                audio = base64.b64decode(b64)
+            else:
+                audio = resp.content
+
+            if self.cache and audio:
+                self.cache.save_tts_audio(text, v, sp, self.default_model, audio)
+            return audio
