@@ -6,9 +6,9 @@ __pycache__/
 # Environment secrets
 .env
 
-# Data & checkpoints
-data/
-checkpoints/
+# Data & checkpoints (root data directory only, preserve src/data)
+/data/
+/checkpoints/
 *.wav
 *.mp3
 
