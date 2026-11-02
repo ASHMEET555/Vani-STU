@@ -2,7 +2,7 @@
   {
     "type": "connected",
     "message": "STT service ready \u2014 VAD service connected",
-    "request_id": "01a19c9a-d53d-75bf-bca4-6de159852264",
+    "request_id": "01a19ca2-c019-71d0-b7f7-90355b5d9f37",
     "config": {
       "sample_rate": 16000,
       "chunk_size": 512,
@@ -12,12 +12,12 @@
       "language_code": "en-IN",
       "format": "verbatim"
     },
-    "timestamp": "2026-11-02T14:12:35.334181+00:00"
+    "timestamp": "2026-11-02T14:21:14.254488+00:00"
   },
   {
     "type": "speech_start",
-    "utterance_id": "u1de33eea",
-    "timestamp": "2026-11-02T14:12:35.826255+00:00"
+    "utterance_id": "ue6b2017d",
+    "timestamp": "2026-11-02T14:21:14.693296+00:00"
   },
   {
     "code": null,

@@ -2,7 +2,7 @@
   {
     "type": "connected",
     "message": "STT service ready \u2014 VAD service connected",
-    "request_id": "01a19c9a-fae3-72e2-9546-6106e6545ab6",
+    "request_id": "01a19ca2-e67c-75b4-aabb-8bbed9431773",
     "config": {
       "sample_rate": 16000,
       "chunk_size": 512,
@@ -12,31 +12,31 @@
       "language_code": "en-IN",
       "format": "verbatim"
     },
-    "timestamp": "2026-11-02T14:12:44.970624+00:00"
+    "timestamp": "2026-11-02T14:21:24.027083+00:00"
   },
   {
     "type": "speech_start",
-    "utterance_id": "ueb5a7054",
-    "timestamp": "2026-11-02T14:12:45.269994+00:00"
+    "utterance_id": "ubd2fc26f",
+    "timestamp": "2026-11-02T14:21:24.414767+00:00"
   },
   {
     "type": "transcript",
     "text": "bhaiya mera refund status",
     "audio_duration_ms": 1664.0,
-    "segment_id": "01a19c9a-fae3-72e2-9546-6106e6545ab6-seg-1",
+    "segment_id": "01a19ca2-e67c-75b4-aabb-8bbed9431773-seg-1",
     "segment_index": 1,
-    "utterance_id": "ueb5a7054",
+    "utterance_id": "ubd2fc26f",
     "is_final": true,
-    "latency": 140,
-    "timestamp": "2026-11-02T14:12:47.091324+00:00",
+    "latency": 114,
+    "timestamp": "2026-11-02T14:21:26.185164+00:00",
     "output": {
       "literal": "bhaiya mera refund status"
     }
   },
   {
     "type": "speech_start",
-    "utterance_id": "u63b9c4a8",
-    "timestamp": "2026-11-02T14:12:48.500501+00:00"
+    "utterance_id": "uf4cbd8d9",
+    "timestamp": "2026-11-02T14:21:27.597603+00:00"
   },
   {
     "code": null,

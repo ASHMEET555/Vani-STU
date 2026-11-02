@@ -21,10 +21,10 @@ class TimbreTTSClient:
         ws_url: str = "wss://api.vachana.ai/api/v1/tts",
         default_voice: str = "Poorvi",
         default_model: str = "timbre-v2.5",
-        default_language: str = "hi-en",
+        default_language: str = "hi-IN",
         sample_rate: int = 8000,
     ):
-        self.api_key = api_key
+        self.api_key = api_key.strip()
         self.sse_url = sse_url
         self.rest_url = rest_url
         self.ws_url = ws_url
@@ -37,7 +37,6 @@ class TimbreTTSClient:
         return {
             "Content-Type": "application/json",
             "X-API-Key-ID": self.api_key,
-            "x-api-key-id": self.api_key,
         }
 
     async def stream_audio_sse(
@@ -67,12 +66,14 @@ class TimbreTTSClient:
 
         t_start = time.time()
         first_chunk_received = False
+        headers = self._get_headers()
+        headers["Accept"] = "text/event-stream"
 
         async with httpx.AsyncClient(timeout=30.0) as client:
             async with client.stream(
                 "POST",
                 self.sse_url,
-                headers=self._get_headers(),
+                headers=headers,
                 json=payload,
             ) as response:
                 if response.status_code != 200:

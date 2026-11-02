@@ -15,7 +15,7 @@ tts:
   ws_url: "wss://api.vachana.ai/api/v1/tts"
   model: "timbre-v2.5"
   voice: "Poorvi"
-  language: "hi-en"
+  language: "hi-IN"
   sample_rate: 8000
   speed_min: 0.85
   speed_max: 1.15

@@ -2,7 +2,7 @@
   {
     "type": "connected",
     "message": "STT service ready \u2014 VAD service connected",
-    "request_id": "01a19c9a-aedd-743e-a717-c87f0b556dcc",
+    "request_id": "01a19ca2-995a-7606-b3a9-c3de1431d7c3",
     "config": {
       "sample_rate": 16000,
       "chunk_size": 512,
@@ -12,42 +12,42 @@
       "language_code": "en-IN",
       "format": "verbatim"
     },
-    "timestamp": "2026-11-02T14:12:25.503115+00:00"
+    "timestamp": "2026-11-02T14:21:04.282203+00:00"
   },
   {
     "type": "speech_start",
-    "utterance_id": "uf0810e0e",
-    "timestamp": "2026-11-02T14:12:25.843925+00:00"
+    "utterance_id": "u5c4cfc8c",
+    "timestamp": "2026-11-02T14:21:04.659782+00:00"
   },
   {
     "type": "transcript",
     "text": "bhaiya mera refund status",
     "audio_duration_ms": 2272.0,
-    "segment_id": "01a19c9a-aedd-743e-a717-c87f0b556dcc-seg-1",
+    "segment_id": "01a19ca2-995a-7606-b3a9-c3de1431d7c3-seg-1",
     "segment_index": 1,
-    "utterance_id": "uf0810e0e",
+    "utterance_id": "u5c4cfc8c",
     "is_final": true,
-    "latency": 125,
-    "timestamp": "2026-11-02T14:12:28.382931+00:00",
+    "latency": 143,
+    "timestamp": "2026-11-02T14:21:07.220044+00:00",
     "output": {
       "literal": "bhaiya mera refund status"
     }
   },
   {
     "type": "speech_start",
-    "utterance_id": "uc5efa3c1",
-    "timestamp": "2026-11-02T14:12:29.058842+00:00"
+    "utterance_id": "u6719508a",
+    "timestamp": "2026-11-02T14:21:07.856213+00:00"
   },
   {
     "type": "transcript",
     "text": "abhi tak update nahi hua",
     "audio_duration_ms": 2560.0,
-    "segment_id": "01a19c9a-aedd-743e-a717-c87f0b556dcc-seg-2",
+    "segment_id": "01a19ca2-995a-7606-b3a9-c3de1431d7c3-seg-2",
     "segment_index": 2,
-    "utterance_id": "uc5efa3c1",
+    "utterance_id": "u6719508a",
     "is_final": true,
-    "latency": 112,
-    "timestamp": "2026-11-02T14:12:31.539203+00:00",
+    "latency": 107,
+    "timestamp": "2026-11-02T14:21:10.334589+00:00",
     "output": {
       "literal": "abhi tak update nahi hua"
     }
