@@ -1,17 +1,18 @@
-# Virtual environment
-.venv/
-__pycache__/
-*.pyc
+# # Virtual environment
+# .venv/
+# __pycache__/
+# *.pyc
 
-# Environment secrets
+# # Environment secrets
+
+
+# # Data & checkpoints (root data directory only, preserve src/data)
+# /data/
+# /checkpoints/
+# *.wav
+# *.mp3
+
+# # Logs & temp
+# *.log
+# .pytest_cache/
 .env
-
-# Data & checkpoints (root data directory only, preserve src/data)
-/data/
-/checkpoints/
-*.wav
-*.mp3
-
-# Logs & temp
-*.log
-.pytest_cache/
