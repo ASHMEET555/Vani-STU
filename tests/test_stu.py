@@ -5,7 +5,7 @@ The naive double loop is the oracle for causal_fft_conv.
 
 import torch
 
-from src.model.stu import causal_fft_conv, hankel_filters
+from src.model.stu import VaniSTU, causal_fft_conv, hankel_filters
 
 
 def _hankel_Z(L=150):
@@ -46,3 +46,43 @@ def test_causal_fft_conv_vs_naive_loop_oracle():
                 for tau in range(t + 1):
                     ref[b, t, k] += phi[k, tau] * x[b, t - tau]
     assert torch.allclose(y, ref, atol=1e-5)
+
+
+def test_filter_shape_and_buffer():
+    m = VaniSTU()
+    assert m.s1.phi.shape == (24, 150)
+    assert m.s2.phi.shape == (24, 150)
+    param_names = {n for n, _ in m.named_parameters()}
+    assert not any("phi" in n for n in param_names)
+    assert "s1.phi" in m.state_dict() and "s2.phi" in m.state_dict()
+
+
+def test_causality():
+    torch.manual_seed(0)
+    m = VaniSTU().eval()
+    x = torch.randn(2, 150, 43)
+    t0 = 60
+    x2 = x.clone()
+    x2[:, t0:] = torch.randn(2, 150 - t0, 43) * 5
+    with torch.no_grad():
+        o1, o2 = m(x), m(x2)
+    assert torch.allclose(o1[:, :t0], o2[:, :t0], atol=1e-6)
+
+
+def test_shape_stability_and_param_count():
+    m = VaniSTU()
+    out = m(torch.randn(2, 150, 43))
+    assert out.shape == (2, 150, 4)
+    assert torch.isfinite(out).all()
+    n = sum(p.numel() for p in m.parameters() if p.requires_grad)
+    assert n == 45124, n
+
+
+def test_gradients():
+    m = VaniSTU()
+    out = m(torch.randn(2, 150, 43))
+    out[:, -10:].sum().backward()
+    assert m.s1.W.grad is not None and m.s1.W.grad.abs().sum() > 0
+    assert m.s2.W.grad is not None and m.s2.W.grad.abs().sum() > 0
+    assert m.inp.weight.grad is not None and m.inp.weight.grad.abs().sum() > 0
+    assert m.head.weight.grad is not None and m.head.weight.grad.abs().sum() > 0
