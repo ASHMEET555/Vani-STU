@@ -203,5 +203,53 @@
         }
       }
     }
+  },
+  "benchmark": {
+    "stu_params": 45124,
+    "gru_params": 45394,
+    "filter_buffer_elements": 7200,
+    "stu_median_ms": 1.4319000001705717,
+    "stu_p90_ms": 2.013600002101157,
+    "gru_median_ms": 3.2269999974232633,
+    "gru_p90_ms": 4.228999998304062,
+    "feature_ms_per_20ms_hop_amortised": 0.02009950372174951,
+    "gatekeeper_check_ms": 0.007203599998319987,
+    "t_total_ms": 1.4592031038906412,
+    "source": "scripts/benchmark_stu.py"
+  },
+  "gatekeeper_calibration": {
+    "tau": 0.7,
+    "n_consecutive": 5,
+    "barge_in_threshold": 0.5,
+    "split": "validation only",
+    "validation_premature_900": 0.15789473684210525,
+    "validation_recall_900": 0.7368421052631579,
+    "meets_preregistered_gates": false
+  },
+  "gate_outcome": {
+    "synthetic_test_tau0.8_n3": {
+      "stu": {
+        "premature_commit_rate": 0.2857142857142857,
+        "end_recall": 0.8571428571428571,
+        "end_vs_pause_precision": 0.75,
+        "end_vs_pause_f1": 0.7999999999999999,
+        "n_pause_segments": 14,
+        "n_end_segments": 14
+      },
+      "gru": {
+        "premature_commit_rate": 0.5,
+        "end_recall": 0.9285714285714286,
+        "end_vs_pause_precision": 0.65,
+        "end_vs_pause_f1": 0.7647058823529412,
+        "n_pause_segments": 14,
+        "n_end_segments": 14
+      }
+    },
+    "preregistered_gates": {
+      "premature_commit_rate_900ms": "<=0.05",
+      "end_recall_900ms": ">=0.80"
+    },
+    "verdict": "FAIL",
+    "fallback": "Use STU as noise/barge-in gate with text rules and merge window for pauses (IMPLEMENTATION_PLAN Phase 3 Step 8); do not rely on STU premature-commit decision alone."
   }
 }
