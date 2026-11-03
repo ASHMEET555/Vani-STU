@@ -77,23 +77,172 @@ vanistu/
 
 ---
 
-## Phase 3 — STU model, training, offline evaluation (Day 3) — P0
+## Phase 3: STU model, training, and evaluation (Day 3), P0
 
-1. `model/stu.py`: Hankel filters + `STULayer` + `VaniSTU` (SPEC §7).
-2. `tests/test_stu.py`:
-   - causality: perturb future frames → earlier outputs unchanged;
-   - FFT convolution equals `F.conv1d` reference;
-   - filter shape `(24,150)`, buffer not in `parameters()`.
-3. Train: AdamW, lr 2e-3 cosine, batch 128, ~20–40 epochs, class-weighted CE, loss on last 10 frames. Save best by validation macro-F1 of classes 2 vs 3.
-4. `eval_frames.py`: per-class F1 + confusion matrix on (a) synthetic test, (b) real clips. Plot probabilities over one example clip (reuse in UI/README).
-5. `scripts/benchmark_stu.py`: parameter count; CPU single-thread latency for one 150×43 window (median of 1000 runs, warm-up excluded); feature-extraction time per frame.
-6. **P2 ablation:** parameter-matched GRU or 1D-CNN with identical data/loop. Report the result whichever way it falls.
-7. Tune gatekeeper thresholds on **validation** only (P(END) threshold, consecutive frames, barge-in threshold), then freeze.
+**Scope.** VaniSTU is a two-layer Hankel-filter model with causal FFT convolution, a STU-style simplification. It is not a transformer and not SpectFormer. SpectFormer and Scattering ViT are vision architectures and are out of scope. The STU lineage used is Spectral Filtering (arXiv 1711.00946) for the theory, Spectral SSMs (arXiv 2312.06837) for the layer structure, and Flash STU (arXiv 2409.10489, `hazan-lab/flash-stu`) as a reference only. Do not import Flash STU and do not copy its CUDA or Triton code.
 
-**Gate (end of Day 3):**
-- Synthetic test END-vs-PAUSE F1 ≥ 0.85 and real ≥ 0.70 → proceed.
-- Below: spend ≤ 3 h on (a) more voices/rates, (b) more hard negatives, (c) real-like augmentation. If still below, proceed with the fallback: STU used chiefly as noise/barge-in gate, plus text-rule + merge for pauses. Report honestly.
+### Step 0: Pre-registration (before any training, 30 min)
 
+1. Commit the frozen data and `data/splits.json`. Record the seed.
+2. Add these gate numbers to SPEC §12 and commit them before training starts:
+   - **Premature-commit rate** on validation thinking pauses at the 900 ms silence point: ≤ 5%.
+   - **END recall** on validation at the 900 ms point: ≥ 0.80.
+   - **Reported (not gating alone):** synthetic END-vs-PAUSE F1 ≥ 0.85, real END-vs-PAUSE F1 ≥ 0.70.
+3. Do not edit these after training starts.
+
+### Step 1: `src/model/stu.py`
+
+```python
+import torch, torch.nn as nn, torch.nn.functional as F
+
+def hankel_filters(L: int = 150, K: int = 24) -> torch.Tensor:
+    """Return (K, L) fixed spectral filters, descending eigenvalue order."""
+    i = torch.arange(1, L + 1, dtype=torch.float64)
+    s = i[:, None] + i[None, :]
+    Z = 2.0 / (s**3 - s)                          # symmetric, PSD
+    evals, evecs = torch.linalg.eigh(Z)           # ascending
+    idx = torch.argsort(evals, descending=True)[:K]
+    evals = evals[idx].clamp_min(1e-12)
+    evecs = evecs[:, idx]
+    return (evecs * evals**0.25).T.float()        # (K, L)
+
+def causal_fft_conv(x: torch.Tensor, phi: torch.Tensor) -> torch.Tensor:
+    """x: (B, L, C), phi: (K, L). Returns (B, L, K, C) with
+    y[b,t,k,c] = sum_{tau<=t} phi[k,tau] * x[b,t-tau,c]."""
+    B, L, C = x.shape
+    n = 2 * L                                     # linear, not circular
+    X = torch.fft.rfft(x, n=n, dim=1)             # (B, F, C)
+    P = torch.fft.rfft(phi, n=n, dim=1)           # (K, F)
+    Y = torch.fft.irfft(X[:, None] * P[None, :, :, None], n=n, dim=2)  # (B, K, 2L, C)
+    return Y[:, :, :L].permute(0, 2, 1, 3)        # (B, L, K, C)
+
+class STULayer(nn.Module):
+    def __init__(self, in_dim: int, out_dim: int, K: int = 24, L: int = 150):
+        super().__init__()
+        self.register_buffer("phi", hankel_filters(L, K))   # buffer, not parameter
+        self.W = nn.Parameter(torch.randn(K, in_dim, out_dim) / (K * in_dim) ** 0.5)
+        self.skip = nn.Linear(in_dim, out_dim) if in_dim != out_dim else nn.Identity()
+        self.norm = nn.LayerNorm(out_dim)
+
+    def forward(self, x):
+        y = causal_fft_conv(x, self.phi)                     # (B, L, K, C)
+        z = torch.einsum("blkc,kco->blo", y, self.W)
+        return self.norm(F.gelu(z) + self.skip(x))
+
+class VaniSTU(nn.Module):
+    def __init__(self, in_dim: int = 43, K: int = 24, L: int = 150, n_classes: int = 4):
+        super().__init__()
+        self.inp = nn.Linear(in_dim, 24)
+        self.s1 = STULayer(24, 32, K, L)
+        self.s2 = STULayer(32, 32, K, L)
+        self.head = nn.Linear(32, n_classes)
+
+    def forward(self, x):                                    # (B, L, 43) -> (B, L, 4)
+        return self.head(self.s2(self.s1(self.inp(x))))
+```
+
+Notes:
+- The "24" input width and the "24" filter count are different things. Keep them separate in naming.
+- Expected trainable parameters: inp 1,056 + s1 19,296 + s2 24,640 + head 132 = **45,124**. Quote only the value `benchmark_stu.py` prints.
+
+### Step 2: `tests/test_stu.py`, mandatory
+
+1. **Hankel matrix:** symmetric before truncation; eigenvalues sorted descending and positive after truncation.
+2. **Filter shape and buffer:** `phi.shape == (24, 150)`. `"phi"` is absent from `named_parameters()` and present in `state_dict()`.
+3. **Convolution oracle:** compare `causal_fft_conv` against a naive double loop with L=16, K=4, random inputs, `atol=1e-5`. The loop is the oracle. Add `F.conv1d` only as a secondary check after the loop passes, since flip and padding conventions are easy to get wrong.
+4. **Causality:** for random `t0`, perturb `x[:, t0:]` and assert `out[:, :t0]` is unchanged (`atol=1e-6`).
+5. **Shape and stability:** output `(B, 150, 4)`, no NaN or Inf.
+6. **Gradients:** after one backward pass, `W`, `inp.weight` and `head.weight` have non-zero gradients.
+7. **Eigenvector sign:** eigenvectors have sign ambiguity. Compare against Flash STU's filters, if extracted for cross-checking, using `|phi|` or a fixed sign convention. A sign flip is not a bug.
+
+`pytest tests/test_stu.py -q` must pass before Step 3.
+
+### Step 3: Train (`src/model/train.py`)
+
+- AdamW, lr 2e-3, weight decay 1e-4, cosine schedule over 30 epochs, batch 128, fixed seed.
+- Loss: class-weighted cross-entropy, weights from training frame counts, applied to `logits[:, -10:]` and `labels[:, -10:]`. Defined in `model/losses.py`.
+- Each epoch, on validation only:
+  - **END F1** = F1 of class 3 over frames whose label is 2 or 3.
+  - Premature-commit proxy at 500 ms.
+- **Checkpoint selection:** highest validation END F1. Nothing else.
+- Log train loss, val END F1, and learning rate per epoch to `logs/train_stu.csv`.
+
+### Step 4: GRU baseline (`src/model/gru.py`), P2, run now because it is cheap
+
+- Causal unidirectional GRU, input 43, hidden **H = 102**, linear head to 4.
+- Parameter count: PyTorch GRU = 3·(H·(43+H) + 2H), plus head 4H+4. At H=102 this is 44,982 + 412 = **45,394**, within about 0.6% of the STU's 45,124. Verify by counting in the script. Do not assume.
+- Same data, splits, loop, seed, loss, and checkpoint rule as the STU.
+- Output: `checkpoints/gru_best.pt`, `logs/train_gru.csv`.
+
+### Step 5: Evaluation (`src/model/eval_frames.py`)
+
+- Per-class precision, recall, F1, and confusion matrix on the synthetic test set and on the real clips, reported separately.
+- END-vs-PAUSE metrics at silence durations 300, 500, 700, 900, and 1200 ms, sliced from labels.
+- **Premature-commit rate:** given threshold τ and consecutive-frame count n, a commit is premature if the END decision fires inside a THINKING_PAUSE segment before that pause ends. Rate = premature pauses / total thinking pauses, per silence duration.
+- **END recall at 900 ms:** fraction of true END events where the decision fires within the first 900 ms of silence.
+- Probability timeline for one real clip, saved to `docs/prob_timeline.png`. Reused in the README and UI.
+- Write all numbers to `eval/results/phase3.json`. The README reads from this file.
+
+### Step 6: Benchmark (`scripts/benchmark_stu.py`)
+
+```python
+import time, statistics, torch
+torch.set_num_threads(1)
+model.eval()
+x = torch.randn(1, 150, 43)
+with torch.no_grad():
+    for _ in range(100):                       # warm-up, excluded
+        model(x)
+    ts = []
+    for _ in range(1000):
+        t0 = time.perf_counter(); model(x); ts.append(time.perf_counter() - t0)
+ts_sorted = sorted(ts)
+print("median ms:", statistics.median(ts) * 1e3, "p90 ms:", ts_sorted[900] * 1e3)
+```
+
+Also print:
+- Trainable parameter count for both STU and GRU, and the filter buffer size in elements.
+- Feature-extraction time per 20 ms hop.
+- Controller total: `T_total = T_feature + T_STU + T_gatekeeper`, all on one thread.
+
+Target: finish inside the 20 ms hop. Report the measured number even if it misses.
+
+### Step 7: Gatekeeper calibration (validation only)
+
+- `scripts/tune_gatekeeper.py` grid-searches τ ∈ {0.5, 0.6, 0.7, 0.8, 0.9}, n ∈ {2, 3, 5}, and the barge-in threshold on the horn and agent-speaking validation clips.
+- Select the configuration that meets the pre-registered premature-commit and recall targets. Break ties by lower median latency.
+- Write it to `configs/default.yaml` and freeze. Do not edit after the test run.
+
+### Step 8: The gate (end of Day 3)
+
+- Run each frozen checkpoint once on the synthetic test set and once on the real clips.
+- Apply the pre-registered criteria from Step 0. Do not change them.
+- **Pass:** proceed to Phase 4.
+- **Fail:** spend at most 3 hours on more voices and rates, more hard negatives, and real-like augmentation. Then re-run Steps 3–8 once. If it still fails, use the STU as a noise and barge-in gate, with text rules and a merge window for pauses. Report the outcome honestly in the README.
+
+### Phase 3 exit checklist
+
+- [ ] `pytest tests/test_stu.py tests/test_features_causal.py tests/test_labels.py` passes
+- [ ] Splits file and gate numbers committed before training
+- [ ] Training log exists; best checkpoint chosen by validation END F1 only
+- [ ] `eval/results/phase3.json` has synthetic and real per-class metrics and the per-duration premature-commit table
+- [ ] `docs/prob_timeline.png` generated
+- [ ] `benchmark_stu.py` output: parameters (STU and GRU), buffer size, median and p90 latency, feature time
+- [ ] GRU baseline reported at matched width
+- [ ] Gatekeeper config frozen in `configs/default.yaml`
+- [ ] Gate outcome recorded (pass or fallback), stated honestly
+
+**Agent instruction for Phase 3:** Use `hankel_filters`, `causal_fft_conv`, `STULayer`, and `VaniSTU` exactly as specified in Step 1. Verify the convolution against the loop oracle before any training. Keep all features causal. Checkpoint on validation END F1 only. Do not change pre-registered gates after training starts. Do not tune on test data.
+
+### Phase 3 status — v1 baseline (2026-11-03, branch `phase3/vanistu-stu`)
+
+Implemented and measured. Full handoff: `docs/PHASE3_HANDOFF.md`. Numbers log: `docs/PHASE3_RESULTS.md`, machine results: `eval/results/phase3.json`.
+
+- Steps 0–7 done: gates pre-registered in SPEC §12 before training; STU + GRU trained (seed 42); eval, benchmark, validation-only gatekeeper calibration run.
+- **Gate: FAIL.** Synthetic test premature-commit @900 ms = 0.2857 (gate ≤ 0.05); END recall @900 ms = 0.8571 (gate ≥ 0.80). No validation (τ, n) grid point met both gates. Fallback in force: STU as noise/barge-in gate, text rules + merge window for pauses.
+- Real-clip evaluation **not done**: `data/real/labels.csv` has header only, pending human recording. No real-speech claim is made.
+- Frozen for v1 and not to be edited retroactively: SPEC §12 gate numbers, `configs/default.yaml` (τ=0.7, n=5, barge-in 0.5, validation-calibrated).
+- Next work (real data, by collaborators): record 25–30 real clips per `data/real/README.md`, label `data/real/labels.csv`, re-run `src/model/eval_frames.py` real path, add new results as v2 in `docs/PHASE3_RESULTS.md`. Do not retune on test or real data.
 ---
 
 ## Phase 4 — Gatekeeper, server, UI (Day 4) — P0
