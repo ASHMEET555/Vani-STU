@@ -1,5 +1,8 @@
 """Unit tests for frame-level label construction and stitch boundaries."""
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 from src.data.synthesize import (
@@ -55,3 +58,30 @@ def test_single_clause_label_structure():
     assert np.all(labels[50 : 50 + TRAILING_SPEECH_PAD_FRAMES] == 0)
     # End of turn is 3
     assert np.all(labels[50 + TRAILING_SPEECH_PAD_FRAMES :] == 3)
+
+
+def test_splits_no_sentence_or_voice_leakage():
+    splits_path = Path("data/splits.json")
+    manifest_path = Path("data/augmented_manifest.jsonl")
+    if not splits_path.exists() or not manifest_path.exists():
+        pytest.skip("splits/manifest not generated yet")
+    splits = json.loads(splits_path.read_text(encoding="utf-8"))
+    clips = {
+        c["id"]: c
+        for c in (json.loads(l) for l in manifest_path.read_text(encoding="utf-8").splitlines() if l.strip())
+    }
+    seen_sentences: dict[str, str] = {}
+    seen_voices: dict[str, str] = {}
+    all_ids = []
+    for split in ("train", "val", "test"):
+        for cid in splits[split]:
+            all_ids.append(cid)
+            clip = clips[cid]
+            if clip["type"] == "non_speech" or clip.get("voice") in (None, "none"):
+                continue  # no sentence, no voice; exempt per splits.py
+            sid = clip["id"]  # one synthesized clip per sentence id
+            assert seen_sentences.setdefault(sid, split) == split, f"sentence {sid} in multiple splits"
+            voice = clip["voice"]
+            assert seen_voices.setdefault(voice, split) == split, f"voice {voice} in multiple splits"
+    assert len(all_ids) == len(set(all_ids)), "clip id appears in multiple splits"
+    assert set(all_ids) == set(clips), "splits do not cover exactly the manifest clips"

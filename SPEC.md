@@ -228,6 +228,14 @@ Target thresholds (go/no-go, not claims): STU END-vs-PAUSE frame F1 ≥ 0.85 on 
 - Public repo with README, reproducible training script, and the exact model names used (Prisma v2.5, Timbre v2.5).
 - 60-second demo video + short write-up of how it was built.
 
+### Phase 3 pre-registered gates (frozen before training, seed 42)
+
+- **Premature-commit rate** on validation thinking pauses at the 900 ms silence point: ≤ 5%.
+- **END recall** on validation at the 900 ms point: ≥ 0.80.
+- **Reported (not gating alone):** synthetic END-vs-PAUSE F1 ≥ 0.85, real END-vs-PAUSE F1 ≥ 0.70.
+
+These numbers were committed before any Phase 3 model code or training. Do not edit them after training starts.
+
 ## 13. Known risks and fallbacks
 
 | Risk | Fallback |

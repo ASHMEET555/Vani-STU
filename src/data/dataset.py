@@ -8,7 +8,7 @@ import numpy as np
 import soundfile as sf
 import torch
 from torch.utils.data import Dataset
-from src.audio.features import FeatureExtractor
+from src.audio.features import FeatureExtractor, compute_feat_stats
 
 logger = logging.getLogger(__name__)
 
@@ -71,47 +71,71 @@ class VaniSTUDataset(Dataset):
 def prepare_datasets(
     manifest_path: Path = Path("data/augmented_manifest.jsonl"),
     norm_stats_path: Path = Path("data/norm_stats.pt"),
+    splits_path: Path = Path("data/splits.json"),
+    feat_stats_path: Path = Path("data/feat_stats.json"),
     train_ratio: float = 0.70,
     val_ratio: float = 0.15,
 ) -> Tuple[VaniSTUDataset, VaniSTUDataset, VaniSTUDataset, FeatureExtractor, torch.Tensor]:
     """
     Load clips, extract 43-dim features, compute train normalization statistics,
     and create train / val / test VaniSTUDataset splits.
+
+    Splits come from data/splits.json (sentence- and voice-disjoint, see
+    src/data/splits.py) when present. Fixed log-F0 statistics are computed on
+    the training split only and saved to data/feat_stats.json, then loaded by
+    the FeatureExtractor so train and inference use identical statistics.
     """
     with open(manifest_path, "r", encoding="utf-8") as f:
         clips = [json.loads(line) for line in f]
+    by_id = {c["id"]: c for c in clips}
 
-    extractor = FeatureExtractor()
-    extracted_clips = []
+    if Path(splits_path).exists():
+        splits = json.loads(Path(splits_path).read_text(encoding="utf-8"))
+        split_ids = {name: [cid for cid in splits[name] if cid in by_id] for name in ("train", "val", "test")}
+    else:
+        import random
 
-    logger.info("Extracting acoustic features (40 mel + F0 + voiced + RMS = 43) for %d clips...", len(clips))
-    for c in clips:
-        wav_path = Path(c["wav_path"])
-        lab_path = Path(c["label_path"])
+        ids = list(by_id)
+        random.seed(42)
+        random.shuffle(ids)
+        n_train = int(len(ids) * train_ratio)
+        n_val = int(len(ids) * val_ratio)
+        split_ids = {
+            "train": ids[:n_train],
+            "val": ids[n_train : n_train + n_val],
+            "test": ids[n_train + n_val :],
+        }
+
+    def load_audio(cid):
+        c = by_id[cid]
+        wav_path, lab_path = Path(c["wav_path"]), Path(c["label_path"])
         if not wav_path.exists() or not lab_path.exists():
-            continue
+            return None
         audio, sr = sf.read(wav_path)
-        labels = np.load(lab_path)
+        return audio, np.load(lab_path)
 
-        feat = extractor.extract_features(audio)
-        # Align lengths if difference of a few frames
-        min_len = min(feat.shape[0], labels.shape[0])
-        feat = feat[:min_len]
-        labels = labels[:min_len]
-        extracted_clips.append((feat, labels, c["id"]))
+    # Fixed log-F0 statistics from training-split audio only.
+    train_audios = [loaded[0] for cid in split_ids["train"] if (loaded := load_audio(cid)) is not None]
+    stats = compute_feat_stats(train_audios, path=feat_stats_path)
+    logger.info("Saved train log-F0 statistics to %s: %s", feat_stats_path, stats)
 
-    # Split deterministically by clip/sentence ID to prevent leakage
-    import random
-    random.seed(42)
-    random.shuffle(extracted_clips)
+    extractor = FeatureExtractor(feat_stats_path=feat_stats_path)
+    split_data = {}
+    for name, ids in split_ids.items():
+        items = []
+        for cid in ids:
+            loaded = load_audio(cid)
+            if loaded is None:
+                continue
+            audio, labels = loaded
+            feat = extractor.extract_features(audio)
+            min_len = min(feat.shape[0], labels.shape[0])
+            items.append((feat[:min_len], labels[:min_len], cid))
+        split_data[name] = items
 
-    n_total = len(extracted_clips)
-    n_train = int(n_total * train_ratio)
-    n_val = int(n_total * val_ratio)
-
-    train_data = extracted_clips[:n_train]
-    val_data = extracted_clips[n_train : n_train + n_val]
-    test_data = extracted_clips[n_train + n_val :]
+    train_data = split_data["train"]
+    val_data = split_data["val"]
+    test_data = split_data["test"]
 
     # Compute normalization statistics across train set only
     all_train_feats = np.concatenate([item[0] for item in train_data], axis=0)
