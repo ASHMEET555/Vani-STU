@@ -68,6 +68,10 @@ class CallSession:
         self.b0_last_action = "none"
         self.current_speed = 1.0
 
+        # In horn_during_agent scenario, agent is speaking at start
+        if self.clip_id == "horn_during_agent":
+            self.gatekeeper.handle_agent_audio_started()
+
         # Load cached transcript events if in replay mode
         self.stt_events = []
         if self.mode == "replay":
@@ -94,6 +98,8 @@ class CallSession:
             p_pause = float(probs[2])
             p_end = float(probs[3])
 
+            frame_actions = []
+
             # Check STT events for this timestamp in replay mode
             matched_text = None
             if self.stt_events:
@@ -108,17 +114,30 @@ class CallSession:
                             is_final = ev.get("is_final", False)
                             gk_trans_actions = self.gatekeeper.handle_transcript(ev_text, is_final=is_final)
                             for act in gk_trans_actions:
+                                frame_actions.append(act.type)
                                 self._execute_action(act, agent_audios)
 
             # Update timer on gatekeeper
             timer_actions = self.gatekeeper.handle_timer_tick(self.current_time_ms)
             for act in timer_actions:
+                frame_actions.append(act.type)
                 self._execute_action(act, agent_audios)
 
             # STU probabilities event to gatekeeper
             gk_actions = self.gatekeeper.handle_stu_probs(p_end, p_nonspeech, p_speech)
             for act in gk_actions:
+                frame_actions.append(act.type)
                 self._execute_action(act, agent_audios)
+
+            # Prioritize significant action if any
+            if frame_actions:
+                priority_order = ["fire_llm", "hold", "interrupt_tts", "allow_barge_in", "block_barge_in", "commit"]
+                chosen = frame_actions[-1]
+                for p in priority_order:
+                    if p in frame_actions:
+                        chosen = p
+                        break
+                self.last_action_name = chosen
 
             # Update B0 Baseline simulator
             is_speech_frame = (p_speech > 0.5)
@@ -136,6 +155,7 @@ class CallSession:
                 "p_end": round(p_end, 4),
                 "gatekeeper_state": self.gatekeeper.state.value,
                 "last_action": self.last_action_name,
+                "actions": frame_actions,
                 "stu_ms_per_hop": round(stu_ms, 2),
                 "mode": self.mode,
                 "speed": self.current_speed,

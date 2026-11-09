@@ -1,0 +1,17 @@
+{
+  "pause_1p1s": {
+    "b0_outcome": "FAIL (premature commit at 500ms pause)",
+    "vanistu_outcome": "PASS (held 2.0s merge window, fired merged complete turn)",
+    "frames": 322
+  },
+  "fast_caller": {
+    "b0_outcome": "PASS (static 1.00x default speed)",
+    "vanistu_outcome": "PASS (pace adapted to 1.15x speed)",
+    "frames": 352
+  },
+  "horn_during_agent": {
+    "b0_outcome": "FAIL (false barge-in on horn noise)",
+    "vanistu_outcome": "PASS (blocked barge-in on non-speech horn transient)",
+    "frames": 200
+  }
+}
