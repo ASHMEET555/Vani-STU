@@ -67,7 +67,7 @@ All values below are produced by `eval/` and `scripts/benchmark_stu.py`. **They 
 
 ## Phase 3 results (measured, from eval/results/phase3_final.json)
 
-Produced by `src/model/eval_frames.py` across pre-registered seeds {42, 1, 2} on the frozen `configs/final.yaml` calibration ($\tau=0.6, n=2$, barge-in threshold 0.6) selected strictly on validation data. Evaluated on synthetic test split; real-speech performance is unmeasured (`data/real/` clips pending human recording).
+Produced by `src/model/eval_frames.py` across pre-registered seeds {42, 1, 2} on the frozen `configs/final.yaml` calibration ($\tau=0.6, n=2$, barge-in threshold 0.6) selected strictly on validation data. Validation selection did not meet the premature-commit gate: no configuration met both gates, and rule v2 achieved validation premature@900 = 0.1842 (above the ≤ 0.05 gate) at validation recall@900 = 0.8158. Evaluated on synthetic test split; real-speech performance is unmeasured (`data/real/` clips pending human recording).
 
 ### Comparison across iterations (synthetic test)
 
