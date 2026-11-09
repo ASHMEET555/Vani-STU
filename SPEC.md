@@ -236,6 +236,21 @@ Target thresholds (go/no-go, not claims): STU END-vs-PAUSE frame F1 ≥ 0.85 on 
 
 These numbers were committed before any Phase 3 model code or training. Do not edit them after training starts.
 
+### Phase 3 final experiment
+
+Pre-registered before Phase 3 final experiment training runs:
+
+- **Data:** `splits_aug.json` (ESC-50 augmented train and val; test split unchanged).
+- **Candidates:**
+  - Rule v1: Checkpoint selection on validation END F1 only.
+  - Rule v2: Checkpoint selection on $\max(\min(\text{val END F1}, 1 - \text{val premature@500}))$ subject to $\text{val premature@500} \le 0.10$.
+  - Both trained on `splits_aug.json`.
+- **Seeds:** 42, 1, 2. Report mean and std per metric.
+- **Selection:** Choose the rule and checkpoint using validation metrics only (mean across seeds).
+- **Gatekeeper:** Re-tune $\tau, n$ on validation only, using the existing grid, for the chosen model.
+- **Test:** Evaluated once on test split, after everything above is frozen.
+- **Gate:** Premature-commit rate at 900 ms $\le 0.05$ and END recall at 900 ms $\ge 0.80$, test mean across seeds. Gate numbers unchanged from v1.
+
 ## 13. Known risks and fallbacks
 
 | Risk | Fallback |

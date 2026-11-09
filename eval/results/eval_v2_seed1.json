@@ -1,0 +1,169 @@
+{
+  "tau": 0.6,
+  "n_consecutive": 2,
+  "real": "real: pending recording",
+  "models": {
+    "stu": {
+      "window_last10": {
+        "per_class": {
+          "SPEECH": {
+            "precision": 0.9795501022494888,
+            "recall": 0.9637826961770624,
+            "f1": 0.9716024340770791,
+            "support": 4970
+          },
+          "NON_SPEECH": {
+            "precision": 0.989010989010989,
+            "recall": 1.0,
+            "f1": 0.994475138121547,
+            "support": 180
+          },
+          "THINKING_PAUSE": {
+            "precision": 0.5612855007473841,
+            "recall": 0.7938689217758985,
+            "f1": 0.6576182136602451,
+            "support": 946
+          },
+          "END_OF_TURN": {
+            "precision": 0.773,
+            "recall": 0.5882800608828006,
+            "f1": 0.6681071737251513,
+            "support": 1314
+          }
+        },
+        "confusion": [
+          [
+            4790,
+            2,
+            100,
+            78
+          ],
+          [
+            0,
+            180,
+            0,
+            0
+          ],
+          [
+            46,
+            0,
+            751,
+            149
+          ],
+          [
+            54,
+            0,
+            487,
+            773
+          ]
+        ]
+      },
+      "segments": {
+        "durations": {
+          "300": {
+            "premature_commit_rate": 0.2857142857142857,
+            "end_recall": 0.7857142857142857,
+            "end_vs_pause_precision": 0.7333333333333333,
+            "end_vs_pause_f1": 0.7586206896551724,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          },
+          "500": {
+            "premature_commit_rate": 0.2857142857142857,
+            "end_recall": 0.7857142857142857,
+            "end_vs_pause_precision": 0.7333333333333333,
+            "end_vs_pause_f1": 0.7586206896551724,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          },
+          "700": {
+            "premature_commit_rate": 0.2857142857142857,
+            "end_recall": 0.7857142857142857,
+            "end_vs_pause_precision": 0.7333333333333333,
+            "end_vs_pause_f1": 0.7586206896551724,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          },
+          "900": {
+            "premature_commit_rate": 0.2857142857142857,
+            "end_recall": 0.7857142857142857,
+            "end_vs_pause_precision": 0.7333333333333333,
+            "end_vs_pause_f1": 0.7586206896551724,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          },
+          "1200": {
+            "premature_commit_rate": 0.2857142857142857,
+            "end_recall": 0.7857142857142857,
+            "end_vs_pause_precision": 0.7333333333333333,
+            "end_vs_pause_f1": 0.7586206896551724,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          }
+        }
+      },
+      "segments_tau0.8_n3": {
+        "durations": {
+          "300": {
+            "premature_commit_rate": 0.14285714285714285,
+            "end_recall": 0.7142857142857143,
+            "end_vs_pause_precision": 0.8333333333333334,
+            "end_vs_pause_f1": 0.7692307692307692,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          },
+          "500": {
+            "premature_commit_rate": 0.14285714285714285,
+            "end_recall": 0.7142857142857143,
+            "end_vs_pause_precision": 0.8333333333333334,
+            "end_vs_pause_f1": 0.7692307692307692,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          },
+          "700": {
+            "premature_commit_rate": 0.14285714285714285,
+            "end_recall": 0.7142857142857143,
+            "end_vs_pause_precision": 0.8333333333333334,
+            "end_vs_pause_f1": 0.7692307692307692,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          },
+          "900": {
+            "premature_commit_rate": 0.14285714285714285,
+            "end_recall": 0.7142857142857143,
+            "end_vs_pause_precision": 0.8333333333333334,
+            "end_vs_pause_f1": 0.7692307692307692,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          },
+          "1200": {
+            "premature_commit_rate": 0.14285714285714285,
+            "end_recall": 0.7142857142857143,
+            "end_vs_pause_precision": 0.8333333333333334,
+            "end_vs_pause_f1": 0.7692307692307692,
+            "n_pause_segments": 14,
+            "n_end_segments": 14
+          }
+        }
+      }
+    }
+  },
+  "gate_outcome": {
+    "synthetic_test_tau0.6_n2": {
+      "stu": {
+        "premature_commit_rate": 0.2857142857142857,
+        "end_recall": 0.7857142857142857,
+        "end_vs_pause_precision": 0.7333333333333333,
+        "end_vs_pause_f1": 0.7586206896551724,
+        "n_pause_segments": 14,
+        "n_end_segments": 14
+      }
+    },
+    "preregistered_gates": {
+      "premature_commit_rate_900ms": "<=0.05",
+      "end_recall_900ms": ">=0.80"
+    },
+    "verdict": "FAIL",
+    "fallback": "Use STU as noise/barge-in gate with text rules and merge window for pauses"
+  }
+}
