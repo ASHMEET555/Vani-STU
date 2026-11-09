@@ -53,7 +53,7 @@ Mic / scenario audio (8 kHz)
 
 ## Results (measured, from eval/results/phase5.json)
 
-Comparison across systems evaluated on the held-out test split (17 clips, 14 thinking pauses, 14 turn-ends). Replay mode with frozen validation calibration ($\tau=0.6, n=2$, barge-in threshold 0.6).
+Comparison across systems evaluated on the held-out test split (17 clips, 14 thinking pauses, 14 turn-ends). Replay mode with frozen validation calibration ($\tau=0.6, n=2$, barge-in threshold 0.6). Premature cut-off was reduced from 9/14 to 5/14 (44% relative) compared to baseline B0.
 
 | System | Premature cut-off ↓ | Median added latency ↓ | Turn Recall ↑ | False barge-in ↓ |
 |---|---|---|---|---|
@@ -62,6 +62,21 @@ Comparison across systems evaluated on the held-out test split (17 clips, 14 thi
 | **VaniSTU (Ours)** | **35.7% (5/14)** | **0.0 ms (p90: 60.0 ms)** | **92.9%** | Not measurable on test split* |
 
 *\*Test split labels annotate the caller channel (classes 0–3) without interleaved agent speech. In the deterministic scenario evaluation (`logs/scenarios/`): B0 triggered false barge-in on car horns; VaniSTU classified the transient as NON_SPEECH and blocked false barge-in.*
+
+> [!NOTE]
+> **Premature Rate Metric Definitions:**
+> - **Duplex System Premature Cut-off Rate (Phase 5):** **35.7% (5/14)** from `eval/results/phase5.json` measures end-to-end dialog decisions made by the full gatekeeper state machine (STU acoustic probabilities + downstream text connective rules + 2.0 s merge window).
+> - **Acoustic Frame Premature Rate (Phase 3):** **50.0% (0.5000 ± 0.1543)** from `eval/results/phase3_final.json` measures raw acoustic frame predictions of the isolated STU model at the 900 ms silence point without text rules or merge buffering. Both numbers are reported honestly as measured.
+
+### Deterministic Scenario Evaluation (logs/scenarios/summary.json)
+
+All scenario audio clips were sourced exclusively from the validation split (`two_clause_0062.wav`, `two_clause_0009.wav`) and ESC-50 car horn negatives; zero test clips were used. Evaluated in deterministic replay mode with cached STT events and scripted LLM fallback table (local Ollama offline):
+
+| Scenario | Audio Source | Baseline B0 Outcome | VaniSTU Outcome | Mode / Notes |
+|---|---|---|---|---|
+| `pause_1p1s.wav` | `two_clause_0062.wav` (val) | **FAIL**: Premature commit at 500 ms pause | **PASS**: Held 2.0 s merge window, merged clauses, fired single complete turn | Replay mode, scripted LLM fallback |
+| `fast_caller.wav` | `two_clause_0009.wav` (val) | **PASS**: Static 1.00x default playback | **PASS**: Pace adapted to 1.15x speed | Replay mode, scripted LLM fallback |
+| `horn_during_agent.wav` | ESC-50 car horn on silent user channel | **FAIL**: False barge-in on horn noise | **PASS**: Blocked barge-in on non-speech horn transient | Replay mode, scripted LLM fallback |
 
 | STU Metric | Value |
 |---|---|
@@ -144,6 +159,34 @@ src/control/    gatekeeper state machine, text rules, pace
 src/server/     FastAPI backend + single-page UI
 eval/           baselines B0/B1, metrics, figure
 ```
+
+## Phase 1 Evidence & Live Services
+
+- **Phase 1 Capture Records (`eval/phase1_logs/`):** In `eval/phase1_logs/stt_vanistu_1500ms.json`, the 1500 ms transcript was not captured (audio finished before 1500 ms silence elapsed). The Timbre speed test log was not logged in `eval/phase1_logs/`.
+- **Live Endpoint Verification (`logs/live_check.json`):** Live calls to Gnani Prisma STT and Gnani Timbre TTS were successfully executed against `api.vachana.ai`. Local Ollama is offline (`localhost:11434`), falling back to deterministic scripted LLM responses. Default mode remains `replay` for zero-token deterministic reproduction.
+
+## Verification: README Claims vs Source Data
+
+| Claim | Value in README | Source File | Value in Source | Match |
+|---|---|---|---|---|
+| B0 premature cut-off | 64.3% (9/14) | `eval/results/phase5.json` | 0.642857 (9/14) | YES |
+| B0 added latency | 480.0 ms | `eval/results/phase5.json` | 480.0 ms | YES |
+| B0 turn recall | 100.0% | `eval/results/phase5.json` | 1.0 (14/14) | YES |
+| B1 premature cut-off | 0.0% (0/14) | `eval/results/phase5.json` | 0.0 (0/14) | YES |
+| B1 added latency | >1500 ms (unfired) | `eval/results/phase5.json` | null (unfired) | YES |
+| B1 turn recall | 0.0% | `eval/results/phase5.json` | 0.0 (0/14) | YES |
+| VaniSTU premature cut-off | 35.7% (5/14) | `eval/results/phase5.json` | 0.357143 (5/14) | YES |
+| VaniSTU added latency | 0.0 ms (p90: 60.0 ms) | `eval/results/phase5.json` | 0.0 ms (p90: 60.0 ms) | YES |
+| VaniSTU turn recall | 92.9% | `eval/results/phase5.json` | 0.928571 (13/14) | YES |
+| STU parameters | 45,124 | `eval/results/benchmark.json` | 45124 | YES |
+| STU CPU latency / window | 1.43 ms | `eval/results/benchmark.json` | 1.4319 ms | YES |
+| STU GPU epoch latency | 2.24 s | `logs/train_stu_gpu.log` | 2.24 s | YES |
+| Phase 3 STU v2 test segment F1 | 0.7527 ± 0.0070 | `eval/results/phase3_final.json` | 0.7527 ± 0.0070 | YES |
+| Phase 3 STU v2 test premature @900ms | 0.5000 ± 0.1543 | `eval/results/phase3_final.json` | 0.5000 ± 0.1543 | YES |
+| Phase 3 STU v2 test recall @900ms | 0.9048 ± 0.0891 | `eval/results/phase3_final.json` | 0.9048 ± 0.0891 | YES |
+| Phase 3 v2 validation premature @900ms | 0.1842 | `eval/results/final_selection.json` | 0.1842 | YES |
+| Phase 3 v2 validation recall @900ms | 0.8158 | `eval/results/final_selection.json` | 0.8158 | YES |
+| Pace controller WPS_REF | 2.1884 (80 clips) | `configs/pace.yaml` | 2.1884 (80 clips) | YES |
 
 ## Honest limitations
 
