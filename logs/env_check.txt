@@ -1,0 +1,9 @@
+ENVIRONMENT CHECK REPORT
+Timestamp: now
+Python version: 3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]
+PyTorch version: 2.11.0+cu128
+CUDA available: True (Device: NVIDIA GeForce RTX 4050 Laptop GPU)
+Ollama reachable (localhost:11434): False -> LLM mode: replay/scripted fallback
+GNANI_API_KEY present: True -> Gnani mode: live-ready
+Network reachable: True
+Default operational mode: replay (override with --live)
