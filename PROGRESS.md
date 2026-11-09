@@ -17,3 +17,17 @@
 | v2 | 42 | 30/30 | 0.7848 (ep 7) | 0.1483 | `checkpoints\final\v2_seed42.pt` | DONE |
 | v2 | 1 | 30/30 | 0.7321 (ep 10) | 0.0953 | `checkpoints\final\v2_seed1.pt` | DONE |
 | v2 | 2 | 30/30 | 0.7884 (ep 16) | 0.1446 | `checkpoints\final\v2_seed2.pt` | DONE |
+
+## Validation-Only Selection & Calibration
+- Selected Candidate: **Rule v2** (lower premature commit on validation: 0.1294 vs 0.1797)
+- Frozen Config: `configs/final.yaml` ($\tau=0.6, n=2$, barge-in threshold 0.6)
+- Selection Artifact: `eval/results/final_selection.json`. Commit: `6b723ed`.
+
+## Test Evaluation (Single Pass)
+- Evaluated candidates: Rule v2 (seeds 42, 1, 2) on synthetic test split (`eval/results/phase3_final.json`). Commit: `1d718b8`.
+- Metrics @900 ms (mean ± std):
+  - Premature-commit rate: 0.5000 ± 0.1543
+  - END recall: 0.9048 ± 0.0891
+  - END-vs-PAUSE F1: 0.7527 ± 0.0070
+- Pre-registered gate outcome: **FAIL** (premature 0.5000 > 0.05).
+- Status: **Fallback in force** (STU as noise/barge-in gate; text rules + merge window handle pauses). Real speech unmeasured.
