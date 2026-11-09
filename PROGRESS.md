@@ -1,0 +1,19 @@
+# Phase 3 Final Iteration Progress
+
+## Hardware & Baseline
+- Device: NVIDIA GeForce RTX 4050 Laptop GPU (CUDA True, PyTorch 2.11.0+cu128)
+- STU 1-epoch GPU time: ~2.24s (vs ~20-22s on CPU, ~10x speedup)
+
+## Pre-registration
+- Frozen in SPEC §12: Data `splits_aug.json`, candidates rule v1 and rule v2, seeds [42, 1, 2], selection on validation only. Commit: `5416b64`.
+
+## Training Runs (Candidates x Seeds)
+
+| Rule | Seed | Epochs | Best Val END F1 | Val Premature@500 | Checkpoint | Status |
+|---|---|---|---|---|---|---|
+| v1 | 42 | 30/30 | 0.8441 (ep 10) | 0.1923 | `checkpoints\final\v1_seed42.pt` | DONE |
+| v1 | 1 | 30/30 | 0.8517 (ep 16) | 0.1584 | `checkpoints\final\v1_seed1.pt` | DONE |
+| v1 | 2 | 30/30 | 0.8583 (ep 6) | 0.1886 | `checkpoints\final\v1_seed2.pt` | DONE |
+| v2 | 42 | 30/30 | 0.7848 (ep 7) | 0.1483 | `checkpoints\final\v2_seed42.pt` | DONE |
+| v2 | 1 | 30/30 | 0.7321 (ep 10) | 0.0953 | `checkpoints\final\v2_seed1.pt` | DONE |
+| v2 | 2 | 30/30 | 0.7884 (ep 16) | 0.1446 | `checkpoints\final\v2_seed2.pt` | DONE |

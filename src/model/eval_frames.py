@@ -155,6 +155,7 @@ def main():
     ap.add_argument("--config", type=str, default="configs/default.yaml", help="Path to config YAML")
     ap.add_argument("--tau", type=float, default=None, help="Override prob_end_threshold")
     ap.add_argument("--n", type=int, default=None, help="Override consecutive_end_frames")
+    ap.add_argument("--device", type=str, default="auto", help="Device (auto, cuda, cpu)")
     args = ap.parse_args()
 
     cfg = {}
@@ -164,7 +165,10 @@ def main():
     frozen_tau = args.tau if args.tau is not None else float(gate_cfg.get("prob_end_threshold", 0.7))
     frozen_n = args.n if args.n is not None else int(gate_cfg.get("consecutive_end_frames", 5))
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    if args.device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    else:
+        device = args.device
     _tr, _va, test_ds, extractor, _w = prepare_datasets()
     clips_raw = load_test_clips(extractor)
     clips = [(f, l) for _cid, f, l in clips_raw]

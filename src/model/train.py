@@ -53,10 +53,18 @@ def train_one(
     manifest_path: str | Path = Path("data/augmented_manifest.jsonl"),
     ckpt_path: str | Path | None = None,
     log_path: str | Path | None = None,
+    seed: int = SEED,
+    rule: str = "v1",
+    device: str = "auto",
+    resume: bool = False,
 ) -> dict:
-    torch.manual_seed(SEED)
-    np.random.seed(SEED)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    if device == "auto":
+        dev = "cuda" if torch.cuda.is_available() else "cpu"
+    else:
+        dev = device
+
     train_ds, val_ds, _test_ds, _extractor, _w = prepare_datasets(
         manifest_path=Path(manifest_path),
         splits_path=Path(splits_path),
@@ -70,9 +78,9 @@ def train_one(
         from src.model.gru import VaniGRU
 
         model = VaniGRU()
-    model.to(device)
+    model.to(dev)
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    print(f"{model_name}: trainable params={n_params} device={device} train_windows={len(train_ds)} val_windows={len(val_ds)}")
+    print(f"{model_name}: trainable params={n_params} device={dev} rule={rule} seed={seed} train_windows={len(train_ds)} val_windows={len(val_ds)}")
 
     train_loader = DataLoader(train_ds, batch_size=batch, shuffle=True)
     val_loader = DataLoader(val_ds, batch_size=batch)
@@ -91,30 +99,84 @@ def train_one(
     ckpt_path.parent.mkdir(parents=True, exist_ok=True)
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
-    best_f1 = -1.0
     rows = []
-    for epoch in range(1, epochs + 1):
+    start_epoch = 1
+    best_score = -1e9
+    best_f1 = -1.0
+
+    if resume and log_path.exists():
+        with open(log_path, "r", encoding="utf-8") as f:
+            r = csv.DictReader(f)
+            rows = [
+                {
+                    "epoch": int(row["epoch"]),
+                    "train_loss": float(row["train_loss"]),
+                    "val_end_f1": float(row["val_end_f1"]),
+                    "premature_proxy_500ms": float(row["premature_proxy_500ms"]),
+                    "lr": float(row["lr"]),
+                }
+                for row in r
+            ]
+        if len(rows) >= epochs:
+            print(f"Log {log_path} already has {len(rows)}/{epochs} epochs. Done.")
+            best_row = max(rows, key=lambda x: x["val_end_f1"])
+            return {"model": model_name, "rule": rule, "seed": seed, "params": n_params, "best_val_end_f1": best_row["val_end_f1"], "ckpt": str(ckpt_path), "log": str(log_path)}
+        if ckpt_path.exists():
+            state = torch.load(ckpt_path, map_location=dev)
+            if "state_dict" in state:
+                model.load_state_dict(state["state_dict"])
+            best_f1 = state.get("val_end_f1", -1.0)
+            best_score = state.get("score", -1e9)
+        start_epoch = len(rows) + 1
+        for _ in range(start_epoch - 1):
+            sched.step()
+        print(f"Resuming from epoch {start_epoch} with best_score={best_score:.4f}")
+
+    for epoch in range(start_epoch, epochs + 1):
         model.train()
         total, nb = 0.0, 0
         for x, y in train_loader:
             opt.zero_grad()
-            loss = weighted_last10_loss(model(x.to(device)), y.to(device), weights)
+            loss = weighted_last10_loss(model(x.to(dev)), y.to(dev), weights)
             loss.backward()
             opt.step()
             total += float(loss.item()); nb += 1
         sched.step()
-        f1, proxy = end_f1_and_proxy(model, val_loader, device)
+        f1, proxy = end_f1_and_proxy(model, val_loader, dev)
         lr = sched.get_last_lr()[0]
         rows.append({"epoch": epoch, "train_loss": total / max(nb, 1), "val_end_f1": f1, "premature_proxy_500ms": proxy, "lr": lr})
-        print(f"epoch {epoch:02d} loss={rows[-1]['train_loss']:.4f} val_end_f1={f1:.4f} premature_proxy_500ms={proxy:.4f} lr={lr:.6f}")
-        if f1 > best_f1:
+
+        # Selection score per rule
+        if rule == "v1":
+            score = f1
+        elif rule == "v2":
+            if proxy <= 0.10:
+                score = min(f1, 1.0 - proxy)
+            else:
+                score = -1.0 - proxy  # Penalty when constraint not satisfied
+        else:
+            raise ValueError(f"Unknown rule {rule}")
+
+        print(f"epoch {epoch:02d} loss={rows[-1]['train_loss']:.4f} val_end_f1={f1:.4f} premature_proxy_500ms={proxy:.4f} score={score:.4f} lr={lr:.6f}")
+        if score > best_score:
+            best_score = score
             best_f1 = f1
-            torch.save({"state_dict": model.state_dict(), "model": model_name, "val_end_f1": f1, "epoch": epoch}, ckpt_path)
-    with open(log_path, "w", newline="") as f:
+            torch.save({
+                "state_dict": model.state_dict(),
+                "model": model_name,
+                "rule": rule,
+                "seed": seed,
+                "val_end_f1": f1,
+                "premature_proxy_500ms": proxy,
+                "score": score,
+                "epoch": epoch,
+            }, ckpt_path)
+
+    with open(log_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader(); w.writerows(rows)
-    print(f"best val_end_f1={best_f1:.4f} ckpt={ckpt_path} log={log_path}")
-    return {"model": model_name, "params": n_params, "best_val_end_f1": best_f1, "ckpt": str(ckpt_path), "log": str(log_path)}
+    print(f"best val_end_f1={best_f1:.4f} score={best_score:.4f} ckpt={ckpt_path} log={log_path}")
+    return {"model": model_name, "rule": rule, "seed": seed, "params": n_params, "best_val_end_f1": best_f1, "score": best_score, "ckpt": str(ckpt_path), "log": str(log_path)}
 
 
 def main():
@@ -126,6 +188,10 @@ def main():
     ap.add_argument("--manifest", type=str, default="data/augmented_manifest.jsonl")
     ap.add_argument("--ckpt", type=str, default=None)
     ap.add_argument("--log", type=str, default=None)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--rule", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--device", type=str, default="auto")
+    ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
     result = train_one(
         args.model,
@@ -135,6 +201,10 @@ def main():
         manifest_path=args.manifest,
         ckpt_path=args.ckpt,
         log_path=args.log,
+        seed=args.seed,
+        rule=args.rule,
+        device=args.device,
+        resume=args.resume,
     )
     print(json.dumps(result, indent=2))
 
