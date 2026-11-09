@@ -88,8 +88,28 @@ def is_question(transcript: str, config_path: Optional[str | Path] = None) -> bo
 
 class TextRuleGate:
     """Maintained for backward compatibility."""
-    def __init__(self, config_path: Optional[str | Path] = None):
-        self.connectives, self.question_words = _get_rules(config_path)
+    def __init__(self, config_path: Optional[str | Path] = None, db=None, db_path=None):
+        self.config_path = config_path
+        self.db = db
+        self.db_path = db_path
+        self.reload()
+
+    def reload(self):
+        if self.db is not None:
+            self.connectives = set(self.db.get_all_tokens())
+            self.question_words = set()
+        else:
+            self.connectives, self.question_words = _get_rules(self.config_path)
 
     def is_incomplete(self, text: str) -> bool:
-        return ends_mid_thought(text)
+        if not text or not text.strip():
+            return True
+        tokens = [t.strip(".,?!;:-_ ") for t in text.strip().split()]
+        tokens = [t for t in tokens if t]
+        if not tokens:
+            return True
+        if self.db is not None:
+            return tokens[-1].lower() in self.connectives
+        if tokens[-1].lower() in self.connectives:
+            return True
+        return ends_mid_thought(text, self.config_path)

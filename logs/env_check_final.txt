@@ -1,0 +1,8 @@
+FINAL ENVIRONMENT CHECK REPORT
+Timestamp: 2026-11-09 23:05:36 UTC
+Python: 3.13.2
+CUDA available: True
+Ollama reachable (localhost:11434): False -> LLM mode: replay/scripted fallback
+GNANI_API_KEY present: True -> Gnani mode: live-ready
+Gnani endpoint reachable (https://api.vachana.ai): True
+Default operational mode: replay
