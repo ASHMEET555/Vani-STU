@@ -31,3 +31,10 @@
   - END-vs-PAUSE F1: 0.7527 ± 0.0070
 - Pre-registered gate outcome: **FAIL** (premature 0.5000 > 0.05).
 - Status: **Fallback in force** (STU as noise/barge-in gate; text rules + merge window handle pauses). Real speech unmeasured.
+
+## Completion & Handoff
+- Phase 3 complete (fallback applied, gate FAIL).
+- Branch pushed: `phase3-final` to `origin`.
+- Tag created and pushed: `phase3-final-v1` (at commit `715b49f`).
+- Handoff document: `PHASE3_HANDOFF.md`.
+- Next step: Phase 4 (State machine, text rules, and barge-in integration).
