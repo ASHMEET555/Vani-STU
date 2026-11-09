@@ -24,9 +24,19 @@ logger = logging.getLogger("vanistu.server")
 STATIC_DIR = Path(__file__).resolve().parents[2] / "static"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
+SCENARIOS_DIR = Path(__file__).resolve().parents[2] / "demo" / "scenarios"
+
 app = FastAPI(title="VaniSTU Duplex Server")
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+@app.get("/api/scenarios/{name}")
+async def get_scenario(name: str):
+    wav_path = SCENARIOS_DIR / f"{name}.wav"
+    if wav_path.exists():
+        return FileResponse(wav_path, media_type="audio/wav")
+    return {"error": "Scenario not found"}, 404
 
 
 @app.get("/")
