@@ -1,0 +1,25 @@
+=== VaniSTU Fresh Clone Verification ===
+Source commit: 
+[PASS] README.md exists: True
+[PASS] SPEC.md exists: True
+[PASS] configs/final.yaml exists: True
+[PASS] configs/text_rules.yaml exists: True
+[PASS] configs/pace.yaml exists: True
+[PASS] checkpoints/final/v2_seed42.pt exists: True
+[PASS] data/feat_stats.json exists: True
+[PASS] data/norm_stats.pt exists: True
+[PASS] demo/scenarios/pause_1p1s.wav exists: True
+[PASS] demo/scenarios/fast_caller.wav exists: True
+[PASS] demo/scenarios/horn_during_agent.wav exists: True
+[PASS] static/index.html exists: True
+[PASS] static/styles.css exists: True
+[PASS] static/app.js exists: True
+[PASS] src/server/app.py exists: True
+[PASS] eval/results/phase5.json exists: True
+[PASS] docs/tradeoff.png exists: True
+
+=== Unit Tests in Fresh Clone ===
+..................                                                       [100%]
+18 passed in 0.38s
+
+Test exit code: 0
