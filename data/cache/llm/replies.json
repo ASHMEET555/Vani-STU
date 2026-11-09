@@ -1,0 +1,13 @@
+{
+  "order": "Aapka order transit mein hai aur jald hi deliver ho jayega. Kripya tracking link check karein.",
+  "delivery": "Aapka parcel aaj sham tak deliver ho jayega. Humare delivery executive aapko call karenge.",
+  "refund": "Aapka refund process ho chuka hai aur do se teen din mein account mein aa jayega. Kripya thoda intezar karein.",
+  "payment": "Payment successfully confirm ho chuka hai. Humne confirmation message aapke number par bhej diya hai.",
+  "invoice": "Invoice copy aapki registered email id par bhej di gayi hai. Aap wahan se download kar sakte hain.",
+  "password": "Password reset link aapke registered email par bhej diya gaya hai. Kripya naya password set karein.",
+  "otp": "Humne naya OTP aapke registered mobile number par dobara bhej diya hai. Kripya verify karein.",
+  "account": "Aapka account bilkul surakshit hai. Kisi bhi sahayata ke liye hum yahan uplabdh hain.",
+  "subscription": "Aapka subscription active hai aur agle mahine renew hoga. Detail aap app par dekh sakte hain.",
+  "barge_in": "Haanji kahiye, mai aapki baat sun raha hu. Aap kya janna chahte hain?",
+  "default": "Ji bilkul, mai aapki sahayata karne ke liye taiyar hu. Kripya apni samasya batayein."
+}
