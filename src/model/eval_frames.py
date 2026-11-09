@@ -9,6 +9,7 @@ pause segments with a decision / all pause segments. END recall at D =
 END segments with a decision within D ms / all END segments.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -19,6 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import soundfile as sf
 import torch
+import yaml
 
 from src.audio.features import FeatureExtractor
 from src.data.dataset import WINDOW_SIZE, prepare_datasets
@@ -147,6 +149,21 @@ def load_test_clips(extractor):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", type=str, default=None, help="Path to checkpoint (evaluates single STU model)")
+    ap.add_argument("--out", type=str, default="eval/results/phase3.json", help="Path to output JSON")
+    ap.add_argument("--config", type=str, default="configs/default.yaml", help="Path to config YAML")
+    ap.add_argument("--tau", type=float, default=None, help="Override prob_end_threshold")
+    ap.add_argument("--n", type=int, default=None, help="Override consecutive_end_frames")
+    args = ap.parse_args()
+
+    cfg = {}
+    if Path(args.config).exists():
+        cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8")) or {}
+    gate_cfg = cfg.get("gatekeeper", {})
+    frozen_tau = args.tau if args.tau is not None else float(gate_cfg.get("prob_end_threshold", 0.7))
+    frozen_n = args.n if args.n is not None else int(gate_cfg.get("consecutive_end_frames", 5))
+
     device = "cuda" if torch.cuda.is_available() else "cpu"
     _tr, _va, test_ds, extractor, _w = prepare_datasets()
     clips_raw = load_test_clips(extractor)
@@ -159,22 +176,65 @@ def main():
         if rows:
             real_status = f"real: {len(rows)} labelled clips (evaluation not implemented in phase 3 frame script)"
 
-    results = {"tau": 0.8, "n_consecutive": 3, "real": real_status, "models": {}}
+    results = {
+        "tau": frozen_tau,
+        "n_consecutive": frozen_n,
+        "real": real_status,
+        "models": {},
+    }
+
+    if args.ckpt is not None:
+        eval_models = [("stu", VaniSTU, args.ckpt)]
+    else:
+        eval_models = [("stu", VaniSTU, "checkpoints/best.pt"), ("gru", VaniGRU, "checkpoints/gru_best.pt")]
+
     timeline = None
-    for name, cls, ckpt in (("stu", VaniSTU, "checkpoints/best.pt"), ("gru", VaniGRU, "checkpoints/gru_best.pt")):
+    for name, cls, ckpt in eval_models:
         model = cls()
         state = torch.load(ckpt, map_location="cpu")
         model.load_state_dict(state["state_dict"] if "state_dict" in state else state)
         model.to(device)
-        seg = segment_table(model, clips, extractor, device)
+        seg = segment_table(model, clips, extractor, device, tau=frozen_tau, n=frozen_n)
+        # Also compute at tau=0.8, n=3 for exact comparison with v1 results
+        seg_v1_params = segment_table(model, clips, extractor, device, tau=0.8, n=3)
+
         if name == "stu":
             timeline = seg.pop("timeline_example")
+            seg_v1_params.pop("timeline_example", None)
         else:
             seg.pop("timeline_example", None)
-        results["models"][name] = {"window_last10": window_metrics(model, test_ds, device), "segments": seg}
-        print(name, json.dumps(results["models"][name]["segments"]["durations"], indent=2))
+            seg_v1_params.pop("timeline_example", None)
 
-    if timeline is not None:
+        results["models"][name] = {
+            "window_last10": window_metrics(model, test_ds, device),
+            "segments": seg,
+            "segments_tau0.8_n3": seg_v1_params,
+        }
+        print(f"{name} (tau={frozen_tau}, n={frozen_n}):", json.dumps(results["models"][name]["segments"]["durations"], indent=2))
+        print(f"{name} (tau=0.8, n=3):", json.dumps(results["models"][name]["segments_tau0.8_n3"]["durations"], indent=2))
+
+    # Add gate outcome against pre-registered gates
+    if "stu" in results["models"]:
+        stu_dur900 = results["models"]["stu"]["segments"]["durations"]["900"]
+        prem_900 = stu_dur900["premature_commit_rate"]
+        rec_900 = stu_dur900["end_recall"]
+        passed = bool(prem_900 <= 0.05 and rec_900 >= 0.80)
+        results["gate_outcome"] = {
+            f"synthetic_test_tau{frozen_tau}_n{frozen_n}": {
+                "stu": stu_dur900,
+            },
+            "preregistered_gates": {
+                "premature_commit_rate_900ms": "<=0.05",
+                "end_recall_900ms": ">=0.80",
+            },
+            "verdict": "PASS" if passed else "FAIL",
+            "fallback": (
+                "Use STU as noise/barge-in gate with text rules and merge window for pauses"
+                if not passed else "Proceed to Phase 4"
+            ),
+        }
+
+    if timeline is not None and args.ckpt is None:
         probs, labels = timeline
         Path("docs").mkdir(exist_ok=True)
         fig, ax = plt.subplots(figsize=(10, 4))
@@ -190,7 +250,7 @@ def main():
         fig.savefig("docs/prob_timeline.png", dpi=120)
         print("wrote docs/prob_timeline.png")
 
-    out = Path("eval/results/phase3.json")
+    out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(results, indent=2))
     print(f"wrote {out}; {real_status}")

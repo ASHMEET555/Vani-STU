@@ -85,12 +85,16 @@ def prepare_datasets(
     the training split only and saved to data/feat_stats.json, then loaded by
     the FeatureExtractor so train and inference use identical statistics.
     """
+    splits_path = Path(splits_path)
+    if splits_path.name == "splits_aug.json" and Path("data/augmented_manifest_aug.jsonl").exists() and manifest_path == Path("data/augmented_manifest.jsonl"):
+        manifest_path = Path("data/augmented_manifest_aug.jsonl")
+
     with open(manifest_path, "r", encoding="utf-8") as f:
         clips = [json.loads(line) for line in f]
     by_id = {c["id"]: c for c in clips}
 
-    if Path(splits_path).exists():
-        splits = json.loads(Path(splits_path).read_text(encoding="utf-8"))
+    if splits_path.exists():
+        splits = json.loads(splits_path.read_text(encoding="utf-8"))
         split_ids = {name: [cid for cid in splits[name] if cid in by_id] for name in ("train", "val", "test")}
     else:
         import random

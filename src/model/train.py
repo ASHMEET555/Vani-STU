@@ -45,11 +45,22 @@ def end_f1_and_proxy(model, loader, device):
     return f1, proxy
 
 
-def train_one(model_name: str, epochs: int = 30, batch: int = 128) -> dict:
+def train_one(
+    model_name: str,
+    epochs: int = 30,
+    batch: int = 128,
+    splits_path: str | Path = Path("data/splits.json"),
+    manifest_path: str | Path = Path("data/augmented_manifest.jsonl"),
+    ckpt_path: str | Path | None = None,
+    log_path: str | Path | None = None,
+) -> dict:
     torch.manual_seed(SEED)
     np.random.seed(SEED)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    train_ds, val_ds, _test_ds, _extractor, _w = prepare_datasets()  # test untouched for training/selection
+    train_ds, val_ds, _test_ds, _extractor, _w = prepare_datasets(
+        manifest_path=Path(manifest_path),
+        splits_path=Path(splits_path),
+    )  # test untouched for training/selection
     train_labels = np.concatenate([train_ds[i][1].numpy() for i in range(len(train_ds))])
     weights = class_weights_from_labels(train_labels)
 
@@ -69,8 +80,14 @@ def train_one(model_name: str, epochs: int = 30, batch: int = 128) -> dict:
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
 
     is_stu = model_name == "stu"
-    ckpt_path = Path("checkpoints/best.pt" if is_stu else "checkpoints/gru_best.pt")
-    log_path = Path("logs/train_stu.csv" if is_stu else "logs/train_gru.csv")
+    if ckpt_path is None:
+        ckpt_path = Path("checkpoints/best.pt" if is_stu else "checkpoints/gru_best.pt")
+    else:
+        ckpt_path = Path(ckpt_path)
+    if log_path is None:
+        log_path = Path("logs/train_stu.csv" if is_stu else "logs/train_gru.csv")
+    else:
+        log_path = Path(log_path)
     ckpt_path.parent.mkdir(parents=True, exist_ok=True)
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -105,8 +122,20 @@ def main():
     ap.add_argument("--model", choices=["stu", "gru"], default="stu")
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--batch", type=int, default=128)
+    ap.add_argument("--splits", type=str, default="data/splits.json")
+    ap.add_argument("--manifest", type=str, default="data/augmented_manifest.jsonl")
+    ap.add_argument("--ckpt", type=str, default=None)
+    ap.add_argument("--log", type=str, default=None)
     args = ap.parse_args()
-    result = train_one(args.model, args.epochs, args.batch)
+    result = train_one(
+        args.model,
+        args.epochs,
+        args.batch,
+        splits_path=args.splits,
+        manifest_path=args.manifest,
+        ckpt_path=args.ckpt,
+        log_path=args.log,
+    )
     print(json.dumps(result, indent=2))
 
 
