@@ -37,7 +37,7 @@ stu:
 gatekeeper:
   prob_end_threshold: 0.7
   consecutive_end_frames: 5
-  speech_barge_in_threshold: 0.5
+  speech_barge_in_threshold: 0.6
   barge_in_window_ms: 200
   merge_window_sec: 2.0
   connectives:
@@ -58,8 +58,8 @@ gatekeeper:
   - par
   - kyunki
   calibration:
-    premature_900: 0.15789473684210525
-    recall_900: 0.7368421052631579
+    premature_900: 0.3103448275862069
+    recall_900: 0.6612903225806451
     median_latency_ms: 120.0
     meets_preregistered_gates: false
     split: validation only

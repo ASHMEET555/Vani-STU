@@ -1,7 +1,7 @@
 {
   "pause_1p1s": {
     "b0_outcome": "FAIL (premature commit at 500ms pause)",
-    "vanistu_outcome": "PASS (held 2.0s merge window, fired merged complete turn)",
+    "vanistu_outcome": "PARTIAL",
     "frames": 322
   },
   "fast_caller": {

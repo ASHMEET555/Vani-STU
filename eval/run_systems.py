@@ -188,8 +188,12 @@ def main():
         txt_a = sent.get("a", "")
         txt_b = sent.get("b", "")
 
-        # Compute STU probabilities
-        feats = extractor.extract_features(audio)
+        # Compute STU probabilities (use cached features if present)
+        feat_cache_f = root / "data" / "features" / f"{cid}.npy"
+        if feat_cache_f.exists():
+            feats = np.load(feat_cache_f)
+        else:
+            feats = extractor.extract_features(audio)
         T = len(feats)
         windows = []
         for t in range(T):

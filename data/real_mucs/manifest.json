@@ -1,0 +1,352 @@
+[
+  {
+    "clip_id": "mucs_0000",
+    "duration_s": 9.275,
+    "transcription": "\u0926\u094b\u0938\u094d\u0924\u094b\u0902 bash \u092e\u0947\u0902 nested \u0914\u0930 multilevel if statement \u0915\u0947 spoken tutorial \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0000.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0001",
+    "duration_s": 3.55,
+    "transcription": "\u0907\u0938 tutorial \u092e\u0947\u0902 \u0939\u092e \u0928\u093f\u092e\u094d\u0928 \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902 \u0938\u0940\u0916\u0947\u0902\u0917\u0947",
+    "wav_path": "data/real_mucs/wav/mucs_0001.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0002",
+    "duration_s": 2.55,
+    "transcription": "nested ifelse \u0914\u0930",
+    "wav_path": "data/real_mucs/wav/mucs_0002.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0003",
+    "duration_s": 3.55,
+    "transcription": "multilevel ifelse statement",
+    "wav_path": "data/real_mucs/wav/mucs_0003.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0004",
+    "duration_s": 5.55,
+    "transcription": "\u0939\u092e \u092f\u0939 \u0915\u0941\u091b \u0909\u0926\u093e\u0939\u0930\u0923 \u0909\u092a\u092f\u094b\u0917 \u0915\u0930\u0915\u0947 \u0915\u0930\u0947\u0902\u0917\u0947",
+    "wav_path": "data/real_mucs/wav/mucs_0004.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0005",
+    "duration_s": 6.55,
+    "transcription": "\u0907\u0938 tutorial \u0915\u0947 \u0905\u0928\u0941\u0938\u0930\u0923 \u0915\u0947 \u0932\u093f\u090f \u0906\u092a\u0915\u094b \u0932\u093f\u0928\u0915\u094d\u0938 operating system \u0938\u0947 \u092a\u0930\u093f\u091a\u093f\u0924 \u0939\u094b\u0928\u093e \u091a\u093e\u0939\u093f\u090f",
+    "wav_path": "data/real_mucs/wav/mucs_0005.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0006",
+    "duration_s": 7.55,
+    "transcription": "\u092f\u0926\u093f \u0928\u0939\u0940\u0902 \u0924\u094b \u0938\u092e\u094d\u092c\u0902\u0927\u093f\u0924 tutorials \u0915\u0947 \u0932\u093f\u090f \u0915\u0943\u092a\u092f\u093e \u0939\u092e\u093e\u0930\u0940 website \u092a\u0930 \u091c\u093e\u090f\u0901",
+    "wav_path": "data/real_mucs/wav/mucs_0006.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0007",
+    "duration_s": 3.55,
+    "transcription": "\u0907\u0938 tutorial \u0915\u0947 \u0932\u093f\u090f \u092e\u0948\u0902 \u0909\u092a\u092f\u094b\u0917 \u0915\u0930 \u0930\u0939\u0940 \u0939\u0942\u0901",
+    "wav_path": "data/real_mucs/wav/mucs_0007.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0008",
+    "duration_s": 4.55,
+    "transcription": "ubuntu \u0932\u093f\u0928\u0915\u094d\u0938 1204 os \u0914\u0930",
+    "wav_path": "data/real_mucs/wav/mucs_0008.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0009",
+    "duration_s": 4.55,
+    "transcription": "gnu bash version 4110",
+    "wav_path": "data/real_mucs/wav/mucs_0009.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0010",
+    "duration_s": 6.55,
+    "transcription": "\u0905\u092d\u094d\u092f\u093e\u0938 \u0915\u0947 \u0932\u093f\u090f gnu bash version 4 \u092f\u093e \u0909\u0938\u0938\u0947 \u0928\u090f \u0915\u0940 \u0938\u0932\u093e\u0939 \u0926\u0940 \u091c\u093e\u0924\u0940 \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0010.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0011",
+    "duration_s": 5.55,
+    "transcription": "\u0905\u092c nested ifelse statement \u0915\u093e flow \u092f\u093e\u0928\u0940 \u092a\u094d\u0930\u0935\u093e\u0939 \u0938\u092e\u091d\u0924\u0947 \u0939\u0948\u0902",
+    "wav_path": "data/real_mucs/wav/mucs_0011.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0012",
+    "duration_s": 7.55,
+    "transcription": "\u092f\u0939\u093e\u0901 \u092f\u0926\u093f condition 1 true \u0939\u0948 \u0924\u094b condition 2 \u092e\u0942\u0932\u094d\u092f\u093e\u0902\u0915\u093f\u0924 \u0915\u0940 \u091c\u093e\u090f\u0917\u0940",
+    "wav_path": "data/real_mucs/wav/mucs_0012.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0013",
+    "duration_s": 6.55,
+    "transcription": "\u092f\u0926\u093f \u0915\u0902\u0921\u0940\u0936\u0928 2 true \u0939\u0948 \u0924\u094b statement 1 \u0928\u093f\u0937\u094d\u092a\u093e\u0926\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u090f\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0013.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0014",
+    "duration_s": 9.55,
+    "transcription": "\u091c\u093f\u0938\u0915\u093e \u092e\u0924\u0932\u092c \u0939\u0948 \u0915\u0947\u0935\u0932 \u091c\u092c conditions 1 \u0914\u0930 2 \u0926\u094b\u0928\u094b\u0902 true \u0939\u0948\u0902 that statement 1 \u0928\u093f\u0937\u094d\u092a\u093e\u0926\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0014.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0015",
+    "duration_s": 6.55,
+    "transcription": "\u092f\u0926\u093f \u0915\u0902\u0921\u0940\u0936\u0928 1 false \u0939\u0948 \u0924\u094b statement 3 \u0928\u093f\u0937\u094d\u092a\u093e\u0926\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0015.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0016",
+    "duration_s": 6.55,
+    "transcription": "\u0914\u0930 \u092f\u0926\u093f condition 2 false \u0939\u0948 \u0924\u094b statement 2 \u0928\u093f\u0937\u094d\u092a\u093e\u0926\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0016.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0017",
+    "duration_s": 2.55,
+    "transcription": "\u090f\u0915 \u0909\u0926\u093e\u0939\u0930\u0923 \u0926\u0947\u0916\u0924\u0947 \u0939\u0948\u0902",
+    "wav_path": "data/real_mucs/wav/mucs_0017.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0018",
+    "duration_s": 5.55,
+    "transcription": "\u092e\u0948\u0902\u0928\u0947 nestedifelse sh file \u092e\u0947\u0902 code \u0932\u093f\u0916 \u0932\u093f\u092f\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0018.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0019",
+    "duration_s": 2.55,
+    "transcription": "\u092e\u0948\u0902 \u0907\u0938\u0947 \u0916\u094b\u0932\u0942\u0902\u0917\u0940",
+    "wav_path": "data/real_mucs/wav/mucs_0019.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0020",
+    "duration_s": 3.55,
+    "transcription": "\u0905\u092c \u092e\u0948\u0902 code \u0938\u092e\u091d\u093e\u0924\u0940 \u0939\u0942\u0901",
+    "wav_path": "data/real_mucs/wav/mucs_0020.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0021",
+    "duration_s": 2.55,
+    "transcription": "\u092f\u0939 \u0936\u0940\u092c\u0948\u0902\u0917 line \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0021.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0022",
+    "duration_s": 5.55,
+    "transcription": "variable name \u0915\u094b value anusha \u0928\u093f\u092f\u0941\u0915\u094d\u0924 \u0915\u0940 \u0917\u092f\u0940 \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0022.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0023",
+    "duration_s": 6.55,
+    "transcription": "variable password \u0915\u094b value abc123 \u0928\u093f\u092f\u0941\u0915\u094d\u0924 \u0915\u0940 \u0917\u092f\u0940 \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0023.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0024",
+    "duration_s": 6.55,
+    "transcription": "read command \u092e\u093e\u0928\u0915 input \u0938\u0947 data \u0915\u0940 \u090f\u0915 line \u0915\u094b \u092a\u0922\u093c\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0024.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0025",
+    "duration_s": 3.55,
+    "transcription": "hyphen p flag prompt \u0915\u094b \u0926\u093f\u0916\u093e\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0025.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0026",
+    "duration_s": 6.55,
+    "transcription": "hyphen p \u0915\u0947 \u092c\u093e\u0926 enter name: \u092f\u0939 string terminal \u092a\u0930 \u0926\u093f\u0916\u093e\u092f\u093e \u091c\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0026.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0027",
+    "duration_s": 7.55,
+    "transcription": "myname variable \u0939\u0948 \u091c\u094b \u092f\u0942\u091c\u093c\u0930 \u0915\u0947 \u0926\u094d\u0935\u093e\u0930\u093e \u092a\u094d\u0930\u0935\u093f\u0937\u094d\u091f \u0915\u093f\u092f\u093e \u0917\u092f\u093e text \u091c\u094b\u0915\u093f \u092f\u0942\u091c\u093c\u0930 input \u0939\u0948 \u0915\u094b \u0938\u0902\u091a\u093f\u0924 \u0915\u0930\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0027.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0028",
+    "duration_s": 6.55,
+    "transcription": "\u092a\u0939\u0932\u093e if statement \u0926\u094b variables myname \u0914\u0930 name \u0915\u0940 \u0924\u0941\u0932\u0928\u093e \u0915\u0930\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0028.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0029",
+    "duration_s": 7.55,
+    "transcription": "\u092f\u093e\u0928\u0940 \u092f\u0942\u091c\u093c\u0930 input \u0914\u0930 variable name \u092e\u0947\u0902 \u0938\u0902\u091a\u093f\u0924 value \u091c\u094b\u0915\u093f anusha \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0029.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0030",
+    "duration_s": 7.55,
+    "transcription": "\u0905\u0917\u0930 \u0926\u094b values \u092e\u093f\u0932\u0924\u0940 \u0939\u0948\u0902 \u0924\u094b \u0907\u0938 if statement \u092e\u0947\u0902 \u0936\u0947\u0937 code \u092e\u0942\u0932\u094d\u092f\u093e\u0902\u0915\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0030.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0031",
+    "duration_s": 8.55,
+    "transcription": "read command \u092a\u0922\u093c\u0924\u0940 \u0939\u0948 \u0914\u0930 variable mypassword \u092e\u0947\u0902 \u092a\u094d\u0930\u0935\u093f\u0937\u094d\u091f \u0915\u093f\u092f\u093e \u0939\u0941\u0906 password \u0938\u0902\u091a\u093f\u0924 \u0915\u0930\u0924\u0940 \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0031.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0032",
+    "duration_s": 3.55,
+    "transcription": "\u092f\u0939\u093e\u0901 hyphen s flag silent mode \u0915\u0947 \u0932\u093f\u090f \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0032.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0033",
+    "duration_s": 7.55,
+    "transcription": "\u0907\u0938\u0915\u093e \u092e\u0924\u0932\u092c \u0939\u0948 \u0915\u093f \u092f\u0942\u091c\u093c\u0930 \u0926\u094d\u0935\u093e\u0930\u093e \u092a\u094d\u0930\u0935\u093f\u0937\u094d\u091f \u0915\u093f\u092f\u093e \u0939\u0941\u0906 text terminal \u092a\u0930 \u092a\u094d\u0930\u0926\u0930\u094d\u0936\u093f\u0924 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u091c\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0033.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0034",
+    "duration_s": 3.55,
+    "transcription": "\u092f\u0939\u093e\u0901 \u0939\u092e\u093e\u0930\u0947 \u092a\u093e\u0938 ifelse statements \u0915\u093e \u090f\u0915 \u0905\u0928\u094d\u092f set \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0034.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0035",
+    "duration_s": 6.55,
+    "transcription": "ifelse statements \u0915\u093e \u092f\u0939 set \u092a\u0939\u0932\u0947 if \u092e\u0947\u0902 nested \u0915\u093f\u092f\u093e \u091c\u093e\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0035.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0036",
+    "duration_s": 7.55,
+    "transcription": "\u0926\u0942\u0938\u0930\u093e if statement variables mypassword \u0914\u0930 password \u0915\u0940 \u0924\u0941\u0932\u0928\u093e \u0915\u0930\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0036.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0037",
+    "duration_s": 6.55,
+    "transcription": "\u091c\u092c if condition true \u0939\u094b\u0924\u0940 \u0939\u0948 \u0924\u094b echo terminal \u092a\u0930 message welcome \u092a\u094d\u0930\u0926\u0930\u094d\u0936\u093f\u0924 \u0915\u0930\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0037.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0038",
+    "duration_s": 3.55,
+    "transcription": "\u092f\u093e\u0928\u0940 passwords \u092e\u093f\u0932\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0038.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0039",
+    "duration_s": 6.55,
+    "transcription": "e backslash escape \u0915\u0940 \u0935\u094d\u092f\u093e\u0936\u094d\u092f\u093e \u0938\u0902\u092d\u0935 \u092c\u0928\u093e\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0039.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0040",
+    "duration_s": 8.55,
+    "transcription": "\\n \u0928\u092f\u0940 line \u0915\u0947 \u0932\u093f\u090f \u0939\u0948; \u091c\u093f\u0938\u0915\u093e \u092e\u0924\u0932\u092c \u0939\u0948 string welcome printed \u0915\u093f\u092f\u093e \u091c\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0040.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0041",
+    "duration_s": 7.55,
+    "transcription": "\u091c\u092c if condition true \u0928\u0939\u0940\u0902 \u0939\u094b\u0924\u0940 \u0939\u0948 \u0924\u094b else condition \u0928\u093f\u0937\u094d\u092a\u093e\u0926\u093f\u0924 \u0915\u0940 \u091c\u093e\u090f\u0917\u0940;",
+    "wav_path": "data/real_mucs/wav/mucs_0041.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0042",
+    "duration_s": 6.55,
+    "transcription": "\u092f\u093e\u0928\u0940 \u091c\u092c passwords \u092e\u093f\u0932\u093e\u0928 \u0928\u0939\u0940\u0902 \u0939\u094b\u0924\u093e \u0939\u0948 \u0924\u094b else condition \u0928\u093f\u0937\u094d\u092a\u093e\u0926\u093f\u0924 \u0915\u0940 \u091c\u093e\u090f\u0917\u0940",
+    "wav_path": "data/real_mucs/wav/mucs_0042.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0043",
+    "duration_s": 5.55,
+    "transcription": "\u0907\u0938 \u0938\u094d\u0925\u093f\u0924\u093f \u092e\u0947\u0902 echo wrong password \u0926\u093f\u0916\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0043.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0044",
+    "duration_s": 4.55,
+    "transcription": "fi \u092d\u0940\u0924\u0930\u0940 ifelse statement \u0938\u092e\u093e\u092a\u094d\u0924 \u0915\u0930\u0924\u093e \u0939\u0948",
+    "wav_path": "data/real_mucs/wav/mucs_0044.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0045",
+    "duration_s": 4.55,
+    "transcription": "\u0905\u092a\u0928\u0947 \u092a\u0939\u0932\u0947 ifelse statement \u092a\u0930 \u0935\u093e\u092a\u0938 \u0906\u0924\u0947 \u0939\u0948\u0902",
+    "wav_path": "data/real_mucs/wav/mucs_0045.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0046",
+    "duration_s": 8.55,
+    "transcription": "\u0905\u0917\u0930 myname \u0914\u0930 name \u092e\u0947\u0902 values \u092e\u093f\u0932\u093e\u0928 \u0928\u0939\u0940\u0902 \u0939\u094b\u0924\u0940 \u0939\u0948\u0902 \u0924\u094b \u092f\u0939 else statement \u0928\u093f\u0937\u094d\u092a\u093e\u0926\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u092f\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0046.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0047",
+    "duration_s": 5.55,
+    "transcription": "\u092f\u0939 terminal \u092a\u0930 message wrong name echo \u0915\u0930\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0047.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0048",
+    "duration_s": 4.55,
+    "transcription": "fi \u092c\u0939\u0930\u0940 ifelse statement \u0938\u092e\u093e\u092a\u094d\u0924 \u0915\u0930\u0947\u0917\u093e",
+    "wav_path": "data/real_mucs/wav/mucs_0048.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  },
+  {
+    "clip_id": "mucs_0049",
+    "duration_s": 9.55,
+    "transcription": "\u0905\u092c \u0905\u092a\u0928\u0947 keyboard \u092a\u0930 ctrl + alt \u0914\u0930 t \u0915\u0940\u091c\u093c \u090f\u0915\u0938\u093e\u0925 \u0926\u092c\u093e\u0915\u0930 terminal window \u0916\u094b\u0932\u0947\u0902",
+    "wav_path": "data/real_mucs/wav/mucs_0049.wav",
+    "source": "dianavdavidson/MUCS-Hinglish"
+  }
+]

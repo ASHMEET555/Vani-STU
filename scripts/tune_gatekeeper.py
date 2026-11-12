@@ -50,10 +50,15 @@ def main():
     model.to(device)
 
     speech_clips, noise_clips = [], []
+    feat_cache = Path("data/features")
     for cid in splits["val"]:
         c = manifest[cid]
-        audio, _ = sf.read(c["wav_path"])
-        feat = extractor.extract_features(audio)
+        cache_file = feat_cache / f"{cid}.npy"
+        if cache_file.exists():
+            feat = np.load(cache_file)
+        else:
+            audio, _ = sf.read(c["wav_path"])
+            feat = extractor.extract_features(audio)
         labels = np.load(c["label_path"])
         m = min(len(feat), len(labels))
         probs = clip_probs(model, feat[:m], extractor, device)

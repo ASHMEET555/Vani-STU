@@ -1,0 +1,51 @@
+clip_id,duration_s,transcription,source
+mucs_0000,9.275,"दोस्तों bash में nested और multilevel if statement के spoken tutorial में आपका स्वागत है",MUCS-Hinglish
+mucs_0001,3.55,"इस tutorial में हम निम्न के बारे में सीखेंगे",MUCS-Hinglish
+mucs_0002,2.55,"nested ifelse और",MUCS-Hinglish
+mucs_0003,3.55,"multilevel ifelse statement",MUCS-Hinglish
+mucs_0004,5.55,"हम यह कुछ उदाहरण उपयोग करके करेंगे",MUCS-Hinglish
+mucs_0005,6.55,"इस tutorial के अनुसरण के लिए आपको लिनक्स operating system से परिचित होना चाहिए",MUCS-Hinglish
+mucs_0006,7.55,"यदि नहीं तो सम्बंधित tutorials के लिए कृपया हमारी website पर जाएँ",MUCS-Hinglish
+mucs_0007,3.55,"इस tutorial के लिए मैं उपयोग कर रही हूँ",MUCS-Hinglish
+mucs_0008,4.55,"ubuntu लिनक्स 1204 os और",MUCS-Hinglish
+mucs_0009,4.55,"gnu bash version 4110",MUCS-Hinglish
+mucs_0010,6.55,"अभ्यास के लिए gnu bash version 4 या उससे नए की सलाह दी जाती है",MUCS-Hinglish
+mucs_0011,5.55,"अब nested ifelse statement का flow यानी प्रवाह समझते हैं",MUCS-Hinglish
+mucs_0012,7.55,"यहाँ यदि condition 1 true है तो condition 2 मूल्यांकित की जाएगी",MUCS-Hinglish
+mucs_0013,6.55,"यदि कंडीशन 2 true है तो statement 1 निष्पादित किया जाएगा",MUCS-Hinglish
+mucs_0014,9.55,"जिसका मतलब है केवल जब conditions 1 और 2 दोनों true हैं that statement 1 निष्पादित किया जायेगा",MUCS-Hinglish
+mucs_0015,6.55,"यदि कंडीशन 1 false है तो statement 3 निष्पादित किया जायेगा",MUCS-Hinglish
+mucs_0016,6.55,"और यदि condition 2 false है तो statement 2 निष्पादित किया जायेगा",MUCS-Hinglish
+mucs_0017,2.55,"एक उदाहरण देखते हैं",MUCS-Hinglish
+mucs_0018,5.55,"मैंने nestedifelse sh file में code लिख लिया है",MUCS-Hinglish
+mucs_0019,2.55,"मैं इसे खोलूंगी",MUCS-Hinglish
+mucs_0020,3.55,"अब मैं code समझाती हूँ",MUCS-Hinglish
+mucs_0021,2.55,"यह शीबैंग line है",MUCS-Hinglish
+mucs_0022,5.55,"variable name को value anusha नियुक्त की गयी है",MUCS-Hinglish
+mucs_0023,6.55,"variable password को value abc123 नियुक्त की गयी है",MUCS-Hinglish
+mucs_0024,6.55,"read command मानक input से data की एक line को पढ़ता है",MUCS-Hinglish
+mucs_0025,3.55,"hyphen p flag prompt को दिखाता है",MUCS-Hinglish
+mucs_0026,6.55,"hyphen p के बाद enter name: यह string terminal पर दिखाया जायेगा",MUCS-Hinglish
+mucs_0027,7.55,"myname variable है जो यूज़र के द्वारा प्रविष्ट किया गया text जोकि यूज़र input है को संचित करता है",MUCS-Hinglish
+mucs_0028,6.55,"पहला if statement दो variables myname और name की तुलना करता है",MUCS-Hinglish
+mucs_0029,7.55,"यानी यूज़र input और variable name में संचित value जोकि anusha है",MUCS-Hinglish
+mucs_0030,7.55,"अगर दो values मिलती हैं तो इस if statement में शेष code मूल्यांकित किया जायेगा",MUCS-Hinglish
+mucs_0031,8.55,"read command पढ़ती है और variable mypassword में प्रविष्ट किया हुआ password संचित करती है",MUCS-Hinglish
+mucs_0032,3.55,"यहाँ hyphen s flag silent mode के लिए है",MUCS-Hinglish
+mucs_0033,7.55,"इसका मतलब है कि यूज़र द्वारा प्रविष्ट किया हुआ text terminal पर प्रदर्शित नहीं किया जायेगा",MUCS-Hinglish
+mucs_0034,3.55,"यहाँ हमारे पास ifelse statements का एक अन्य set है",MUCS-Hinglish
+mucs_0035,6.55,"ifelse statements का यह set पहले if में nested किया जाता है",MUCS-Hinglish
+mucs_0036,7.55,"दूसरा if statement variables mypassword और password की तुलना करता है",MUCS-Hinglish
+mucs_0037,6.55,"जब if condition true होती है तो echo terminal पर message welcome प्रदर्शित करता है",MUCS-Hinglish
+mucs_0038,3.55,"यानी passwords मिलता है",MUCS-Hinglish
+mucs_0039,6.55,"e backslash escape की व्याश्या संभव बनाता है",MUCS-Hinglish
+mucs_0040,8.55,"\n नयी line के लिए है; जिसका मतलब है string welcome printed किया जायेगा",MUCS-Hinglish
+mucs_0041,7.55,"जब if condition true नहीं होती है तो else condition निष्पादित की जाएगी;",MUCS-Hinglish
+mucs_0042,6.55,"यानी जब passwords मिलान नहीं होता है तो else condition निष्पादित की जाएगी",MUCS-Hinglish
+mucs_0043,5.55,"इस स्थिति में echo wrong password दिखायेगा",MUCS-Hinglish
+mucs_0044,4.55,"fi भीतरी ifelse statement समाप्त करता है",MUCS-Hinglish
+mucs_0045,4.55,"अपने पहले ifelse statement पर वापस आते हैं",MUCS-Hinglish
+mucs_0046,8.55,"अगर myname और name में values मिलान नहीं होती हैं तो यह else statement निष्पादित किया जायेगा",MUCS-Hinglish
+mucs_0047,5.55,"यह terminal पर message wrong name echo करेगा",MUCS-Hinglish
+mucs_0048,4.55,"fi बहरी ifelse statement समाप्त करेगा",MUCS-Hinglish
+mucs_0049,9.55,"अब अपने keyboard पर ctrl + alt और t कीज़ एकसाथ दबाकर terminal window खोलें",MUCS-Hinglish

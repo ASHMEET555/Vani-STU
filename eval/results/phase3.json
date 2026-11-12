@@ -1,248 +1,162 @@
 {
-  "tau": 0.8,
-  "n_consecutive": 3,
+  "tau": 0.7,
+  "n_consecutive": 5,
   "real": "real: pending recording",
   "models": {
     "stu": {
       "window_last10": {
         "per_class": {
           "SPEECH": {
-            "precision": 0.9978577549271637,
-            "recall": 0.9372233400402414,
-            "f1": 0.96659057895829,
-            "support": 4970
+            "precision": 0.9805528768884603,
+            "recall": 0.8327873327873327,
+            "f1": 0.9006495423678771,
+            "support": 7326
           },
           "NON_SPEECH": {
-            "precision": 0.989010989010989,
-            "recall": 1.0,
-            "f1": 0.994475138121547,
-            "support": 180
+            "precision": 0.17676767676767677,
+            "recall": 0.5,
+            "f1": 0.26119402985074625,
+            "support": 140
           },
           "THINKING_PAUSE": {
-            "precision": 0.674074074074074,
-            "recall": 0.19238900634249473,
-            "f1": 0.29934210526315796,
-            "support": 946
+            "precision": 0.36363636363636365,
+            "recall": 0.5074433656957928,
+            "f1": 0.42366927857335857,
+            "support": 1545
           },
           "END_OF_TURN": {
-            "precision": 0.5676855895196506,
-            "recall": 0.989345509893455,
-            "f1": 0.7214206437291898,
-            "support": 1314
+            "precision": 0.6614797416324134,
+            "recall": 0.7109498264436731,
+            "f1": 0.6853231939163498,
+            "support": 3169
           }
         },
         "confusion": [
           [
-            4658,
-            2,
-            84,
-            226
+            6101,
+            219,
+            652,
+            354
           ],
           [
+            20,
+            70,
             0,
-            180,
-            0,
-            0
+            50
           ],
           [
+            12,
             0,
-            0,
-            182,
-            764
+            784,
+            749
           ],
           [
-            10,
-            0,
-            4,
-            1300
+            89,
+            107,
+            720,
+            2253
           ]
         ]
       },
       "segments": {
         "durations": {
           "300": {
-            "premature_commit_rate": 0.14285714285714285,
-            "end_recall": 0.5,
-            "end_vs_pause_precision": 0.7777777777777778,
-            "end_vs_pause_f1": 0.6086956521739131,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.07407407407407407,
+            "end_recall": 0.3387096774193548,
+            "end_vs_pause_precision": 0.9130434782608695,
+            "end_vs_pause_f1": 0.49411764705882344,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           },
           "500": {
-            "premature_commit_rate": 0.2857142857142857,
-            "end_recall": 0.7857142857142857,
-            "end_vs_pause_precision": 0.7333333333333333,
-            "end_vs_pause_f1": 0.7586206896551724,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.1111111111111111,
+            "end_recall": 0.45161290322580644,
+            "end_vs_pause_precision": 0.9032258064516129,
+            "end_vs_pause_f1": 0.6021505376344086,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           },
           "700": {
-            "premature_commit_rate": 0.2857142857142857,
-            "end_recall": 0.7857142857142857,
-            "end_vs_pause_precision": 0.7333333333333333,
-            "end_vs_pause_f1": 0.7586206896551724,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.1111111111111111,
+            "end_recall": 0.46774193548387094,
+            "end_vs_pause_precision": 0.90625,
+            "end_vs_pause_f1": 0.6170212765957447,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           },
           "900": {
-            "premature_commit_rate": 0.2857142857142857,
-            "end_recall": 0.8571428571428571,
-            "end_vs_pause_precision": 0.75,
-            "end_vs_pause_f1": 0.7999999999999999,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.1111111111111111,
+            "end_recall": 0.4838709677419355,
+            "end_vs_pause_precision": 0.9090909090909091,
+            "end_vs_pause_f1": 0.631578947368421,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           },
           "1200": {
-            "premature_commit_rate": 0.35714285714285715,
-            "end_recall": 0.8571428571428571,
-            "end_vs_pause_precision": 0.7058823529411765,
-            "end_vs_pause_f1": 0.7741935483870968,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.18518518518518517,
+            "end_recall": 0.4838709677419355,
+            "end_vs_pause_precision": 0.8571428571428571,
+            "end_vs_pause_f1": 0.6185567010309277,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           }
         }
-      }
-    },
-    "gru": {
-      "window_last10": {
-        "per_class": {
-          "SPEECH": {
-            "precision": 0.9991416309012876,
-            "recall": 0.93682092555332,
-            "f1": 0.9669781931464174,
-            "support": 4970
-          },
-          "NON_SPEECH": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "support": 180
-          },
-          "THINKING_PAUSE": {
-            "precision": 0.6779089376053963,
-            "recall": 0.4249471458773784,
-            "f1": 0.5224171539961012,
-            "support": 946
-          },
-          "END_OF_TURN": {
-            "precision": 0.6125442589782498,
-            "recall": 0.921613394216134,
-            "f1": 0.7359465208143421,
-            "support": 1314
-          }
-        },
-        "confusion": [
-          [
-            4656,
-            0,
-            92,
-            222
-          ],
-          [
-            0,
-            180,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            402,
-            544
-          ],
-          [
-            4,
-            0,
-            99,
-            1211
-          ]
-        ]
       },
-      "segments": {
+      "segments_tau0.8_n3": {
         "durations": {
           "300": {
-            "premature_commit_rate": 0.5,
-            "end_recall": 0.9285714285714286,
-            "end_vs_pause_precision": 0.65,
-            "end_vs_pause_f1": 0.7647058823529412,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.037037037037037035,
+            "end_recall": 0.27419354838709675,
+            "end_vs_pause_precision": 0.9444444444444444,
+            "end_vs_pause_f1": 0.425,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           },
           "500": {
-            "premature_commit_rate": 0.5,
-            "end_recall": 0.9285714285714286,
-            "end_vs_pause_precision": 0.65,
-            "end_vs_pause_f1": 0.7647058823529412,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.037037037037037035,
+            "end_recall": 0.3387096774193548,
+            "end_vs_pause_precision": 0.9545454545454546,
+            "end_vs_pause_f1": 0.5,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           },
           "700": {
-            "premature_commit_rate": 0.5,
-            "end_recall": 0.9285714285714286,
-            "end_vs_pause_precision": 0.65,
-            "end_vs_pause_f1": 0.7647058823529412,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.037037037037037035,
+            "end_recall": 0.3709677419354839,
+            "end_vs_pause_precision": 0.9583333333333334,
+            "end_vs_pause_f1": 0.5348837209302326,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           },
           "900": {
-            "premature_commit_rate": 0.5,
-            "end_recall": 0.9285714285714286,
-            "end_vs_pause_precision": 0.65,
-            "end_vs_pause_f1": 0.7647058823529412,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.037037037037037035,
+            "end_recall": 0.3709677419354839,
+            "end_vs_pause_precision": 0.9583333333333334,
+            "end_vs_pause_f1": 0.5348837209302326,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           },
           "1200": {
-            "premature_commit_rate": 0.5,
-            "end_recall": 0.9285714285714286,
-            "end_vs_pause_precision": 0.65,
-            "end_vs_pause_f1": 0.7647058823529412,
-            "n_pause_segments": 14,
-            "n_end_segments": 14
+            "premature_commit_rate": 0.037037037037037035,
+            "end_recall": 0.3709677419354839,
+            "end_vs_pause_precision": 0.9583333333333334,
+            "end_vs_pause_f1": 0.5348837209302326,
+            "n_pause_segments": 27,
+            "n_end_segments": 62
           }
         }
       }
     }
   },
-  "benchmark": {
-    "stu_params": 45124,
-    "gru_params": 45394,
-    "filter_buffer_elements": 7200,
-    "stu_median_ms": 1.4319000001705717,
-    "stu_p90_ms": 2.013600002101157,
-    "gru_median_ms": 3.2269999974232633,
-    "gru_p90_ms": 4.228999998304062,
-    "feature_ms_per_20ms_hop_amortised": 0.02009950372174951,
-    "gatekeeper_check_ms": 0.007203599998319987,
-    "t_total_ms": 1.4592031038906412,
-    "source": "scripts/benchmark_stu.py"
-  },
-  "gatekeeper_calibration": {
-    "tau": 0.7,
-    "n_consecutive": 5,
-    "barge_in_threshold": 0.5,
-    "split": "validation only",
-    "validation_premature_900": 0.15789473684210525,
-    "validation_recall_900": 0.7368421052631579,
-    "meets_preregistered_gates": false
-  },
   "gate_outcome": {
-    "synthetic_test_tau0.8_n3": {
+    "synthetic_test_tau0.7_n5": {
       "stu": {
-        "premature_commit_rate": 0.2857142857142857,
-        "end_recall": 0.8571428571428571,
-        "end_vs_pause_precision": 0.75,
-        "end_vs_pause_f1": 0.7999999999999999,
-        "n_pause_segments": 14,
-        "n_end_segments": 14
-      },
-      "gru": {
-        "premature_commit_rate": 0.5,
-        "end_recall": 0.9285714285714286,
-        "end_vs_pause_precision": 0.65,
-        "end_vs_pause_f1": 0.7647058823529412,
-        "n_pause_segments": 14,
-        "n_end_segments": 14
+        "premature_commit_rate": 0.1111111111111111,
+        "end_recall": 0.4838709677419355,
+        "end_vs_pause_precision": 0.9090909090909091,
+        "end_vs_pause_f1": 0.631578947368421,
+        "n_pause_segments": 27,
+        "n_end_segments": 62
       }
     },
     "preregistered_gates": {
@@ -250,6 +164,6 @@
       "end_recall_900ms": ">=0.80"
     },
     "verdict": "FAIL",
-    "fallback": "Use STU as noise/barge-in gate with text rules and merge window for pauses (IMPLEMENTATION_PLAN Phase 3 Step 8); do not rely on STU premature-commit decision alone."
+    "fallback": "Use STU as noise/barge-in gate with text rules and merge window for pauses"
   }
 }

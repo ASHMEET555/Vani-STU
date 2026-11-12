@@ -80,7 +80,7 @@ def train_one(
         model = VaniGRU()
     model.to(dev)
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    print(f"{model_name}: trainable params={n_params} device={dev} rule={rule} seed={seed} train_windows={len(train_ds)} val_windows={len(val_ds)}")
+    print(f"{model_name}: trainable params={n_params} device={dev} rule={rule} seed={seed} train_windows={len(train_ds)} val_windows={len(val_ds)}", flush=True)
 
     train_loader = DataLoader(train_ds, batch_size=batch, shuffle=True)
     val_loader = DataLoader(val_ds, batch_size=batch)
@@ -157,7 +157,7 @@ def train_one(
         else:
             raise ValueError(f"Unknown rule {rule}")
 
-        print(f"epoch {epoch:02d} loss={rows[-1]['train_loss']:.4f} val_end_f1={f1:.4f} premature_proxy_500ms={proxy:.4f} score={score:.4f} lr={lr:.6f}")
+        print(f"epoch {epoch:02d} loss={rows[-1]['train_loss']:.4f} val_end_f1={f1:.4f} premature_proxy_500ms={proxy:.4f} score={score:.4f} lr={lr:.6f}", flush=True)
         if score > best_score:
             best_score = score
             best_f1 = f1
@@ -172,10 +172,13 @@ def train_one(
                 "epoch": epoch,
             }, ckpt_path)
 
-    with open(log_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader(); w.writerows(rows)
-    print(f"best val_end_f1={best_f1:.4f} score={best_score:.4f} ckpt={ckpt_path} log={log_path}")
+        # Write log incrementally so progress is preserved
+        with open(log_path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+
+    print(f"best val_end_f1={best_f1:.4f} score={best_score:.4f} ckpt={ckpt_path} log={log_path}", flush=True)
     return {"model": model_name, "rule": rule, "seed": seed, "params": n_params, "best_val_end_f1": best_f1, "score": best_score, "ckpt": str(ckpt_path), "log": str(log_path)}
 
 

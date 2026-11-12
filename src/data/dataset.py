@@ -118,12 +118,19 @@ def prepare_datasets(
         audio, sr = sf.read(wav_path)
         return audio, np.load(lab_path)
 
-    # Fixed log-F0 statistics from training-split audio only.
-    train_audios = [loaded[0] for cid in split_ids["train"] if (loaded := load_audio(cid)) is not None]
-    stats = compute_feat_stats(train_audios, path=feat_stats_path)
-    logger.info("Saved train log-F0 statistics to %s: %s", feat_stats_path, stats)
+    feat_stats_path = Path(feat_stats_path)
+    if feat_stats_path.exists():
+        logger.info("Using cached train log-F0 statistics from %s", feat_stats_path)
+    else:
+        # Fixed log-F0 statistics from training-split audio only.
+        train_audios = [loaded[0] for cid in split_ids["train"] if (loaded := load_audio(cid)) is not None]
+        stats = compute_feat_stats(train_audios, path=feat_stats_path)
+        logger.info("Saved train log-F0 statistics to %s: %s", feat_stats_path, stats)
 
     extractor = FeatureExtractor(feat_stats_path=feat_stats_path)
+    feat_cache_dir = Path("data/features")
+    feat_cache_dir.mkdir(parents=True, exist_ok=True)
+
     split_data = {}
     for name, ids in split_ids.items():
         items = []
@@ -132,7 +139,13 @@ def prepare_datasets(
             if loaded is None:
                 continue
             audio, labels = loaded
-            feat = extractor.extract_features(audio)
+            cache_file = feat_cache_dir / f"{cid}.npy"
+            if cache_file.exists():
+                feat = np.load(cache_file)
+            else:
+                feat = extractor.extract_features(audio)
+                np.save(cache_file, feat)
+
             min_len = min(feat.shape[0], labels.shape[0])
             items.append((feat[:min_len], labels[:min_len], cid))
         split_data[name] = items

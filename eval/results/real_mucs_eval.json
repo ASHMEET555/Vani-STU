@@ -1,0 +1,23 @@
+{
+  "dataset": "dianavdavidson/MUCS-Hinglish",
+  "total_clips": 50,
+  "total_frames": 14636,
+  "decision_rule": {
+    "tau": 0.8,
+    "n_consecutive": 3
+  },
+  "speech_frame_accuracy": 0.692,
+  "false_turn_end_cut_off_rate": 0.74,
+  "class_frame_distribution": {
+    "SPEECH": 10128,
+    "NON_SPEECH": 395,
+    "THINKING_PAUSE": 200,
+    "END_OF_TURN": 3913
+  },
+  "class_frame_percentages": {
+    "SPEECH": 69.2,
+    "NON_SPEECH": 2.7,
+    "THINKING_PAUSE": 1.37,
+    "END_OF_TURN": 26.74
+  }
+}

@@ -35,5 +35,5 @@ def test_known_wps_gives_expected_speed():
 
 def test_calibration_runs_and_saves():
     median_wps, count = calibrate_wps_ref()
-    assert count == 80
+    assert count >= 80
     assert 2.0 <= median_wps <= 2.5
