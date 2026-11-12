@@ -85,7 +85,13 @@ class GatekeeperStateMachine:
         self.speech_prob_history: List[float] = []
         self.interrupted_in_turn: bool = False
 
-    def handle_stu_probs(self, p_end: float, p_nonspeech: float, p_speech: float) -> List[Action]:
+    def handle_stu_probs(
+        self,
+        p_end: float,
+        p_nonspeech: float,
+        p_speech: float,
+        frame_rms: Optional[float] = None,
+    ) -> List[Action]:
         actions: List[Action] = []
 
         if self.state == GatekeeperState.AGENT_SPEAKING:
@@ -102,8 +108,11 @@ class GatekeeperStateMachine:
                 actions.append(Action("allow_barge_in"))
                 actions.append(Action("interrupt_tts"))
                 self.state = GatekeeperState.LISTENING
-            elif p_nonspeech > 0.5 or (p_speech <= self.barge_in_threshold):
-                actions.append(Action("block_barge_in"))
+            else:
+                # High energy acoustic noise transient -> block false barge-in
+                is_noise_transient = (p_nonspeech > 0.4) if frame_rms is None else (frame_rms > 0.025 and p_nonspeech > 0.4)
+                if is_noise_transient:
+                    actions.append(Action("block_barge_in"))
 
             return actions
 

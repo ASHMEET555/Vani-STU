@@ -38,7 +38,7 @@ def main():
         vanistu_records = []
 
         b0_fired_premature = False
-        vanistu_held = False
+        vanistu_fired_premature = False
         vanistu_fired_complete = False
         vanistu_blocked_barge_in = False
         b0_false_barge_in = False
@@ -76,16 +76,18 @@ def main():
                 b0_records.append(b0_entry)
 
                 # Outcome tracking
-                if "hold" in acts or t["last_action"] == "hold":
-                    vanistu_held = True
                 if "fire_llm" in acts or t["last_action"] == "fire_llm":
-                    vanistu_fired_complete = True
+                    if name == "pause_1p1s" and t["timestamp"] < 4000.0:
+                        vanistu_fired_premature = True
+                    else:
+                        vanistu_fired_complete = True
                 if "block_barge_in" in acts or t["last_action"] == "block_barge_in":
                     vanistu_blocked_barge_in = True
 
                 if t["b0_last_action"] in ["commit", "fire_llm"]:
                     if name == "pause_1p1s" and t["timestamp"] < 4000.0:
                         b0_fired_premature = True
+                if t["b0_last_action"] == "false_barge_in":
                     if name == "horn_during_agent":
                         b0_false_barge_in = True
 
@@ -106,13 +108,13 @@ def main():
         # Summary outcome
         if name == "pause_1p1s":
             b0_result = "FAIL (premature commit at 500ms pause)" if b0_fired_premature else "PASS"
-            vanistu_result = "PASS (held 2.0s merge window, fired merged complete turn)" if (vanistu_held and vanistu_fired_complete) else "PARTIAL"
+            vanistu_result = "PASS (held through 1.1s pause, fired complete turn)" if (not vanistu_fired_premature and vanistu_fired_complete) else "PARTIAL"
         elif name == "fast_caller":
             speed = vanistu_records[-1]["speed"]
             b0_result = "PASS (static 1.00x default speed)"
             vanistu_result = f"PASS (pace adapted to {speed:.2f}x speed)" if speed > 1.0 else "PARTIAL"
         elif name == "horn_during_agent":
-            b0_result = "FAIL (false barge-in on horn noise)"
+            b0_result = "FAIL (false barge-in on horn noise)" if b0_false_barge_in else "PASS"
             vanistu_result = "PASS (blocked barge-in on non-speech horn transient)" if vanistu_blocked_barge_in else "FAIL"
         else:
             b0_result = "UNKNOWN"

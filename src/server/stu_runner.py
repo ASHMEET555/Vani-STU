@@ -58,10 +58,10 @@ class STURunner:
         self.features_history = []  # list of (43,) feature vectors
         self.processed_frames = 0
 
-    def feed_pcm(self, pcm_chunk: bytes) -> list[Tuple[np.ndarray, float]]:
+    def feed_pcm(self, pcm_chunk: bytes) -> list[Tuple[np.ndarray, float, float]]:
         """
         Feed raw 16-bit 8kHz PCM bytes.
-        Returns list of (probs_4dim, latency_ms) for each completed 20ms frame hop.
+        Returns list of (probs_4dim, latency_ms, frame_rms) for each completed 20ms frame hop.
         """
         self.pcm_buffer.extend(pcm_chunk)
         results = []
@@ -72,6 +72,7 @@ class STURunner:
 
             # Convert to float32 samples [-1.0, 1.0]
             samples = np.frombuffer(frame_bytes, dtype=np.int16).astype(np.float32) / 32768.0
+            frame_rms = float(np.sqrt(np.mean(samples**2))) if len(samples) > 0 else 0.0
             self.audio_samples.extend(samples)
 
             arr = np.array(self.audio_samples, dtype=np.float32)
@@ -85,7 +86,7 @@ class STURunner:
             self.processed_frames += 1
 
             probs, ms = self._evaluate_window(self.features_history)
-            results.append((probs, ms))
+            results.append((probs, ms, frame_rms))
 
         return results
 

@@ -71,6 +71,8 @@ class CallSession:
         # In horn_during_agent scenario, agent is speaking at start
         if self.clip_id == "horn_during_agent":
             self.gatekeeper.handle_agent_audio_started()
+            self.b0_gatekeeper.set_agent_speaking(True)
+            self.transcript_text = "Agent: Aapka account verify ho gaya hai, kripya 2 minute line par bane rahein..."
 
         # Load cached transcript events if in replay mode
         self.stt_events = []
@@ -89,7 +91,7 @@ class CallSession:
         agent_audios = []
 
         frame_results = self.stu_runner.feed_pcm(pcm_data)
-        for probs, stu_ms in frame_results:
+        for probs, stu_ms, frame_rms in frame_results:
             self.current_time_ms += 20.0  # Each frame is 20ms
 
             # Classes: 0: SPEECH, 1: NON_SPEECH, 2: THINKING_PAUSE, 3: END_OF_TURN
@@ -124,7 +126,7 @@ class CallSession:
                 self._execute_action(act, agent_audios)
 
             # STU probabilities event to gatekeeper
-            gk_actions = self.gatekeeper.handle_stu_probs(p_end, p_nonspeech, p_speech)
+            gk_actions = self.gatekeeper.handle_stu_probs(p_end, p_nonspeech, p_speech, frame_rms=frame_rms)
             for act in gk_actions:
                 frame_actions.append(act.type)
                 self._execute_action(act, agent_audios)
@@ -138,12 +140,22 @@ class CallSession:
                         chosen = p
                         break
                 self.last_action_name = chosen
+            else:
+                self.last_action_name = "none"
 
             # Update B0 Baseline simulator
             is_speech_frame = (p_speech > 0.5)
-            b0_acts = self.b0_gatekeeper.handle_frame(is_speech_frame, transcript=matched_text or self.transcript_text)
+            # Energy VAD spike detection for baseline (horn / acoustic transient)
+            energy_spike = (frame_rms > 0.025)
+            b0_acts = self.b0_gatekeeper.handle_frame(
+                is_speech_frame,
+                energy_spike=energy_spike,
+                transcript=matched_text or self.transcript_text,
+            )
             if b0_acts:
                 self.b0_last_action = b0_acts[-1].type
+            else:
+                self.b0_last_action = "none"
 
             # Telemetry record (at each 20ms frame = 50 Hz, well above >=10 Hz requirement)
             telem = {

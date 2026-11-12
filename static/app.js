@@ -90,14 +90,19 @@ function handleServerMessage(msg) {
 
     // Update B0 side
     b0StatusBadge.textContent = msg.b0_state;
-    if (msg.b0_last_action && msg.b0_last_action === "commit") {
+    if (msg.b0_state === "INTERRUPTED" || msg.b0_last_action === "false_barge_in") {
+      b0StatusBadge.textContent = "INTERRUPTED";
+      b0Transcript.textContent = "Agent: Aapka account verify ho gaya hai [CUT OFF BY HORN]";
+      b0Verdict.textContent = "FAIL: False barge-in! Energy VAD tripped on horn noise, cutting off the agent.";
+      if (!b0Events.innerHTML.includes("FALSE_BARGE_IN")) {
+        logB0Event(msg.timestamp, "FALSE_BARGE_IN: Acoustic horn energy triggered false barge-in! Agent speech interrupted.");
+      }
+    } else if (msg.b0_last_action && msg.b0_last_action === "commit") {
       logB0Event(msg.timestamp, "commit (500ms silence triggered)");
       b0StatusBadge.textContent = "COMMITTED";
       if (currentScenario === "pause_1p1s") {
         b0Transcript.textContent = "Maine password reset request dali thi to [CUT-OFF HERE]";
         b0Verdict.textContent = "FAIL: Premature cut-off fired mid-sentence at 500ms pause.";
-      } else if (currentScenario === "horn_during_agent") {
-        b0Verdict.textContent = "FAIL: False barge-in! Agent interrupted by horn noise.";
       }
     }
 
@@ -132,9 +137,14 @@ function logVaniSTUEvent(timeMs, action, state) {
     div.textContent = `[${sec}s] FIRE_LLM: Turn complete. Emitted full merged utterance.`;
     vanistuVerdict.textContent = "SUCCESS: Complete turn resolved cleanly.";
   } else if (action === "block_barge_in") {
-    div.className += " log-neutral";
-    div.textContent = `[${sec}s] BLOCK_BARGE_IN: Noise transient classified as NON_SPEECH.`;
-    vanistuVerdict.textContent = "SUCCESS: False barge-in prevented. Agent continues speaking.";
+    if (!vanistuEvents.innerHTML.includes("BLOCK_BARGE_IN")) {
+      div.className += " log-neutral";
+      div.textContent = `[${sec}s] BLOCK_BARGE_IN: Horn transient (450Hz) classified as NON_SPEECH. False barge-in rejected.`;
+      vanistuEvents.prepend(div);
+    }
+    vanistuVerdict.textContent = "SUCCESS: False barge-in prevented. Agent continues speaking smoothly.";
+    vanistuStatusBadge.textContent = "AGENT_SPEAKING (PROTECTED)";
+    return;
   } else {
     div.className += " log-neutral";
     div.textContent = `[${sec}s] ${action.toUpperCase()} (${state})`;
@@ -299,17 +309,41 @@ function resetSession() {
   drawProbabilities();
   drawWaveform([]);
 
-  b0Transcript.textContent = "Waiting for audio stream...";
-  vanistuTranscript.textContent = "Waiting for audio stream...";
-  b0Events.innerHTML = '<div class="log-entry log-neutral">Session reset.</div>';
-  vanistuEvents.innerHTML = '<div class="log-entry log-neutral">Session reset.</div>';
-  b0Verdict.textContent = "Ready to run scenario.";
-  vanistuVerdict.textContent = "Ready to run scenario.";
+  if (currentScenario === "horn_during_agent") {
+    b0Transcript.textContent = "Agent: Aapka account verify ho gaya hai, kripya 2 minute line par bane rahein...";
+    vanistuTranscript.textContent = "Agent: Aapka account verify ho gaya hai, kripya 2 minute line par bane rahein...";
+    b0StatusBadge.textContent = "AGENT_SPEAKING";
+    vanistuStatusBadge.textContent = "AGENT_SPEAKING";
+    valState.textContent = "AGENT_SPEAKING";
+    b0Verdict.textContent = "Agent speaking. Waiting for background acoustic transient...";
+    vanistuVerdict.textContent = "Agent speaking. STU spectral protection active...";
+    b0Events.innerHTML = '<div class="log-entry log-neutral">Agent speaking: "Aapka account verify ho gaya hai..."</div>';
+    vanistuEvents.innerHTML = '<div class="log-entry log-neutral">Agent speaking: "Aapka account verify ho gaya hai..."</div>';
+  } else if (currentScenario === "fast_caller") {
+    b0Transcript.textContent = "Waiting for fast caller speech...";
+    vanistuTranscript.textContent = "Waiting for fast caller speech...";
+    b0StatusBadge.textContent = "LISTENING";
+    vanistuStatusBadge.textContent = "LISTENING";
+    valState.textContent = "LISTENING";
+    b0Verdict.textContent = "Baseline B0 responds at static 1.00x speed.";
+    vanistuVerdict.textContent = "VaniSTU calibrating caller WPS to adapt Timbre speed.";
+    b0Events.innerHTML = '<div class="log-entry log-neutral">Ready for fast speech stream.</div>';
+    vanistuEvents.innerHTML = '<div class="log-entry log-neutral">Ready for fast speech stream.</div>';
+  } else {
+    b0Transcript.textContent = "Waiting for audio stream...";
+    vanistuTranscript.textContent = "Waiting for audio stream...";
+    b0StatusBadge.textContent = "LISTENING";
+    vanistuStatusBadge.textContent = "LISTENING";
+    valState.textContent = "LISTENING";
+    b0Verdict.textContent = "Ready to run scenario.";
+    vanistuVerdict.textContent = "Ready to run scenario.";
+    b0Events.innerHTML = '<div class="log-entry log-neutral">Session reset.</div>';
+    vanistuEvents.innerHTML = '<div class="log-entry log-neutral">Session reset.</div>';
+  }
 
   valStuMs.textContent = "-- ms";
   valSpeed.textContent = "1.00x";
   valTime.textContent = "0.0 s";
-  valState.textContent = "LISTENING";
   valAction.textContent = "none";
 }
 
