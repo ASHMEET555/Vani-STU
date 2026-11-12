@@ -90,6 +90,16 @@ function handleServerMessage(msg) {
 
     // Update B0 side
     b0StatusBadge.textContent = msg.b0_state;
+
+    // Prisma STT transcripts stream live to B0 transcript pane
+    if (msg.transcript) {
+      if (currentScenario === "fast_caller") {
+        b0Transcript.textContent = msg.transcript;
+      } else if (currentScenario === "pause_1p1s" && msg.b0_state !== "COMMITTED") {
+        b0Transcript.textContent = msg.transcript;
+      }
+    }
+
     if (msg.b0_state === "INTERRUPTED" || msg.b0_last_action === "false_barge_in") {
       b0StatusBadge.textContent = "INTERRUPTED";
       b0Transcript.textContent = "Agent: Aapka account verify ho gaya hai [CUT OFF BY HORN]";
@@ -103,6 +113,8 @@ function handleServerMessage(msg) {
       if (currentScenario === "pause_1p1s") {
         b0Transcript.textContent = "Maine password reset request dali thi to [CUT-OFF HERE]";
         b0Verdict.textContent = "FAIL: Premature cut-off fired mid-sentence at 500ms pause.";
+      } else if (currentScenario === "fast_caller") {
+        b0Verdict.textContent = "STATIC: Responds at standard 1.00x speed (no pace adaptation for fast 4.2 WPS caller).";
       }
     }
 
@@ -134,8 +146,14 @@ function logVaniSTUEvent(timeMs, action, state) {
     vanistuVerdict.textContent = "HOLDING: Merge window active. Waiting for resume.";
   } else if (action === "fire_llm") {
     div.className += " log-success";
-    div.textContent = `[${sec}s] FIRE_LLM: Turn complete. Emitted full merged utterance.`;
-    vanistuVerdict.textContent = "SUCCESS: Complete turn resolved cleanly.";
+    if (currentScenario === "fast_caller") {
+      div.textContent = `[${sec}s] FIRE_LLM: Turn complete. Timbre TTS accelerated to 1.15x speed.`;
+      vanistuVerdict.textContent = "PASS: Fast caller (4.2 WPS) detected. Timbre TTS accelerated to 1.15x speed.";
+    } else {
+      div.textContent = `[${sec}s] FIRE_LLM: Turn complete. Emitted full merged utterance.`;
+      vanistuVerdict.textContent = "SUCCESS: Complete turn resolved cleanly.";
+    }
+  }
   } else if (action === "block_barge_in") {
     if (!vanistuEvents.innerHTML.includes("BLOCK_BARGE_IN")) {
       div.className += " log-neutral";

@@ -19,6 +19,7 @@ class B0Gatekeeper:
         self.current_text = ""
         self.state = "LISTENING"
         self.last_action = "none"
+        self.speech_started = False
 
     def set_agent_speaking(self, speaking: bool = True):
         self.state = "AGENT_SPEAKING" if speaking else "LISTENING"
@@ -47,10 +48,13 @@ class B0Gatekeeper:
             return actions
 
         if is_speech:
+            self.speech_started = True
             self.consecutive_silence_frames = 0
             self.state = "LISTENING"
         else:
-            self.consecutive_silence_frames += 1
+            # Silence is only counted after caller speech has begun
+            if self.speech_started:
+                self.consecutive_silence_frames += 1
 
         if self.state == "LISTENING" and self.consecutive_silence_frames >= self.silence_threshold_frames:
             # 500 ms silence reached -> fire immediately!
@@ -69,3 +73,4 @@ class B0Gatekeeper:
         self.current_text = ""
         self.state = "LISTENING"
         self.last_action = "none"
+        self.speech_started = False
