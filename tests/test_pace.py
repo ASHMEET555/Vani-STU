@@ -33,7 +33,8 @@ def test_known_wps_gives_expected_speed():
     assert speed_elevated == 1.1
 
 
-def test_calibration_runs_and_saves():
-    median_wps, count = calibrate_wps_ref()
+def test_calibration_runs_and_saves(tmp_path):
+    out_file = tmp_path / "pace.yaml"
+    median_wps, count = calibrate_wps_ref(out_config_path=out_file)
     assert count >= 80
     assert 2.0 <= median_wps <= 2.5

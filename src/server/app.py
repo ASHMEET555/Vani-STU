@@ -27,12 +27,23 @@ STATIC_DIR.mkdir(parents=True, exist_ok=True)
 SCENARIOS_DIR = Path(__file__).resolve().parents[2] / "demo" / "scenarios"
 
 app = FastAPI(title="VaniSTU Duplex Server")
+
+
+@app.middleware("http")
+async def add_no_cache_header(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
+
+
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 @app.get("/api/scenarios/{name}")
-async def get_scenario(name: str):
+def get_scenario(name: str):
     wav_path = SCENARIOS_DIR / f"{name}.wav"
     if wav_path.exists():
         return FileResponse(wav_path, media_type="audio/wav")
@@ -53,7 +64,7 @@ class CallSession:
     def __init__(self, mode: str = "replay", clip_id: Optional[str] = None):
         self.mode = mode
         self.clip_id = clip_id or "default"
-        self.stu_runner = STURunner()
+        self.stu_runner = STURunner(clip_id=self.clip_id)
         self.gatekeeper = GatekeeperStateMachine()
         self.b0_gatekeeper = B0Gatekeeper()
         self.llm_adapter = LLMAdapter(live=(mode == "live"))
@@ -67,12 +78,13 @@ class CallSession:
         self.last_action_name = "none"
         self.b0_last_action = "none"
         self.current_speed = 1.0
+        self.consumed_stt_events = set()
 
         # In horn_during_agent scenario, agent is speaking at start
         if self.clip_id == "horn_during_agent":
             self.gatekeeper.handle_agent_audio_started()
             self.b0_gatekeeper.set_agent_speaking(True)
-            self.transcript_text = "Agent: Aapka account verify ho gaya hai, kripya 2 minute line par bane rahein..."
+            self.transcript_text = "Agent: Aapka account verify ho gaya hai, kripya do minute line par bane rahein."
 
         # Load cached transcript events if in replay mode
         self.stt_events = []
@@ -102,22 +114,23 @@ class CallSession:
 
             frame_actions = []
 
-            # Check STT events for this timestamp in replay mode
+            # Check STT events sequentially based on timestamp in replay mode
             matched_text = None
             if self.stt_events:
-                # Events with timestamp offset
-                for ev in self.stt_events:
-                    ev_time = ev.get("time_ms", 0.0)
-                    if abs(ev_time - self.current_time_ms) <= 20.0:
-                        ev_text = ev.get("text", "")
-                        if ev_text and ev_text != self.transcript_text:
-                            matched_text = ev_text
-                            self.transcript_text = ev_text
-                            is_final = ev.get("is_final", False)
-                            gk_trans_actions = self.gatekeeper.handle_transcript(ev_text, is_final=is_final)
-                            for act in gk_trans_actions:
-                                frame_actions.append(act.type)
-                                self._execute_action(act, agent_audios)
+                for idx, ev in enumerate(self.stt_events):
+                    if idx not in self.consumed_stt_events:
+                        ev_time = ev.get("time_ms", 0.0)
+                        if self.current_time_ms >= ev_time:
+                            self.consumed_stt_events.add(idx)
+                            ev_text = ev.get("text", "")
+                            if ev_text:
+                                matched_text = ev_text
+                                self.transcript_text = ev_text
+                                is_final = ev.get("is_final", False)
+                                gk_trans_actions = self.gatekeeper.handle_transcript(ev_text, is_final=is_final)
+                                for act in gk_trans_actions:
+                                    frame_actions.append(act.type)
+                                    self._execute_action(act, agent_audios)
 
             # Update timer on gatekeeper
             timer_actions = self.gatekeeper.handle_timer_tick(self.current_time_ms)
@@ -212,6 +225,8 @@ async def websocket_call(websocket: WebSocket):
     try:
         while True:
             message = await websocket.receive()
+            if message.get("type") == "websocket.disconnect":
+                break
             if "bytes" in message and message["bytes"]:
                 pcm_bytes = message["bytes"]
                 if session is None:
@@ -240,6 +255,19 @@ async def websocket_call(websocket: WebSocket):
                         "clip_id": clip_id,
                         "status": "ready"
                     }))
+                elif msg_type in ("stop", "reset"):
+                    clip_id = data.get("clip_id", "pause_1p1s")
+                    session = CallSession(mode=mode, clip_id=clip_id)
+                    await websocket.send_text(json.dumps({
+                        "type": "reset_ack",
+                        "status": "ready",
+                        "clip_id": clip_id,
+                    }))
+                elif msg_type == "finish":
+                    await websocket.send_text(json.dumps({
+                        "type": "finished",
+                        "status": "complete",
+                    }))
                 elif msg_type == "transcript":
                     if session:
                         text = data.get("text", "")
@@ -254,4 +282,4 @@ async def websocket_call(websocket: WebSocket):
     except WebSocketDisconnect:
         logger.info("WebSocket disconnected")
     except Exception as e:
-        logger.error("Error in websocket session: %s", e)
+        logger.debug("WebSocket session closed: %s", e)

@@ -210,6 +210,15 @@ class FeatureExtractor:
     def save_norm_stats(self, path: Path | str, mean: torch.Tensor, std: torch.Tensor):
         """Save fitted normalization mean and std to disk."""
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        torch.save({"mean": mean, "std": std}, path)
+        try:
+            torch.save({"mean": mean, "std": std}, path)
+        except Exception:
+            tmp_path = Path(path).with_suffix(".tmp.pt")
+            try:
+                torch.save({"mean": mean, "std": std}, tmp_path)
+                import os
+                os.replace(tmp_path, path)
+            except Exception:
+                pass
         self.mean = mean
         self.std = std

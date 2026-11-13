@@ -197,6 +197,26 @@ body {
   background: #20b8a4;
 }
 
+.btn-audio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-primary);
+  color: var(--accent-teal);
+  border: 1px solid var(--accent-teal);
+  padding: 10px 14px;
+}
+
+.btn-audio:hover {
+  background: var(--accent-teal-subtle);
+}
+
+.btn-audio.muted {
+  color: var(--text-muted);
+  border-color: var(--border-color);
+  background: transparent;
+}
+
 .btn-secondary {
   background: transparent;
   color: var(--text-secondary);

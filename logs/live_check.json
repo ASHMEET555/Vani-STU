@@ -1,19 +1,19 @@
 {
-  "timestamp_utc": "2026-11-09 23:07:06 UTC",
+  "timestamp_utc": "2026-11-13 17:23:20 UTC",
   "has_api_key": true,
   "tts": {
     "status": "success",
     "text": "Namaste, VaniSTU turn taking system live test.",
-    "bytes_received": 56364,
-    "estimated_duration_sec": 3.52,
-    "latency_ms": 1336.93
+    "bytes_received": 53804,
+    "estimated_duration_sec": 3.36,
+    "latency_ms": 900.41
   },
   "stt": {
     "status": "success",
-    "audio_duration_sec": 7.04,
+    "audio_duration_sec": 6.4,
     "transcript_count": 1,
-    "transcript": "\u092a\u0939\u0932\u0947 \u0924\u094b \u0915\u0902\u092a\u094d\u0932\u0947\u0902\u091f \u0930\u0947\u0938\u094b\u0932\u094d\u0935\u0947 \u0928\u0939\u0940\u0902 \u0939\u0941\u0908 \u0914\u0930 \u092e\u0941\u091d\u0947 \u0915\u0949\u092e\u094d\u092a\u0928\u094d\u0938\u0947\u0936\u0928 \u092e\u093f\u0932\u0928\u093e \u091a\u093e\u0939\u093f\u090f \u0907\u0938 \u0921\u093f\u0932\u0947 \u0915\u0947 \u0932\u093f\u090f",
-    "latency_ms": 5390.11
+    "transcript": "\u092e\u0948\u0902 \u092a\u093f\u091b\u0932\u0947 2 \u0918\u0902\u091f\u0947 \u0938\u0947 \u0932\u0949\u0917\u093f\u0928 \u0915\u0930\u0928\u0947 \u0915\u0940 \u0915\u094b\u0936\u0940\u0936 \u0915\u0930 \u0930\u0939\u093e \u0939\u0942\u0901 \u092a\u0930 \u0915\u094d\u092f\u093e \u092c\u094d\u0930\u093e\u0902\u091a \u0935\u093f\u091c\u093f\u091f \u0915\u0930\u0928\u093e \u092e\u093e\u0902\u0921\u0947\u091f\u094b\u0930\u0940 \u0939\u0948 \u0907\u0938\u0915\u0947 \u0932\u093f\u090f",
+    "latency_ms": 5005.28
   },
   "live_mode_verified": true
 }

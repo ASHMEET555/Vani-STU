@@ -39,14 +39,26 @@
           </button>
           <button class="btn btn-scenario" data-scenario="fast_caller" id="btn-scen-2">
             <span class="scenario-label">Scenario 2</span>
-            <span class="scenario-name">Fast Caller (Pace Adaptation)</span>
+            <span class="scenario-name">Fast Caller (Pace Match)</span>
           </button>
           <button class="btn btn-scenario" data-scenario="horn_during_agent" id="btn-scen-3">
             <span class="scenario-label">Scenario 3</span>
-            <span class="scenario-name">Car Horn During Speech</span>
+            <span class="scenario-name">Car Horn Barge-in</span>
+          </button>
+          <button class="btn btn-scenario" data-scenario="mucs_real_human" id="btn-scen-4">
+            <span class="scenario-label">Scenario 4</span>
+            <span class="scenario-name">Real Human (MUCS)</span>
+          </button>
+          <button class="btn btn-scenario" data-scenario="delhi_bazaar_noise" id="btn-scen-5">
+            <span class="scenario-label">Scenario 5</span>
+            <span class="scenario-name">Delhi Bazaar Noise</span>
           </button>
         </div>
         <div class="playback-controls">
+          <button class="btn btn-audio" id="btn-sound" title="Toggle audio speaker playback">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">Audio: ON</span>
+          </button>
           <button class="btn btn-primary" id="btn-play">Run Scenario</button>
           <button class="btn btn-secondary" id="btn-reset">Reset</button>
         </div>
@@ -134,7 +146,7 @@
           <div class="pane-group">
             <label class="pane-label">Turn Decision Event Log</label>
             <div class="event-log vanistu-log" id="vanistu-events">
-              <div class="log-entry log-neutral">STU weights loaded (checkpoints/final/v2_seed42.pt). Gatekeeper ready.</div>
+              <div class="log-entry log-neutral">STU causal Hankel weights loaded (checkpoints/best.pt). Gatekeeper ready.</div>
             </div>
           </div>
 
@@ -237,6 +249,6 @@
     </footer>
   </div>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=20261113_4"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ import soundfile as sf
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.server.app import CallSession
 
-SCENARIOS = ["pause_1p1s", "fast_caller", "horn_during_agent"]
+SCENARIOS = ["pause_1p1s", "fast_caller", "horn_during_agent", "mucs_real_human", "delhi_bazaar_noise"]
 
 
 def main():
@@ -79,13 +79,21 @@ def main():
                 if "fire_llm" in acts or t["last_action"] == "fire_llm":
                     if name == "pause_1p1s" and t["timestamp"] < 4000.0:
                         vanistu_fired_premature = True
+                    elif name == "mucs_real_human" and t["timestamp"] < 3000.0:
+                        vanistu_fired_premature = True
+                    elif name == "delhi_bazaar_noise" and t["timestamp"] < 4500.0:
+                        vanistu_fired_premature = True
                     else:
                         vanistu_fired_complete = True
                 if "block_barge_in" in acts or t["last_action"] == "block_barge_in":
                     vanistu_blocked_barge_in = True
 
-                if t["b0_last_action"] in ["commit", "fire_llm"]:
+                if t["b0_last_action"] in ["commit", "fire_llm"] or t["b0_state"] == "COMMITTED":
                     if name == "pause_1p1s" and t["timestamp"] < 4000.0:
+                        b0_fired_premature = True
+                    elif name == "mucs_real_human" and t["timestamp"] < 3000.0:
+                        b0_fired_premature = True
+                    elif name == "delhi_bazaar_noise" and t["timestamp"] < 4500.0:
                         b0_fired_premature = True
                 if t["b0_last_action"] == "false_barge_in":
                     if name == "horn_during_agent":
@@ -116,6 +124,12 @@ def main():
         elif name == "horn_during_agent":
             b0_result = "FAIL (false barge-in on horn noise)" if b0_false_barge_in else "PASS"
             vanistu_result = "PASS (blocked barge-in on non-speech horn transient)" if vanistu_blocked_barge_in else "FAIL"
+        elif name == "mucs_real_human":
+            b0_result = "FAIL (premature cut-off in 800ms human hesitation)" if b0_fired_premature else "PASS"
+            vanistu_result = "PASS (clean causal tracking on real human voice acoustics, held through hesitation)" if (not vanistu_fired_premature and vanistu_fired_complete) else "PARTIAL"
+        elif name == "delhi_bazaar_noise":
+            b0_result = "FAIL (premature cut-off in 850ms market pause)" if b0_fired_premature else "PASS"
+            vanistu_result = "PASS (Hankel filters held through market commotion, resolved complete turn)" if (not vanistu_fired_premature and vanistu_fired_complete) else "PARTIAL"
         else:
             b0_result = "UNKNOWN"
             vanistu_result = "UNKNOWN"

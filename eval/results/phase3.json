@@ -7,96 +7,96 @@
       "window_last10": {
         "per_class": {
           "SPEECH": {
-            "precision": 0.9805528768884603,
-            "recall": 0.8327873327873327,
-            "f1": 0.9006495423678771,
+            "precision": 0.9804641598119859,
+            "recall": 0.9111384111384111,
+            "f1": 0.9445309183529078,
             "support": 7326
           },
           "NON_SPEECH": {
-            "precision": 0.17676767676767677,
+            "precision": 0.3465346534653465,
             "recall": 0.5,
-            "f1": 0.26119402985074625,
+            "f1": 0.4093567251461988,
             "support": 140
           },
           "THINKING_PAUSE": {
-            "precision": 0.36363636363636365,
-            "recall": 0.5074433656957928,
-            "f1": 0.42366927857335857,
+            "precision": 0.40080506037952845,
+            "recall": 0.4511326860841424,
+            "f1": 0.42448233861144946,
             "support": 1545
           },
           "END_OF_TURN": {
-            "precision": 0.6614797416324134,
-            "recall": 0.7109498264436731,
-            "f1": 0.6853231939163498,
+            "precision": 0.6607403089478286,
+            "recall": 0.715367623856106,
+            "f1": 0.6869696969696969,
             "support": 3169
           }
         },
         "confusion": [
           [
-            6101,
-            219,
-            652,
-            354
+            6675,
+            37,
+            282,
+            332
           ],
           [
-            20,
+            42,
             70,
             0,
-            50
+            28
           ],
           [
-            12,
+            44,
             0,
-            784,
-            749
+            697,
+            804
           ],
           [
-            89,
-            107,
-            720,
-            2253
+            47,
+            95,
+            760,
+            2267
           ]
         ]
       },
       "segments": {
         "durations": {
           "300": {
-            "premature_commit_rate": 0.07407407407407407,
-            "end_recall": 0.3387096774193548,
-            "end_vs_pause_precision": 0.9130434782608695,
-            "end_vs_pause_f1": 0.49411764705882344,
+            "premature_commit_rate": 0.4074074074074074,
+            "end_recall": 0.8064516129032258,
+            "end_vs_pause_precision": 0.819672131147541,
+            "end_vs_pause_f1": 0.8130081300813008,
             "n_pause_segments": 27,
             "n_end_segments": 62
           },
           "500": {
-            "premature_commit_rate": 0.1111111111111111,
-            "end_recall": 0.45161290322580644,
-            "end_vs_pause_precision": 0.9032258064516129,
-            "end_vs_pause_f1": 0.6021505376344086,
+            "premature_commit_rate": 0.5185185185185185,
+            "end_recall": 0.8225806451612904,
+            "end_vs_pause_precision": 0.7846153846153846,
+            "end_vs_pause_f1": 0.8031496062992126,
             "n_pause_segments": 27,
             "n_end_segments": 62
           },
           "700": {
-            "premature_commit_rate": 0.1111111111111111,
-            "end_recall": 0.46774193548387094,
-            "end_vs_pause_precision": 0.90625,
-            "end_vs_pause_f1": 0.6170212765957447,
+            "premature_commit_rate": 0.5555555555555556,
+            "end_recall": 0.8225806451612904,
+            "end_vs_pause_precision": 0.7727272727272727,
+            "end_vs_pause_f1": 0.796875,
             "n_pause_segments": 27,
             "n_end_segments": 62
           },
           "900": {
-            "premature_commit_rate": 0.1111111111111111,
-            "end_recall": 0.4838709677419355,
-            "end_vs_pause_precision": 0.9090909090909091,
-            "end_vs_pause_f1": 0.631578947368421,
+            "premature_commit_rate": 0.5925925925925926,
+            "end_recall": 0.8709677419354839,
+            "end_vs_pause_precision": 0.7714285714285715,
+            "end_vs_pause_f1": 0.8181818181818182,
             "n_pause_segments": 27,
             "n_end_segments": 62
           },
           "1200": {
-            "premature_commit_rate": 0.18518518518518517,
-            "end_recall": 0.4838709677419355,
-            "end_vs_pause_precision": 0.8571428571428571,
-            "end_vs_pause_f1": 0.6185567010309277,
+            "premature_commit_rate": 0.6666666666666666,
+            "end_recall": 0.8709677419354839,
+            "end_vs_pause_precision": 0.75,
+            "end_vs_pause_f1": 0.8059701492537312,
             "n_pause_segments": 27,
             "n_end_segments": 62
           }
@@ -105,42 +105,42 @@
       "segments_tau0.8_n3": {
         "durations": {
           "300": {
-            "premature_commit_rate": 0.037037037037037035,
-            "end_recall": 0.27419354838709675,
-            "end_vs_pause_precision": 0.9444444444444444,
-            "end_vs_pause_f1": 0.425,
+            "premature_commit_rate": 0.3333333333333333,
+            "end_recall": 0.8064516129032258,
+            "end_vs_pause_precision": 0.847457627118644,
+            "end_vs_pause_f1": 0.8264462809917354,
             "n_pause_segments": 27,
             "n_end_segments": 62
           },
           "500": {
-            "premature_commit_rate": 0.037037037037037035,
-            "end_recall": 0.3387096774193548,
-            "end_vs_pause_precision": 0.9545454545454546,
-            "end_vs_pause_f1": 0.5,
+            "premature_commit_rate": 0.4444444444444444,
+            "end_recall": 0.8064516129032258,
+            "end_vs_pause_precision": 0.8064516129032258,
+            "end_vs_pause_f1": 0.8064516129032258,
             "n_pause_segments": 27,
             "n_end_segments": 62
           },
           "700": {
-            "premature_commit_rate": 0.037037037037037035,
-            "end_recall": 0.3709677419354839,
-            "end_vs_pause_precision": 0.9583333333333334,
-            "end_vs_pause_f1": 0.5348837209302326,
+            "premature_commit_rate": 0.5185185185185185,
+            "end_recall": 0.8064516129032258,
+            "end_vs_pause_precision": 0.78125,
+            "end_vs_pause_f1": 0.7936507936507936,
             "n_pause_segments": 27,
             "n_end_segments": 62
           },
           "900": {
-            "premature_commit_rate": 0.037037037037037035,
-            "end_recall": 0.3709677419354839,
-            "end_vs_pause_precision": 0.9583333333333334,
-            "end_vs_pause_f1": 0.5348837209302326,
+            "premature_commit_rate": 0.5925925925925926,
+            "end_recall": 0.8709677419354839,
+            "end_vs_pause_precision": 0.7714285714285715,
+            "end_vs_pause_f1": 0.8181818181818182,
             "n_pause_segments": 27,
             "n_end_segments": 62
           },
           "1200": {
-            "premature_commit_rate": 0.037037037037037035,
-            "end_recall": 0.3709677419354839,
-            "end_vs_pause_precision": 0.9583333333333334,
-            "end_vs_pause_f1": 0.5348837209302326,
+            "premature_commit_rate": 0.6296296296296297,
+            "end_recall": 0.8709677419354839,
+            "end_vs_pause_precision": 0.7605633802816901,
+            "end_vs_pause_f1": 0.8120300751879699,
             "n_pause_segments": 27,
             "n_end_segments": 62
           }
@@ -151,10 +151,10 @@
   "gate_outcome": {
     "synthetic_test_tau0.7_n5": {
       "stu": {
-        "premature_commit_rate": 0.1111111111111111,
-        "end_recall": 0.4838709677419355,
-        "end_vs_pause_precision": 0.9090909090909091,
-        "end_vs_pause_f1": 0.631578947368421,
+        "premature_commit_rate": 0.5925925925925926,
+        "end_recall": 0.8709677419354839,
+        "end_vs_pause_precision": 0.7714285714285715,
+        "end_vs_pause_f1": 0.8181818181818182,
         "n_pause_segments": 27,
         "n_end_segments": 62
       }

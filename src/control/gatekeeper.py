@@ -84,6 +84,7 @@ class GatekeeperStateMachine:
         self.current_time_ms: float = 0.0
         self.speech_prob_history: List[float] = []
         self.interrupted_in_turn: bool = False
+        self.speech_started: bool = False
 
     def handle_stu_probs(
         self,
@@ -93,6 +94,9 @@ class GatekeeperStateMachine:
         frame_rms: Optional[float] = None,
     ) -> List[Action]:
         actions: List[Action] = []
+
+        if p_speech > 0.35:
+            self.speech_started = True
 
         if self.state == GatekeeperState.AGENT_SPEAKING:
             # Track speech probability history (assuming 20ms frame hop)
@@ -117,7 +121,9 @@ class GatekeeperStateMachine:
             return actions
 
         # When in LISTENING or HOLD
-        if p_end >= self.tau:
+        # End-of-turn is evaluated only after caller speech has started
+        can_evaluate_end = self.speech_started or bool(self.current_text) or bool(self.buffered_text)
+        if can_evaluate_end and p_end >= self.tau:
             self.consecutive_end_frames += 1
         else:
             self.consecutive_end_frames = 0
@@ -140,6 +146,7 @@ class GatekeeperStateMachine:
             return actions
 
         self.current_text = clean_text
+        self.speech_started = True
 
         # If question-final transcript arrives, we can commit and fire immediately
         if is_question(clean_text) and is_final:
@@ -150,6 +157,7 @@ class GatekeeperStateMachine:
             self.buffered_text = ""
             self.current_text = ""
             self.hold_start_ms = None
+            self.speech_started = False
             return actions
 
         if self.state == GatekeeperState.COMMIT_SENT:
@@ -175,6 +183,7 @@ class GatekeeperStateMachine:
             self.buffered_text = ""
             self.current_text = ""
             self.hold_start_ms = None
+            self.speech_started = False
 
         return actions
 

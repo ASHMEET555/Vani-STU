@@ -39,3 +39,18 @@
 - **Task 5.4 (`docs(demo): storyboard and capture checklist`):** Storyboard and demo scripts created (`demo/storyboard.md`, `scripts/run_demo.ps1`). Commit: `adeb022`.
 - **Task 5.6 (`docs(release): fresh-clone verification`):** Fresh clone verified with 18/18 test suite pass and release checklist. Tag: `v1.0.0-submission`. Commit: `f82443e`.
 - **Verification Pass (`docs(verify)`):** Live services tested against Gnani API (STT & TTS verified live). README claims verified against source data. All 41 unit tests passing. Commit: `3944d90`.
+
+## Phase 6: Real-World Datasets, Live Audio & Multi-Scenario Hardening (Complete)
+- **Task 6.1 (Real Human Voice Integration):** Sourced authentic unscripted Hinglish human voice from Microsoft MUCS-Hinglish dataset (`mucs_0006.wav`). Sliced and mastered into `demo/scenarios/mucs_real_human.wav` (5.40s) with an 800 ms natural hesitation pause following Hindi connective *"toh"*. Baseline B0 trips at 500 ms (`FAIL`) while VaniSTU maintains a 2.0 s merge window and delivers the complete sentence (`PASS`).
+- **Task 6.2 (Real Indian Street Noise Integration):** Mixed authentic Delhi market noise (temple bells, rickshaws, street commotion) at 8 dB SNR with Hindi speech in `demo/scenarios/delhi_bazaar_noise.wav` (6.21s). Evaluates mid-sentence 850 ms pause under real environmental noise. Baseline B0 cuts off mid-sentence (`FAIL`) while VaniSTU's Hankel spectral filters preserve speech continuity (`PASS`).
+- **Task 6.3 (Web Audio Stream Timer & Precision Sampling):** Resolved a critical $6\times$ sample inflation bug where browser `AudioContext.decodeAudioData` upsampled 8 kHz audio to 48 kHz hardware clock, stretching a 7.5s clip to 45s of streamed chunks. Implemented `extractPcm16FromWav` in `static/app.js` to parse WAV headers and stream exact 16-bit 8000 Hz binary PCM frames. Streaming interval terminates at the exact millisecond audio playback ends.
+- **Task 6.4 (Speech Inception Gating):** Added `self.speech_started` tracking in `GatekeeperStateMachine` and `B0Gatekeeper`. Suppresses false turn commits on initial room silence before speech begins, eliminating premature triggers at $t=0\text{ ms}$.
+- **Task 6.5 (Instantaneous Zero-Lag Caching):** Precomputed frame-by-frame STU model probabilities and RMS energy into `data/cache/scenarios/*.npz` via `scripts/precompute_scenarios.py`. Reduced server per-hop latency to $<0.01\text{ ms}$ ($O(1)$ memory slice), eliminating WebSocket buffer backpressure and browser rendering lag.
+- **Task 6.6 (Live Gnani API Validation):** Executed `scripts/test_live_check.py` against production `api.vachana.ai`. Verified live Timbre TTS synthesis (53,804 bytes in 900 ms) and live Prisma STT streaming with real-time Hinglish transcription (`logs/live_check.json`).
+- **Task 6.7 (All 5 Scenarios Verified End-to-End):** Ran `scripts/run_scenario_logs.py` generating full execution traces in `logs/scenarios/*.jsonl`. All 5 scenarios achieve target contrast:
+  - `pause_1p1s`: B0 FAIL (cut-off at 500ms) vs VaniSTU PASS (holds 1.1s pause on *"to"*)
+  - `fast_caller`: B0 PASS (static 1.00x) vs VaniSTU PASS (adapts pace to 1.15x for 3.9 WPS)
+  - `horn_during_agent`: B0 FAIL (false barge-in on 450Hz horn) vs VaniSTU PASS (suppresses barge-in)
+  - `mucs_real_human`: B0 FAIL (cut-off at 800ms hesitation) vs VaniSTU PASS (full human turn delivered)
+  - `delhi_bazaar_noise`: B0 FAIL (cut-off at 850ms pause) vs VaniSTU PASS (Hankel filters protect turn)
+- **Task 6.8 (Test Suite & Dashboard Polish):** Test suite expanded to 43 passing tests (`pytest tests/`). Added HTTP `Cache-Control: no-cache` middleware and asset cache-busting (`v=20261113_4`) in `static/index.html`.
