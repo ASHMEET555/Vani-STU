@@ -111,7 +111,14 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
       previous = now
       setClock((current) => {
         const next = current + delta
-        return next >= cumulative.total ? next - cumulative.total : next
+        const wrapped = next >= cumulative.total ? next - cumulative.total : next
+        for (let i = cumulative.offsets.length - 1; i >= 0; i--) {
+          if (wrapped >= (cumulative.offsets[i] ?? 0)) {
+            setBeatIndex(i)
+            break
+          }
+        }
+        return wrapped
       })
       frameRef.current = requestAnimationFrame(tick)
     }
@@ -119,7 +126,7 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
     return () => {
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
     }
-  }, [playing, reducedMotion, beats.length, cumulative.total])
+  }, [playing, reducedMotion, beats.length, cumulative.total, cumulative.offsets])
 
   // While the storyboard plays with sound, the clock follows the audio element.
   useEffect(() => {
@@ -162,7 +169,16 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
 
   const toggle = () => {
     if (reducedMotion) return
-    setPlaying((current) => !current)
+    setPlaying((current) => {
+      const willPlay = !current
+      if (willPlay) {
+        const audio = audioRef.current
+        if (audio) {
+          audio.currentTime = timeInBeat
+        }
+      }
+      return willPlay
+    })
   }
 
   // Space toggles playback, as the brief requires. Ignored while typing.
