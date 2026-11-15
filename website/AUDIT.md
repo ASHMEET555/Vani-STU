@@ -151,3 +151,28 @@ Comparing code against emergent screenshots:
 - **Audio Playback:**
   - Clicking "Play replay" triggers `audio.play()`, which currently fails because the audio file is missing (404 returning HTML).
   - Animation synchronization requires `/brief/audio/${id}.wav` to be present and served with valid MIME type `audio/wav`.
+
+
+---
+
+## 8. Verification & Resolution Summary
+
+### Fixes Applied
+1. **Public Audio & Brief Sync:**
+   - Synced JSONs and WAVs from `website_brief/` into `website/public/brief/`.
+   - Removed misspelled legacy `public/breif` directory.
+2. **Probability Chart Re-implementation (`src/components/ProbabilityChart.tsx`):**
+   - Replaced accidental duplicate of `PhoneDemo.tsx` with proper 4-class SVG probability curve (`P(SPEECH)`, `P(NON_SPEECH)`, `P(PAUSE)`, `P(END)`), scrubbing playhead line, and metric stats box matching `emergent/image-3.png`.
+3. **Scenario Storyboard Integration (`src/components/PhoneDemo.tsx`):**
+   - Updated `BEAT_ORDER` to `['pause_1p1s', 'fast_caller', 'horn_during_agent']` so all 3 scenarios from `03_scenarios.json` are played sequentially.
+   - Synchronized silent looping storyboard `beatIndex` with cumulative duration timeline.
+   - Tied play/pause audio state to current beat elapsed position.
+4. **Server-Side Gemini Route (`vite.config.ts` & `server/main.py`):**
+   - Implemented server-side dev middleware in `vite.config.ts`:
+     - `GET /api/health`: reports `{ ok: true, model: "gemini-2.5-flash", provider: "google", key_present: bool, grounding_files: [...] }`.
+     - `POST /api/agent-reply` & `POST /api/ask`: returns 503 `{ detail: "Gemini not configured" }` when key is absent; streams SSE when key is present.
+     - Enforces prompt constraints (`[Gemini-generated, not recorded]`, facts grounded strictly in `website_brief/`).
+   - Refactored `server/main.py` to use official `google-genai` and port 8001; created `.env.example`.
+   - Audited production build bundle: verified 0 API keys, 0 local disk paths (`C:\`, `E:\`), and 0 leaked cache references.
+5. **Mobile Viewport Test:**
+   - Resized to 375px mobile viewport in Playwright: verified `hasHorizontalOverflow: false` across both `/` and `/examples`.
