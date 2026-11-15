@@ -65,7 +65,7 @@ function geminiDevMiddleware() {
 
         if (url === '/api/health' && req.method === 'GET') {
           const key = getGeminiApiKey()
-          const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+          const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
           const briefDir = path.resolve(import.meta.dirname, '..', 'website_brief')
           const groundingFiles = GROUNDING_FILES.filter((f) => fs.existsSync(path.join(briefDir, f)))
           res.setHeader('Content-Type', 'application/json')
@@ -107,7 +107,7 @@ function geminiDevMiddleware() {
               res.setHeader('Connection', 'keep-alive')
               res.setHeader('X-Accel-Buffering', 'no')
 
-              const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+              const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
               const systemPrompt =
                 'You are the voice agent on an Indian customer-support phone line, speaking Hinglish (Hindi written in Latin script, mixed with English technical words) the way TTS would say it. The caller has just finished a turn; reply with the agent\'s next utterance as one to two short spoken sentences. No stage directions, no markdown, no emoji, no preamble. If the caller asked a question, answer it directly. Start your response with: "[Gemini-generated, not recorded] ". Reject any reply containing digits not in provided brief facts.'
               const userPrompt = `Scenario under discussion: ${scenario_id || 'demo storyboard'}.\nThe caller's finished turn: ${caller_transcript}`
@@ -147,7 +147,7 @@ function geminiDevMiddleware() {
               res.setHeader('Connection', 'keep-alive')
               res.setHeader('X-Accel-Buffering', 'no')
 
-              const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+              const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
               const context = buildContext()
               const systemPrompt =
                 'You answer questions about the VaniSTU turn-taking project using ONLY the brief excerpts provided in the user message. Rules: quote numbers exactly as they appear in the excerpts, never round, never estimate, never add outside knowledge, and name the source file you took a number from. Reject any reply containing digits not in provided brief facts. If the excerpts do not contain the answer, reply with exactly: \'That is not in the brief.\' Never claim the system works on live calls or is production ready. Keep answers under 120 words, in plain English. Start your response with: "[Gemini-generated, not recorded] ".'
@@ -169,62 +169,85 @@ function geminiDevMiddleware() {
 }
 
 async function streamGeminiRest(apiKey: string, model: string, systemPrompt: string, userPrompt: string, res: any) {
-  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`
-  const response = await fetch(apiUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: systemPrompt }],
-      },
-      contents: [
-        {
-          role: 'user',
-          parts: [{ text: userPrompt }],
-        },
-      ],
-      generationConfig: {
-        temperature: 0.2,
-      },
-    }),
-  })
+  const modelCandidates = [model, 'gemini-3.5-flash-lite'].filter((m, i, arr) => arr.indexOf(m) === i)
+  let lastError = ''
 
-  if (!response.ok) {
-    const errorText = await response.text()
-    res.write(`data: ${JSON.stringify({ error: `Gemini API HTTP ${response.status}: ${errorText.slice(0, 300)}` })}\n\n`)
-    res.end()
-    return
-  }
+  for (const activeModel of modelCandidates) {
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:streamGenerateContent?alt=sse&key=${apiKey}`
+    let response: Response
+    try {
+      response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }],
+          },
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: userPrompt }],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.2,
+          },
+        }),
+      })
+    } catch (e: any) {
+      lastError = e.message
+      continue
+    }
 
-  const reader = response.body?.getReader()
-  if (!reader) {
-    res.write(`data: ${JSON.stringify({ error: 'No response body from Gemini' })}\n\n`)
-    res.end()
-    return
-  }
+    if (response.status === 429 || response.status === 503 || response.status === 404) {
+      const errText = await response.text()
+      lastError = `Gemini API HTTP ${response.status}: ${errText.slice(0, 300)}`
+      continue
+    }
 
-  const decoder = new TextDecoder()
-  let buffer = ''
-  while (true) {
-    const { value, done } = await reader.read()
-    if (done) break
-    buffer += decoder.decode(value, { stream: true })
-    const lines = buffer.split('\n')
-    buffer = lines.pop() ?? ''
-    for (const line of lines) {
-      if (line.startsWith('data: ')) {
-        try {
-          const geminiData = JSON.parse(line.slice(6))
-          const text = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text
-          if (text) {
-            res.write(`data: ${JSON.stringify({ delta: text })}\n\n`)
-          }
-        } catch {}
+    if (!response.ok) {
+      const errorText = await response.text()
+      res.write(`data: ${JSON.stringify({ error: `Gemini API HTTP ${response.status}: ${errorText.slice(0, 300)}` })}\n\n`)
+      res.end()
+      return
+    }
+
+    const reader = response.body?.getReader()
+    if (!reader) {
+      res.write(`data: ${JSON.stringify({ error: 'No response body from Gemini' })}\n\n`)
+      res.end()
+      return
+    }
+
+    const decoder = new TextDecoder()
+    let buffer = ''
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split('\n')
+      buffer = lines.pop() ?? ''
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          try {
+            const geminiData = JSON.parse(line.slice(6))
+            const parts = geminiData?.candidates?.[0]?.content?.parts || []
+            for (const part of parts) {
+              if (part?.text) {
+                res.write(`data: ${JSON.stringify({ delta: part.text })}\n\n`)
+              }
+            }
+          } catch {}
+        }
       }
     }
+
+    res.write(`data: ${JSON.stringify({ done: true, model: activeModel })}\n\n`)
+    res.end()
+    return
   }
 
-  res.write(`data: ${JSON.stringify({ done: true, model })}\n\n`)
+  res.write(`data: ${JSON.stringify({ error: lastError || 'All Gemini model candidates failed' })}\n\n`)
   res.end()
 }
 

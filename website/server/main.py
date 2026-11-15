@@ -30,7 +30,7 @@ for candidate in (HERE / ".env", SITE_ROOT / ".env", REPO_ROOT / "backend" / ".e
         load_dotenv(candidate, override=False)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 PORT = int(os.environ.get("SIDECAR_PORT", "8001"))
 
 GROUNDING_FILES = [
@@ -141,21 +141,27 @@ async def agent_reply(payload: AgentReplyRequest):
     )
 
     def events():
-        try:
-            response = client.models.generate_content_stream(
-                model=GEMINI_MODEL,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=AGENT_SYSTEM,
-                    temperature=0.2,
-                ),
-            )
-            for chunk in response:
-                if chunk.text:
-                    yield f"data: {json.dumps({'delta': chunk.text})}\n\n"
-            yield f"data: {json.dumps({'done': True, 'model': GEMINI_MODEL})}\n\n"
-        except Exception as exc:
-            yield f"data: {json.dumps({'error': str(exc)[:400]})}\n\n"
+        candidates = [GEMINI_MODEL, "gemini-3.5-flash-lite"]
+        last_exc = None
+        for model_name in dict.fromkeys(candidates):
+            try:
+                response = client.models.generate_content_stream(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=AGENT_SYSTEM,
+                        temperature=0.2,
+                    ),
+                )
+                for chunk in response:
+                    if chunk.text:
+                        yield f"data: {json.dumps({'delta': chunk.text})}\n\n"
+                yield f"data: {json.dumps({'done': True, 'model': model_name})}\n\n"
+                return
+            except Exception as exc:
+                last_exc = exc
+                continue
+        yield f"data: {json.dumps({'error': str(last_exc)[:400]})}\n\n"
 
     return sse(events())
 
@@ -171,21 +177,27 @@ async def ask(payload: AskRequest):
     client = genai.Client(api_key=GEMINI_API_KEY)
 
     def events():
-        try:
-            response = client.models.generate_content_stream(
-                model=GEMINI_MODEL,
-                contents=payload.question,
-                config=types.GenerateContentConfig(
-                    system_instruction=ASSISTANT_SYSTEM.format(context=CONTEXT),
-                    temperature=0.2,
-                ),
-            )
-            for chunk in response:
-                if chunk.text:
-                    yield f"data: {json.dumps({'delta': chunk.text})}\n\n"
-            yield f"data: {json.dumps({'done': True, 'model': GEMINI_MODEL})}\n\n"
-        except Exception as exc:
-            yield f"data: {json.dumps({'error': str(exc)[:400]})}\n\n"
+        candidates = [GEMINI_MODEL, "gemini-3.5-flash-lite"]
+        last_exc = None
+        for model_name in dict.fromkeys(candidates):
+            try:
+                response = client.models.generate_content_stream(
+                    model=model_name,
+                    contents=payload.question,
+                    config=types.GenerateContentConfig(
+                        system_instruction=ASSISTANT_SYSTEM.format(context=CONTEXT),
+                        temperature=0.2,
+                    ),
+                )
+                for chunk in response:
+                    if chunk.text:
+                        yield f"data: {json.dumps({'delta': chunk.text})}\n\n"
+                yield f"data: {json.dumps({'done': True, 'model': model_name})}\n\n"
+                return
+            except Exception as exc:
+                last_exc = exc
+                continue
+        yield f"data: {json.dumps({'error': str(last_exc)[:400]})}\n\n"
 
     return sse(events())
 
