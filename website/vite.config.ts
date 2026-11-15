@@ -12,11 +12,13 @@ function getGeminiApiKey(): string {
     path.resolve(import.meta.dirname, '.env'),
     path.resolve(import.meta.dirname, '..', '.env'),
     path.resolve(import.meta.dirname, '..', 'backend', '.env'),
+    path.resolve(process.cwd(), '.env'),
+    path.resolve(process.cwd(), '..', '.env'),
   ]
   for (const file of candidates) {
     if (fs.existsSync(file)) {
       try {
-        const lines = fs.readFileSync(file, 'utf8').split('\n')
+        const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/)
         for (const line of lines) {
           const match = line.match(/^\s*GEMINI_API_KEY\s*=\s*(.*)$/)
           if (match) {
