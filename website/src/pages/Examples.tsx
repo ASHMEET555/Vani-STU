@@ -140,16 +140,19 @@ function ScenarioAudio({ scenario, currentTime, onTime }: { scenario: Scenario; 
 }
 
 export default function Examples() {
+  const [selectedId, setSelectedId] = useState('')
+  const [chartTime, setChartTime] = useState(0)
+
+  const currentScenarioId = selectedId || 'pause_1p1s'
+  const { data: timeline } = useBrief<ProbabilityTimeline>(`timelines/${currentScenarioId}.json`)
+  const { data: fallbackTimeline } = useBrief<ProbabilityTimeline>('05_probability_timeline.json')
+  const activeTimeline = timeline ?? (currentScenarioId === 'pause_1p1s' ? fallbackTimeline : undefined)
   const { data: scenarios } = useBrief<ScenarioMap>('03_scenarios.json')
   const { data: metrics } = useBrief<MetricsBrief>('02_metrics.json')
-  const { data: timeline } = useBrief<ProbabilityTimeline>('05_probability_timeline.json')
   const { data: captions } = useBrief<CaptionsFile>('captions.json')
   const { data: limitations, isLoading: limitationsLoading } = useBrief<LimitationsFile>('limitations.json')
   const { data: sources } = useBrief<SourcesFile>('sources.json')
   const { data: copy } = useBrief<CopyFile>('copy.json')
-
-  const [selectedId, setSelectedId] = useState('')
-  const [chartTime, setChartTime] = useState(0)
 
   const scenarioList = useMemo(() => Object.values(scenarios ?? {}), [scenarios])
   const selected = (selectedId ? scenarios?.[selectedId] : undefined) ?? scenarioList[0]
@@ -173,7 +176,7 @@ export default function Examples() {
     return [...earliest.entries()].sort((a, b) => a[1] - b[1]).map(([text, time]) => ({ text, time }))
   }, [selected])
 
-  const timelineMatchesSelection = Boolean(timeline && selected && timeline.scenario_id === selected.scenario_id)
+  const timelineMatchesSelection = Boolean(activeTimeline && selected && activeTimeline.scenario_id === selected.scenario_id)
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
@@ -201,7 +204,6 @@ export default function Examples() {
         <div className="mt-5">
           <ScenarioPicker
             scenarios={scenarios ?? {}}
-            sources={sources}
             selectedId={selected?.scenario_id ?? ''}
             onSelect={(id) => {
               setSelectedId(id)
@@ -245,8 +247,8 @@ export default function Examples() {
             </div>
 
             <div className="space-y-5">
-              {timelineMatchesSelection && timeline ? (
-                <ProbabilityChart timeline={timeline} currentTime={chartTime} onScrub={(value) => setChartTime(value)} />
+              {timelineMatchesSelection && activeTimeline ? (
+                <ProbabilityChart timeline={activeTimeline} currentTime={chartTime} onScrub={(value) => setChartTime(value)} />
               ) : (
                 <div
                   className="rounded-xl border border-dashed border-line-strong bg-canvas p-5 text-sm text-ink-muted"
