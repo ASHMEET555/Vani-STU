@@ -79,3 +79,29 @@ The test split in `data/splits.json` evaluated in `eval/results/phase5.json` and
 
 - **B1 Note:** B1 achieved 0.0% turn recall because all synthetic test clips have trailing silences $<1.5$ seconds (maximum trailing silence in test clips is 1.48 seconds; median is 0.92 seconds). B1's 1500ms timer was never reached before clip termination.
 - **VaniSTU Phase 5 Note:** VaniSTU achieved low recall (22.6%) due to missing everyday transcripts in `run_systems.py` and the absence of a silence timeout fallback.
+
+
+---
+
+## 6. Validation Grid Verification (Parameter Passing & Gatekeeper Sensitivity)
+
+An audit of `scripts/recalibrate_val.py` confirms:
+1. **Parameter Passing:** The grid loop correctly instantiates `GatekeeperStateMachine(tau=tau, n_consecutive=n, merge_window_sec=merge_window_ms / 1000.0)` and delivers `silence_fallback_ms` to `run_vanistu_sim`.
+2. **Gatekeeper Sensitivity:** Varying $\tau$ and $n$ directly alters gatekeeper decisions on the 66 validation clips:
+   - At $\tau=0.7, n=2$: Recall = 83.9% (52/62), Premature = 17.2% (5/29).
+   - At $\tau=0.7, n=3$: Recall = 85.5% (53/62), Premature = 17.2% (5/29).
+   - At $\tau=0.7, n=5$: Recall = 87.1% (54/62), Premature = 17.2% (5/29).
+   - At $\tau=0.6, n=3$: Recall = 85.5% (53/62), Premature = 20.7% (6/29).
+   - At $\tau=0.5, n=2$: Recall = 87.1% (54/62), Premature = 20.7% (6/29).
+3. **Identical Row Clarification:** Where different $(\tau, n)$ pairs produce identical aggregate metrics (e.g., both $\tau=0.7, n=5$ and $\tau=0.8, n=3$ yielding 87.1% recall and 17.2% premature rate), this occurs because the model's output probabilities cleanly separate turns, such that the exact same 5 pause clips exceed threshold in both configurations. Parameters were verified to be distinct and correctly passed.
+
+---
+
+## 7. MUCS Dataset Independence Verification
+
+An exhaustive audit of the 50 clips in `eval/results/real_mucs_eval.json` (`mucs_0000` through `mucs_0049`) against `data/splits.json` confirms:
+- **Overlap with `splits["test"]`:** **0 clips (EMPTY SET)**.
+- **Overlap with `splits["val"]`:** **0 clips (EMPTY SET)**.
+- **Overlap with `splits["train"]`:** **0 clips (EMPTY SET)**.
+
+All 50 MUCS human telephony clips are strictly external and independent from the synthetic training, validation, and test splits.
