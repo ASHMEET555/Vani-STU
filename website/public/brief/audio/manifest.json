@@ -1,0 +1,42 @@
+{
+  "ffmpeg_installed": false,
+  "mp3_conversion_status": "skipped (ffmpeg not installed on system)",
+  "files": [
+    {
+      "scenario_id": "pause_1p1s",
+      "filename": "pause_1p1s.wav",
+      "duration_sec": 8.564,
+      "sample_rate_hz": 8000,
+      "channels": 1,
+      "format": "WAV",
+      "subtype": "PCM_16",
+      "size_bytes": 137068,
+      "source": "data/wav/two_clause_0062.wav (validation split)",
+      "description": "1.10 s thinking pause after clause A ending with connective 'to'"
+    },
+    {
+      "scenario_id": "fast_caller",
+      "filename": "fast_caller.wav",
+      "duration_sec": 6.398,
+      "sample_rate_hz": 8000,
+      "channels": 1,
+      "format": "WAV",
+      "subtype": "PCM_16",
+      "size_bytes": 102412,
+      "source": "data/wav/two_clause_0009.wav (validation split)",
+      "description": "Caller speaking at fast tempo (~2.98 words/sec)"
+    },
+    {
+      "scenario_id": "horn_during_agent",
+      "filename": "horn_during_agent.wav",
+      "duration_sec": 5.528,
+      "sample_rate_hz": 8000,
+      "channels": 1,
+      "format": "WAV",
+      "subtype": "PCM_16",
+      "size_bytes": 88492,
+      "source": "ESC-50 car horn (1-17124-A-43.wav, target 43) overlaid on synthetic telephony channel",
+      "description": "Acoustic noise transient during agent turn"
+    }
+  ]
+}

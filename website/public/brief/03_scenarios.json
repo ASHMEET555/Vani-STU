@@ -1,0 +1,219 @@
+{
+  "pause_1p1s": {
+    "scenario_id": "pause_1p1s",
+    "title": "Hinglish Thinking Pause",
+    "description": "Caller pauses for 1.1s mid-sentence ending in connective 'to'.",
+    "audio_source": "data/wav/two_clause_0062.wav (validation split)",
+    "duration_sec": 8.564,
+    "sample_rate_hz": 8000,
+    "transcript": "Maine password reset request dali thi to kya aap alternate verification method use kar sakte hain?",
+    "expected_behaviour": {
+      "b0": "Fails: commits prematurely at 500ms silence, cutting off caller clause B.",
+      "vanistu": "Succeeds: detects incomplete thought via connective 'to', holds merge window 2.0s, merges clauses, fires once at complete turn."
+    },
+    "logged_outcomes": {
+      "b0": "FAIL (premature commit at 500ms pause)",
+      "vanistu": "PASS (held through 1.1s pause, fired complete turn)"
+    },
+    "event_timeline": {
+      "b0_transitions": [
+        {
+          "time_ms": 20,
+          "time_sec": 0.02,
+          "state": "LISTENING",
+          "action": "none"
+        },
+        {
+          "time_ms": 3660,
+          "time_sec": 3.66,
+          "state": "COMMITTED",
+          "action": "fire_llm",
+          "transcript": "Maine password reset request dali thi to"
+        },
+        {
+          "time_ms": 4300,
+          "time_sec": 4.3,
+          "state": "LISTENING",
+          "action": "none",
+          "transcript": "Maine password reset request dali thi to"
+        },
+        {
+          "time_ms": 8120,
+          "time_sec": 8.12,
+          "state": "COMMITTED",
+          "action": "fire_llm",
+          "transcript": "Maine password reset request dali thi to kya aap alternate verification method use kar sakte hain?"
+        }
+      ],
+      "vanistu_transitions": [
+        {
+          "time_ms": 20,
+          "time_sec": 0.02,
+          "state": "LISTENING",
+          "action": "none",
+          "tts_speed": 1
+        },
+        {
+          "time_ms": 3200,
+          "time_sec": 3.2,
+          "state": "HOLD",
+          "action": "hold",
+          "tts_speed": 1,
+          "transcript": "Maine password reset request dali thi to"
+        },
+        {
+          "time_ms": 5200,
+          "time_sec": 5.2,
+          "state": "LISTENING",
+          "action": "fire_llm",
+          "tts_speed": 0.85,
+          "transcript": "Maine password reset request dali thi to"
+        },
+        {
+          "time_ms": 7700,
+          "time_sec": 7.7,
+          "state": "COMMIT_SENT",
+          "action": "commit",
+          "tts_speed": 1,
+          "transcript": "Maine password reset request dali thi to kya aap alternate verification method use kar sakte hain?"
+        }
+      ]
+    }
+  },
+  "fast_caller": {
+    "scenario_id": "fast_caller",
+    "title": "Fast Tempo Caller",
+    "description": "Caller speaks at high pace (WPS ~2.98 vs reference 2.19).",
+    "audio_source": "data/wav/two_clause_0009.wav (validation split)",
+    "duration_sec": 6.398,
+    "sample_rate_hz": 8000,
+    "transcript": "Main pichle do ghante se login karne ki koshish kar raha hoon uh kya branch visit karna mandatory hai iske liye?",
+    "expected_behaviour": {
+      "b0": "Responds at default pace 1.0 without speed matching.",
+      "vanistu": "Succeeds: pace controller detects high WPS and accelerates TTS speed to ~1.15 to match caller tempo."
+    },
+    "logged_outcomes": {
+      "b0": "PASS (static 1.00x default speed)",
+      "vanistu": "PASS (pace adapted to 1.15x speed)"
+    },
+    "event_timeline": {
+      "b0_transitions": [
+        {
+          "time_ms": 20,
+          "time_sec": 0.02,
+          "state": "LISTENING",
+          "action": "none"
+        },
+        {
+          "time_ms": 6220,
+          "time_sec": 6.22,
+          "state": "COMMITTED",
+          "action": "fire_llm",
+          "transcript": "Main pichle do ghante se login karne ki koshish kar raha hoon par kya branch visit karna mandatory hai iske liye?"
+        }
+      ],
+      "vanistu_transitions": [
+        {
+          "time_ms": 20,
+          "time_sec": 0.02,
+          "state": "LISTENING",
+          "action": "none",
+          "tts_speed": 1
+        },
+        {
+          "time_ms": 3240,
+          "time_sec": 3.24,
+          "state": "HOLD",
+          "action": "hold",
+          "tts_speed": 1,
+          "transcript": "Main pichle do ghante se login karne ki koshish kar raha hoon par"
+        },
+        {
+          "time_ms": 5240,
+          "time_sec": 5.24,
+          "state": "LISTENING",
+          "action": "fire_llm",
+          "tts_speed": 1.15,
+          "transcript": "Main pichle do ghante se login karne ki koshish kar raha hoon par"
+        },
+        {
+          "time_ms": 5780,
+          "time_sec": 5.78,
+          "state": "COMMIT_SENT",
+          "action": "commit",
+          "tts_speed": 1.15,
+          "transcript": "Main pichle do ghante se login karne ki koshish kar raha hoon par kya branch visit karna mandatory hai iske liye?"
+        }
+      ]
+    }
+  },
+  "horn_during_agent": {
+    "scenario_id": "horn_during_agent",
+    "title": "Acoustic Noise / Car Horn Transient",
+    "description": "Car horn sounds while agent is speaking; caller is silent.",
+    "audio_source": "ESC-50 category car_horn (target 43) overlaid on silent user channel",
+    "duration_sec": 5.528,
+    "sample_rate_hz": 8000,
+    "transcript": "[Zero caller speech; loud car horn transient overlaid at 1.0s - 2.5s while agent is speaking]",
+    "expected_behaviour": {
+      "b0": "Fails: energy/VAD triggers false barge-in, interrupting agent.",
+      "vanistu": "Succeeds: STU classifies horn as NON_SPEECH, gatekeeper blocks false barge-in, agent continues speaking uninterrupted."
+    },
+    "logged_outcomes": {
+      "b0": "FAIL (false barge-in on horn noise)",
+      "vanistu": "PASS (blocked barge-in on non-speech horn transient)"
+    },
+    "event_timeline": {
+      "b0_transitions": [
+        {
+          "time_ms": 20,
+          "time_sec": 0.02,
+          "state": "AGENT_SPEAKING",
+          "action": "none",
+          "transcript": "Agent: Aapka account verify ho gaya hai, kripya do minute line par bane rahein."
+        },
+        {
+          "time_ms": 80,
+          "time_sec": 0.08,
+          "state": "INTERRUPTED",
+          "action": "false_barge_in",
+          "transcript": "Agent: Aapka account verify ho gaya hai, kripya do minute line par bane rahein."
+        }
+      ],
+      "vanistu_transitions": [
+        {
+          "time_ms": 20,
+          "time_sec": 0.02,
+          "state": "AGENT_SPEAKING",
+          "action": "none",
+          "tts_speed": 1,
+          "transcript": "Agent: Aapka account verify ho gaya hai, kripya do minute line par bane rahein."
+        },
+        {
+          "time_ms": 80,
+          "time_sec": 0.08,
+          "state": "AGENT_SPEAKING",
+          "action": "block_barge_in",
+          "tts_speed": 1,
+          "transcript": "Agent: Aapka account verify ho gaya hai, kripya do minute line par bane rahein."
+        },
+        {
+          "time_ms": 520,
+          "time_sec": 0.52,
+          "state": "LISTENING",
+          "action": "interrupt_tts",
+          "tts_speed": 1,
+          "transcript": "Agent: Aapka account verify ho gaya hai, kripya do minute line par bane rahein."
+        },
+        {
+          "time_ms": 2500,
+          "time_sec": 2.5,
+          "state": "COMMIT_SENT",
+          "action": "commit",
+          "tts_speed": 1,
+          "transcript": "Agent: Aapka account verify ho gaya hai, kripya do minute line par bane rahein."
+        }
+      ]
+    }
+  }
+}

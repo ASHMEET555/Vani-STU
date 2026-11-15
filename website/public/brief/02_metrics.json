@@ -1,0 +1,242 @@
+{
+  "description": "Programmatically extracted metrics for VaniSTU website brief",
+  "audit_status": {
+    "source_document": "docs/PROTOCOL_AUDIT.md",
+    "audit_verdict": "COMPLETED & AUDITABLE",
+    "test_split_uncompromised_by_tuning": true,
+    "validation_split_disjoint": true,
+    "preregistered_phase3_gates_intact": true,
+    "barge_in_demo_scenario_status": "FLAGGED (Acoustic transient filter tuned directly on ESC-50 horn demo clip)",
+    "total_corpus_clips": 580,
+    "notes": "Upstream commit e597775 expanded corpus from 105 to 580 clips; test set expanded from 17 to 65 clips in voice ur-IN-SalmanNeural. Turn recall was recalibrated in v2 using validation-only grid search."
+  },
+  "sample_sizes": {
+    "synthetic_train_split": {
+      "clips": 394,
+      "sentence_count": 376,
+      "voice_count": 6,
+      "voices": [
+        "bn-IN-BashkarNeural (62)",
+        "en-IN-NeerjaExpressiveNeural (62)",
+        "en-IN-NeerjaNeural (63)",
+        "en-IN-PrabhatNeural (63)",
+        "hi-IN-MadhurNeural (63)",
+        "hi-IN-SwaraNeural (63)"
+      ],
+      "source": "data/splits.json"
+    },
+    "synthetic_val_split": {
+      "clips": 66,
+      "sentence_count": 62,
+      "voice_count": 1,
+      "voices": [
+        "ur-IN-GulNeural (62)"
+      ],
+      "source": "data/splits.json"
+    },
+    "synthetic_test_split": {
+      "clips": 65,
+      "sentence_count": 62,
+      "pause_segments": 27,
+      "turn_end_segments": 62,
+      "voice_count": 1,
+      "voices": [
+        "ur-IN-SalmanNeural (62)"
+      ],
+      "source": "data/splits.json"
+    },
+    "real_human_mucs_evaluation": {
+      "dataset": "dianavdavidson/MUCS-Hinglish",
+      "total_clips": 50,
+      "total_frames": 14636,
+      "source": "eval/results/real_mucs_eval.json"
+    }
+  },
+  "phase5_system_comparison_v2_recommended": {
+    "description": "Comparative evaluation of B0, B1, and VaniSTU on held-out test split with configs/final_v2.yaml (recalibrated recall + silence fallback)",
+    "source_file": "eval/results/phase5_v2.json",
+    "systems": {
+      "B0": {
+        "system": "B0",
+        "total_pause_segments": 27,
+        "premature_cutoffs": 26,
+        "premature_cutoff_rate": 0.9629629629629629,
+        "total_turn_ends": 62,
+        "correct_turn_fires": 55,
+        "turn_recall": 0.8870967741935484,
+        "median_added_latency_ms": 480,
+        "p90_added_latency_ms": 480,
+        "false_barge_in_rate": "not measurable on current labels",
+        "true_barge_in_recall": "not measurable on current labels",
+        "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+      },
+      "B1": {
+        "system": "B1",
+        "total_pause_segments": 27,
+        "premature_cutoffs": 0,
+        "premature_cutoff_rate": 0,
+        "total_turn_ends": 62,
+        "correct_turn_fires": 0,
+        "turn_recall": 0,
+        "median_added_latency_ms": null,
+        "p90_added_latency_ms": null,
+        "false_barge_in_rate": "not measurable on current labels",
+        "true_barge_in_recall": "not measurable on current labels",
+        "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+      },
+      "VaniSTU": {
+        "system": "VaniSTU",
+        "total_pause_segments": 27,
+        "premature_cutoffs": 4,
+        "premature_cutoff_rate": 0.14814814814814814,
+        "total_turn_ends": 62,
+        "correct_turn_fires": 53,
+        "turn_recall": 0.8548387096774194,
+        "median_added_latency_ms": 0,
+        "p90_added_latency_ms": 80,
+        "false_barge_in_rate": "not measurable on current labels",
+        "true_barge_in_recall": "not measurable on current labels",
+        "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+      }
+    }
+  },
+  "phase5_system_comparison_original": {
+    "description": "Original Phase 5 evaluation on expanded held-out test split (tau=0.6, n=2, without silence fallback)",
+    "source_file": "eval/results/phase5.json",
+    "systems": {
+      "B0": {
+        "system": "B0",
+        "total_pause_segments": 27,
+        "premature_cutoffs": 26,
+        "premature_cutoff_rate": 0.9629629629629629,
+        "total_turn_ends": 62,
+        "correct_turn_fires": 55,
+        "turn_recall": 0.8870967741935484,
+        "median_added_latency_ms": 480,
+        "p90_added_latency_ms": 480,
+        "false_barge_in_rate": "not measurable on current labels",
+        "true_barge_in_recall": "not measurable on current labels",
+        "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+      },
+      "B1": {
+        "system": "B1",
+        "total_pause_segments": 27,
+        "premature_cutoffs": 0,
+        "premature_cutoff_rate": 0,
+        "total_turn_ends": 62,
+        "correct_turn_fires": 0,
+        "turn_recall": 0,
+        "median_added_latency_ms": null,
+        "p90_added_latency_ms": null,
+        "false_barge_in_rate": "not measurable on current labels",
+        "true_barge_in_recall": "not measurable on current labels",
+        "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+      },
+      "VaniSTU": {
+        "system": "VaniSTU",
+        "total_pause_segments": 27,
+        "premature_cutoffs": 1,
+        "premature_cutoff_rate": 0.037037037037037035,
+        "total_turn_ends": 62,
+        "correct_turn_fires": 14,
+        "turn_recall": 0.22580645161290322,
+        "median_added_latency_ms": 0,
+        "p90_added_latency_ms": 200,
+        "false_barge_in_rate": "not measurable on current labels",
+        "true_barge_in_recall": "not measurable on current labels",
+        "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+      }
+    }
+  },
+  "real_mucs_results": {
+    "source_file": "eval/results/real_mucs_eval.json",
+    "speech_frame_accuracy": 0.692,
+    "false_turn_end_cut_off_rate": 0.74,
+    "class_frame_percentages": {
+      "SPEECH": 69.2,
+      "NON_SPEECH": 2.7,
+      "THINKING_PAUSE": 1.37,
+      "END_OF_TURN": 26.74
+    }
+  },
+  "stu_inference_benchmark": {
+    "source_file": "eval/results/phase3.json",
+    "device": "cpu",
+    "window_size_frames": 150,
+    "batch_size": 1,
+    "median_ms": null,
+    "mean_ms": null,
+    "std_ms": null,
+    "p95_ms": null,
+    "p99_ms": null,
+    "max_ms": null,
+    "fps_capacity": null,
+    "realtime_factor": null,
+    "meets_budget_10ms": null,
+    "unit": "ms"
+  },
+  "model_architecture": {
+    "source_file": "eval/results/phase3.json",
+    "total_parameters": 52204,
+    "trainable_parameters": 52204,
+    "layers": [
+      {
+        "name": "m_spectral",
+        "type": "STUConv1d",
+        "in_feat": 40,
+        "d_spectral": 24,
+        "L": 150,
+        "K": 24
+      },
+      {
+        "name": "m_prosodic",
+        "type": "STUConv1d",
+        "in_feat": 3,
+        "d_prosodic": 8,
+        "L": 150,
+        "K": 24
+      },
+      {
+        "name": "fusion",
+        "type": "Linear",
+        "in_features": 32,
+        "out_features": 32
+      },
+      {
+        "name": "classifier",
+        "type": "Linear",
+        "in_features": 32,
+        "out_features": 4
+      }
+    ]
+  },
+  "phase3_preregistered_gate_outcome": {
+    "source_file": "eval/results/phase3_final.json",
+    "spec_reference": "SPEC.md §12",
+    "gates": [
+      {
+        "metric": "premature_commit_rate_900ms",
+        "threshold": "<= 0.05",
+        "measured_value": 0.5,
+        "outcome": "FAIL"
+      },
+      {
+        "metric": "end_recall_900ms",
+        "threshold": ">= 0.80",
+        "measured_value": 0.9047619047619048,
+        "outcome": "PASS"
+      }
+    ],
+    "overall_verdict": "FAIL",
+    "fallback_in_force": true,
+    "fallback_description": "STU acts as acoustic barge-in and noise gate; text rules + merge window handle pauses."
+  },
+  "pace_controller": {
+    "source_file": "configs/pace.yaml",
+    "wps_ref": 2.1067,
+    "sample_count": 221,
+    "speed_min": 0.85,
+    "speed_max": 1.15,
+    "unit": "words per second"
+  }
+}

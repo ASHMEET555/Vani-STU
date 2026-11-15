@@ -1,0 +1,75 @@
+{
+  "repository": "https://github.com/ASHMEET555/gnani-ai-hackathon",
+  "branch": "freeze-for-website",
+  "generated_by": "website/scripts/sync-brief.mjs",
+  "generated_at_utc": "2026-11-15T05:09:53.399Z",
+  "files_read": [
+    "README.md",
+    "website_brief/02_metrics.json",
+    "website_brief/03_scenarios.json",
+    "website_brief/04_audio/fast_caller.wav",
+    "website_brief/04_audio/horn_during_agent.wav",
+    "website_brief/04_audio/manifest.json",
+    "website_brief/04_audio/pause_1p1s.wav",
+    "website_brief/05_probability_timeline.json",
+    "website_brief/06_figures/captions.md",
+    "website_brief/06_figures/tradeoff.png",
+    "website_brief/10_limitations_v2.md"
+  ],
+  "missing_files": [
+    {
+      "path": "website_brief/11_ws_contract.md",
+      "status": "not available",
+      "used_for": "telemetry / WebSocket frame contract",
+      "note": "The spec asked for it if present; it is not on freeze-for-website."
+    },
+    {
+      "path": "website_brief/12_frontend_reuse.md",
+      "status": "not available",
+      "used_for": "8 kHz WAV decoding helper",
+      "note": "The spec asked for its decoding function if present; it is not on freeze-for-website, so playback uses the native <audio> element (no decodeAudioData, no resampling)."
+    }
+  ],
+  "missing_scenarios": [
+    {
+      "scenario_id": "mucs_real_human",
+      "status": "not available",
+      "referenced_by": "README.md",
+      "note": "Named in the repository scenario table but absent from website_brief/03_scenarios.json and website_brief/04_audio/."
+    },
+    {
+      "scenario_id": "delhi_bazaar_noise",
+      "status": "not available",
+      "referenced_by": "README.md",
+      "note": "Named in the repository scenario table but absent from website_brief/03_scenarios.json and website_brief/04_audio/."
+    }
+  ],
+  "audio": [
+    {
+      "scenario_id": "pause_1p1s",
+      "filename": "pause_1p1s.wav",
+      "status": "available",
+      "duration_sec": 8.564
+    },
+    {
+      "scenario_id": "fast_caller",
+      "filename": "fast_caller.wav",
+      "status": "available",
+      "duration_sec": 6.398
+    },
+    {
+      "scenario_id": "horn_during_agent",
+      "filename": "horn_during_agent.wav",
+      "status": "available",
+      "duration_sec": 5.528
+    }
+  ],
+  "provenance_checks_passed": 27,
+  "restricted_excluded": [
+    ".env (credential file — never read)",
+    "provider cache directories — never read",
+    "model weight directories — never read",
+    "external dataset dumps — never read",
+    "unpublished config files — never read"
+  ]
+}

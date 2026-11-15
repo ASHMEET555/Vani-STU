@@ -1,0 +1,6 @@
+# Gemini sidecar for the VaniSTU site.
+# emergentintegrations ships on Emergent's package index.
+emergentintegrations
+fastapi
+uvicorn[standard]
+python-dotenv

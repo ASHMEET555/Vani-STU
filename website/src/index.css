@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+/* Theme 1 "Editorial Earth", exactly as specified: Alabaster Cream canvas, Soft
+   Oatmeal panels, Driftwood Charcoal ink, Muted Sage action colour, Mist Green
+   secondary, one Muted Clay for failures and nothing else. */
+@theme {
+  --color-canvas: #f7f5f0;
+  --color-panel: #efece6;
+  --color-elevated: #e8e4dc;
+  --color-agent: #e4e9e5;
+  --color-ink: #2b2a28;
+  --color-ink-muted: #5c5955;
+  --color-ink-faint: #7a766f;
+  --color-line: #ddd8ce;
+  --color-line-strong: #cec7b9;
+  --color-sage: #7f9183;
+  --color-sage-deep: #4d6353;
+  --color-sage-dark: #3d6647;
+  --color-mist: #d6ddd8;
+  --color-clay: #b88775;
+  --color-clay-deep: #944733;
+  --color-pass-surface: #ebf0ed;
+  --color-pass-ink: #1e3827;
+  --color-fail-surface: #f4ebe8;
+  --color-fail-ink: #4a2218;
+  --color-ai-surface: #edebf4;
+  --color-ai-ink: #2e2442;
+  --color-ai-muted: #554770;
+  --color-ai-accent: #6b5294;
+  --color-ai-line: #b8aed0;
+  --color-chart-speech: #4d7858;
+  --color-chart-nonspeech: #b88775;
+  --color-chart-pause: #c49a45;
+  --color-chart-end: #4a6e82;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reserve space for the two-phone frame so nothing shifts while fonts load. */
+.phone-frame {
+  contain: layout paint;
+}
+
+/* ---------------------------------------------------------------- motion ------
+   Every animation is targeted at transform/opacity only. Under reduced motion the
+   bars keep their static heights (set inline) and the playhead stays put. */
+@keyframes vani-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes vani-noise {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scaleX(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes vani-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes vani-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vani-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bar {
+  transform-origin: bottom center;
+  animation: vani-bar 900ms ease-in-out infinite;
+}
+
+.noise-burst {
+  transform-origin: center;
+  animation: vani-noise 620ms ease-in-out infinite;
+}
+
+.soft-pulse {
+  animation: vani-pulse 1.6s ease-in-out infinite;
+}
+
+.stream-cursor {
+  animation: vani-cursor 1s steps(1) infinite;
+}
+
+.rise {
+  animation: vani-rise 420ms ease-out both;
+}
+
+.still .bar,
+.still .noise-burst,
+.still .soft-pulse,
+.still .stream-cursor {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Focus ring: visible on the light palette, never removed. */
+:focus-visible {
+  outline: 2px solid var(--color-sage-deep);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
