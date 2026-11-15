@@ -13,7 +13,7 @@ import { clockFromSeconds, seconds } from '../lib/format'
  * branch, which is why native playback is used and reported as "not available".
  */
 
-const BEAT_ORDER = ['pause_1p1s', 'horn_during_agent', 'pause_1p1s'] as const
+const BEAT_ORDER = ['pause_1p1s', 'fast_caller', 'horn_during_agent'] as const
 
 interface PhoneDemoProps {
   scenarios: ScenarioMap
