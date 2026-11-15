@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+
+# Secrets — the Gemini key is supplied through the platform's secure card and is
+# never committed. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Python sidecar
+server/__pycache__/
+server/.venv/
