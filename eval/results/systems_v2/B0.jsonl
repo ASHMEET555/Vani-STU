@@ -1,0 +1,65 @@
+{"clip_id": "everyday_0004", "system": "B0", "events": [{"frame": 115, "time_ms": 2300.0, "action": "fire", "silence_ms": 500.0}, {"frame": 208, "time_ms": 4160.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 211}
+{"clip_id": "everyday_0014", "system": "B0", "events": [{"frame": 163, "time_ms": 3260.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 192}
+{"clip_id": "everyday_0017", "system": "B0", "events": [{"frame": 121, "time_ms": 2420.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 161}
+{"clip_id": "everyday_0040", "system": "B0", "events": [{"frame": 134, "time_ms": 2680.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 170}
+{"clip_id": "everyday_0061", "system": "B0", "events": [{"frame": 147, "time_ms": 2940.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 146}
+{"clip_id": "everyday_0080", "system": "B0", "events": [{"frame": 166, "time_ms": 3320.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 192}
+{"clip_id": "everyday_0110", "system": "B0", "events": [{"frame": 83, "time_ms": 1660.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 85}
+{"clip_id": "everyday_0133", "system": "B0", "events": [], "duration_frames": 134}
+{"clip_id": "everyday_0144", "system": "B0", "events": [], "duration_frames": 115}
+{"clip_id": "everyday_0172", "system": "B0", "events": [{"frame": 147, "time_ms": 2940.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 160}
+{"clip_id": "everyday_0173", "system": "B0", "events": [{"frame": 99, "time_ms": 1980.0, "action": "fire", "silence_ms": 500.0}, {"frame": 205, "time_ms": 4100.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 237}
+{"clip_id": "everyday_0187", "system": "B0", "events": [], "duration_frames": 134}
+{"clip_id": "everyday_0211", "system": "B0", "events": [{"frame": 156, "time_ms": 3120.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 178}
+{"clip_id": "everyday_0217", "system": "B0", "events": [{"frame": 140, "time_ms": 2800.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 176}
+{"clip_id": "everyday_0227", "system": "B0", "events": [{"frame": 124, "time_ms": 2480.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 196}
+{"clip_id": "everyday_0234", "system": "B0", "events": [{"frame": 80, "time_ms": 1600.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 117}
+{"clip_id": "everyday_0241", "system": "B0", "events": [{"frame": 108, "time_ms": 2160.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 122}
+{"clip_id": "everyday_0247", "system": "B0", "events": [{"frame": 99, "time_ms": 1980.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 112}
+{"clip_id": "everyday_0259", "system": "B0", "events": [{"frame": 105, "time_ms": 2100.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 120}
+{"clip_id": "everyday_0269", "system": "B0", "events": [{"frame": 160, "time_ms": 3200.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 198}
+{"clip_id": "everyday_0272", "system": "B0", "events": [{"frame": 89, "time_ms": 1780.0, "action": "fire", "silence_ms": 500.0}, {"frame": 206, "time_ms": 4120.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 226}
+{"clip_id": "everyday_0281", "system": "B0", "events": [{"frame": 144, "time_ms": 2880.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 153}
+{"clip_id": "everyday_0284", "system": "B0", "events": [{"frame": 150, "time_ms": 3000.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 160}
+{"clip_id": "everyday_0285", "system": "B0", "events": [{"frame": 140, "time_ms": 2800.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 163}
+{"clip_id": "everyday_0293", "system": "B0", "events": [{"frame": 112, "time_ms": 2240.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 116}
+{"clip_id": "everyday_0308", "system": "B0", "events": [{"frame": 163, "time_ms": 3260.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 202}
+{"clip_id": "everyday_0317", "system": "B0", "events": [{"frame": 89, "time_ms": 1780.0, "action": "fire", "silence_ms": 500.0}, {"frame": 176, "time_ms": 3520.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 179}
+{"clip_id": "everyday_0320", "system": "B0", "events": [{"frame": 153, "time_ms": 3060.0, "action": "fire", "silence_ms": 500.0}, {"frame": 248, "time_ms": 4960.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 256}
+{"clip_id": "everyday_0338", "system": "B0", "events": [{"frame": 115, "time_ms": 2300.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 140}
+{"clip_id": "everyday_0373", "system": "B0", "events": [{"frame": 128, "time_ms": 2560.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 127}
+{"clip_id": "everyday_0417", "system": "B0", "events": [{"frame": 121, "time_ms": 2420.0, "action": "fire", "silence_ms": 500.0}, {"frame": 194, "time_ms": 3880.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 212}
+{"clip_id": "everyday_0422", "system": "B0", "events": [{"frame": 134, "time_ms": 2680.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 133}
+{"clip_id": "everyday_0435", "system": "B0", "events": [{"frame": 86, "time_ms": 1720.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 108}
+{"clip_id": "everyday_0441", "system": "B0", "events": [], "duration_frames": 130}
+{"clip_id": "everyday_0447", "system": "B0", "events": [{"frame": 140, "time_ms": 2800.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 177}
+{"clip_id": "everyday_0463", "system": "B0", "events": [{"frame": 246, "time_ms": 4920.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 262}
+{"clip_id": "everyday_0464", "system": "B0", "events": [{"frame": 115, "time_ms": 2300.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 125}
+{"clip_id": "non_speech_0000", "system": "B0", "events": [{"frame": 24, "time_ms": 480.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 174}
+{"clip_id": "non_speech_0003", "system": "B0", "events": [{"frame": 24, "time_ms": 480.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 155}
+{"clip_id": "non_speech_0020", "system": "B0", "events": [{"frame": 24, "time_ms": 480.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 181}
+{"clip_id": "single_clause_0028", "system": "B0", "events": [{"frame": 176, "time_ms": 3520.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 183}
+{"clip_id": "single_clause_0040", "system": "B0", "events": [{"frame": 150, "time_ms": 3000.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 185}
+{"clip_id": "single_clause_0042", "system": "B0", "events": [{"frame": 204, "time_ms": 4080.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 236}
+{"clip_id": "single_clause_0054", "system": "B0", "events": [{"frame": 236, "time_ms": 4720.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 237}
+{"clip_id": "single_clause_0083", "system": "B0", "events": [{"frame": 144, "time_ms": 2880.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 151}
+{"clip_id": "single_clause_0084", "system": "B0", "events": [{"frame": 185, "time_ms": 3700.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 198}
+{"clip_id": "two_clause_0005", "system": "B0", "events": [{"frame": 108, "time_ms": 2160.0, "action": "fire", "silence_ms": 500.0}, {"frame": 336, "time_ms": 6720.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 369}
+{"clip_id": "two_clause_0016", "system": "B0", "events": [{"frame": 115, "time_ms": 2300.0, "action": "fire", "silence_ms": 500.0}, {"frame": 361, "time_ms": 7220.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 385}
+{"clip_id": "two_clause_0017", "system": "B0", "events": [{"frame": 208, "time_ms": 4160.0, "action": "fire", "silence_ms": 500.0}, {"frame": 392, "time_ms": 7840.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 392}
+{"clip_id": "two_clause_0033", "system": "B0", "events": [{"frame": 179, "time_ms": 3580.0, "action": "fire", "silence_ms": 500.0}, {"frame": 420, "time_ms": 8400.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 456}
+{"clip_id": "two_clause_0061", "system": "B0", "events": [{"frame": 188, "time_ms": 3760.0, "action": "fire", "silence_ms": 500.0}, {"frame": 410, "time_ms": 8200.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 443}
+{"clip_id": "two_clause_0098", "system": "B0", "events": [{"frame": 195, "time_ms": 3900.0, "action": "fire", "silence_ms": 500.0}, {"frame": 372, "time_ms": 7440.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 372}
+{"clip_id": "two_clause_0120", "system": "B0", "events": [{"frame": 182, "time_ms": 3640.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 351}
+{"clip_id": "two_clause_0133", "system": "B0", "events": [{"frame": 211, "time_ms": 4220.0, "action": "fire", "silence_ms": 500.0}, {"frame": 384, "time_ms": 7680.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 398}
+{"clip_id": "two_clause_0154", "system": "B0", "events": [{"frame": 217, "time_ms": 4340.0, "action": "fire", "silence_ms": 500.0}, {"frame": 423, "time_ms": 8460.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 422}
+{"clip_id": "two_clause_0176", "system": "B0", "events": [{"frame": 192, "time_ms": 3840.0, "action": "fire", "silence_ms": 500.0}, {"frame": 407, "time_ms": 8140.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 447}
+{"clip_id": "two_clause_0179", "system": "B0", "events": [{"frame": 214, "time_ms": 4280.0, "action": "fire", "silence_ms": 500.0}, {"frame": 441, "time_ms": 8820.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 467}
+{"clip_id": "two_clause_0191", "system": "B0", "events": [{"frame": 163, "time_ms": 3260.0, "action": "fire", "silence_ms": 500.0}, {"frame": 354, "time_ms": 7080.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 357}
+{"clip_id": "two_clause_0211", "system": "B0", "events": [{"frame": 182, "time_ms": 3640.0, "action": "fire", "silence_ms": 500.0}, {"frame": 358, "time_ms": 7160.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 389}
+{"clip_id": "two_clause_0221", "system": "B0", "events": [{"frame": 169, "time_ms": 3380.0, "action": "fire", "silence_ms": 500.0}, {"frame": 292, "time_ms": 5840.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 306}
+{"clip_id": "two_clause_0251", "system": "B0", "events": [{"frame": 208, "time_ms": 4160.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 393}
+{"clip_id": "two_clause_0265", "system": "B0", "events": [{"frame": 166, "time_ms": 3320.0, "action": "fire", "silence_ms": 500.0}, {"frame": 341, "time_ms": 6820.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 353}
+{"clip_id": "two_clause_0275", "system": "B0", "events": [{"frame": 169, "time_ms": 3380.0, "action": "fire", "silence_ms": 500.0}, {"frame": 380, "time_ms": 7600.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 403}
+{"clip_id": "two_clause_0293", "system": "B0", "events": [{"frame": 179, "time_ms": 3580.0, "action": "fire", "silence_ms": 500.0}, {"frame": 299, "time_ms": 5980.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 329}
+{"clip_id": "two_clause_0295", "system": "B0", "events": [{"frame": 195, "time_ms": 3900.0, "action": "fire", "silence_ms": 500.0}, {"frame": 391, "time_ms": 7820.0, "action": "fire", "silence_ms": 500.0}], "duration_frames": 417}

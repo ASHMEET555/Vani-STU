@@ -1,0 +1,48 @@
+{
+  "benchmark": "Phase 5 v2 System Comparison on Held-out Test Split",
+  "configuration": "configs/final_v2.yaml",
+  "systems": {
+    "B0": {
+      "system": "B0",
+      "total_pause_segments": 27,
+      "premature_cutoffs": 26,
+      "premature_cutoff_rate": 0.9629629629629629,
+      "total_turn_ends": 62,
+      "correct_turn_fires": 55,
+      "turn_recall": 0.8870967741935484,
+      "median_added_latency_ms": 480.0,
+      "p90_added_latency_ms": 480.0,
+      "false_barge_in_rate": "not measurable on current labels",
+      "true_barge_in_recall": "not measurable on current labels",
+      "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+    },
+    "B1": {
+      "system": "B1",
+      "total_pause_segments": 27,
+      "premature_cutoffs": 0,
+      "premature_cutoff_rate": 0.0,
+      "total_turn_ends": 62,
+      "correct_turn_fires": 0,
+      "turn_recall": 0.0,
+      "median_added_latency_ms": null,
+      "p90_added_latency_ms": null,
+      "false_barge_in_rate": "not measurable on current labels",
+      "true_barge_in_recall": "not measurable on current labels",
+      "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+    },
+    "VaniSTU": {
+      "system": "VaniSTU",
+      "total_pause_segments": 27,
+      "premature_cutoffs": 4,
+      "premature_cutoff_rate": 0.14814814814814814,
+      "total_turn_ends": 62,
+      "correct_turn_fires": 53,
+      "turn_recall": 0.8548387096774194,
+      "median_added_latency_ms": 0.0,
+      "p90_added_latency_ms": 80.0,
+      "false_barge_in_rate": "not measurable on current labels",
+      "true_barge_in_recall": "not measurable on current labels",
+      "notes": "Test split evaluates caller channel (classes 0-3); agent speech is not interleaved in test split."
+    }
+  }
+}
