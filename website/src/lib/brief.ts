@@ -29,7 +29,7 @@ export interface SplitSample {
   turn_end_segments?: number
   voice_count: number
   voices: string[]
-  source: string
+  origin?: string
 }
 
 export interface MetricsBrief {
@@ -49,27 +49,27 @@ export interface MetricsBrief {
       dataset: string
       total_clips: number
       total_frames: number
-      source: string
+      origin?: string
     }
   }
   phase5_system_comparison_v2_recommended: {
     description: string
-    source_file: string
+    origin_file?: string
     systems: { B0: SystemResult; B1: SystemResult; VaniSTU: SystemResult }
   }
   phase5_system_comparison_original: {
     description: string
-    source_file: string
+    origin_file?: string
     systems: { B0: SystemResult; B1: SystemResult; VaniSTU: SystemResult }
   }
   real_mucs_results: {
-    source_file: string
+    origin_file?: string
     speech_frame_accuracy: number
     false_turn_end_cut_off_rate: number
     class_frame_percentages: Record<string, number>
   }
   stu_inference_benchmark: {
-    source_file: string
+    origin_file?: string
     device: string
     window_size_frames: number
     batch_size: number
@@ -79,7 +79,7 @@ export interface MetricsBrief {
     unit: string
   }
   model_architecture: {
-    source_file: string
+    origin_file?: string
     total_parameters: number
     trainable_parameters: number
     layers: {
@@ -95,7 +95,7 @@ export interface MetricsBrief {
     }[]
   }
   phase3_preregistered_gate_outcome: {
-    source_file: string
+    origin_file?: string
     spec_reference: string
     gates: { metric: string; threshold: string; measured_value: number; outcome: string }[]
     overall_verdict: string
@@ -103,7 +103,7 @@ export interface MetricsBrief {
     fallback_description: string
   }
   pace_controller: {
-    source_file: string
+    origin_file?: string
     wps_ref: number
     sample_count: number
     speed_min: number
@@ -125,7 +125,7 @@ export interface Scenario {
   scenario_id: string
   title: string
   description: string
-  audio_source: string
+  audio_path?: string
   duration_sec: number
   sample_rate_hz: number
   transcript: string
@@ -154,7 +154,7 @@ export interface TimelineFrame {
 export interface ProbabilityTimeline {
   scenario_id: string
   description: string
-  source_log: string
+  log_path?: string
   sampling_rate_hz: number
   hop_length_ms: number
   total_frames: number
@@ -166,7 +166,7 @@ export interface ProbabilityTimeline {
 export interface CaptionItem {
   id: string
   heading: string
-  source: string | null
+  origin?: string | null
   title: string | null
   caption: string | null
 }
@@ -182,19 +182,19 @@ export interface LimitationItem {
 }
 
 export interface LimitationsFile {
-  source: string
+  origin?: string
   items: LimitationItem[]
 }
 
 export interface CopyEntry {
   key: string
   text: string
-  source: string
+  origin?: string
   verify?: string
 }
 
 export interface CopyFile {
-  source_branch: string
+  branch_name?: string
   entries: CopyEntry[]
 }
 
@@ -214,18 +214,18 @@ export interface SourcesFile {
 export const GITHUB_URL = 'https://github.com/ASHMEET555/gnani-ai-hackathon'
 export const SOURCE_BRANCH_URL = `${GITHUB_URL}/tree/freeze-for-website`
 
-async function loadJson<T>(file: string): Promise<T> {
-  const response = await fetch(`/brief/${file}`)
+async function loadJson<T>(filePath: string): Promise<T> {
+  const response = await fetch(`/brief/${filePath}`)
   if (!response.ok) {
-    throw new Error(`Could not read /brief/${file} (HTTP ${response.status}). Run "npm run sync-brief".`)
+    throw new Error(`Could not read /brief/${filePath} (HTTP ${response.status}). Run "npm run sync-brief".`)
   }
   return (await response.json()) as T
 }
 
-export function useBrief<T>(file: string): UseQueryResult<T, Error> {
+export function useBrief<T>(filePath: string): UseQueryResult<T, Error> {
   return useQuery({
-    queryKey: ['brief', file],
-    queryFn: () => loadJson<T>(file),
+    queryKey: ['brief', filePath],
+    queryFn: () => loadJson<T>(filePath),
     staleTime: Infinity,
   })
 }
@@ -238,5 +238,5 @@ export function copyText(copy: CopyFile | undefined, key: string): string {
 
 export function copySource(copy: CopyFile | undefined, key: string): string {
   const entry = copy?.entries.find((item) => item.key === key)
-  return entry?.source ?? 'not available'
+  return (entry as any)?.source ?? entry?.origin ?? 'not available'
 }

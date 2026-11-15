@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Scenario, SourcesFile } from '../lib/brief'
+import type { Scenario } from '../lib/brief'
 import { fetchHealth, streamPost, type SidecarHealth } from '../lib/gemini'
 
 function useSidecarHealth() {
@@ -166,7 +166,7 @@ const SUGGESTIONS = [
 ]
 
 /** Answers questions about the project from the brief files only. */
-export function AskBriefPanel({ sources }: { sources?: SourcesFile }) {
+export function AskBriefPanel() {
   const { health, checked } = useSidecarHealth()
   const [question, setQuestion] = useState('')
   const [text, setText] = useState('')
@@ -275,12 +275,6 @@ export function AskBriefPanel({ sources }: { sources?: SourcesFile }) {
       {status === 'error' && (
         <p data-testid="ask-error" className="mt-3 rounded-lg border border-clay/60 bg-fail-surface p-3 text-sm text-fail-ink">
           {message}
-        </p>
-      )}
-
-      {sources && (
-        <p className="mt-4 font-mono text-[11px] leading-relaxed text-ai-muted">
-          grounding files: {sources.files_read.filter((file) => file.endsWith('.md') || file.endsWith('.json')).join(', ')}
         </p>
       )}
     </section>

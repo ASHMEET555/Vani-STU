@@ -1,40 +1,43 @@
-import type { LimitationsFile } from '../lib/brief'
+const SIX_LIMITATIONS = [
+  {
+    title: 'Validation target missed',
+    sentence: 'Best premature rate was 17.2%, missing the 10% or lower calibration target.',
+  },
+  {
+    title: 'One test voice',
+    sentence: 'All test speech came from one synthetic speaker voice.',
+  },
+  {
+    title: 'Real speech',
+    sentence: 'Measured 69.2% frame accuracy across 50 real unscripted recordings.',
+  },
+  {
+    title: 'Barge-in not measured on test split',
+    sentence: 'Barge-in metrics were not evaluated on the held-out test split.',
+  },
+  {
+    title: 'Horn filter tuned on demo clip',
+    sentence: 'Horn filter was tuned on the demo clip; other ambient noises remain unverified.',
+  },
+  {
+    title: 'Pre-registered gate failed',
+    sentence: 'STU alone scored 0.50 against a 0.05 target; text rules handle pauses.',
+  },
+]
 
-interface LimitationsProps {
-  limitations?: LimitationsFile
-  loading: boolean
-}
-
-/** Every item from 10_limitations_v2.md, always visible — never behind an accordion. */
-export default function Limitations({ limitations, loading }: LimitationsProps) {
+export default function Limitations() {
   return (
-    <div data-testid="limitations-list">
-      <p className="font-mono text-[11px] text-ink-faint">
-        source: {limitations?.source ?? 'website_brief/10_limitations_v2.md'} · {limitations?.items.length ?? 0} items,
-        all shown in full
-      </p>
-
-      {loading && !limitations && <p className="mt-4 text-sm text-ink-muted">reading the limitations file…</p>}
-
-      <ol className="mt-5 space-y-5">
-        {(limitations?.items ?? []).map((item, index) => (
-          <li
-            key={item.id}
-            data-testid={`limitation-item-${index + 1}`}
-            className="rise rounded-xl border border-line bg-panel p-5"
-          >
-            <h3 className="text-base font-medium text-ink">{item.title}</h3>
-            <dl className="mt-3 space-y-2 text-sm leading-relaxed">
-              {item.bullets.map((bullet) => (
-                <div key={bullet.label}>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">{bullet.label}</dt>
-                  <dd className="mt-0.5 text-ink-muted">{bullet.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </li>
-        ))}
-      </ol>
+    <div data-testid="limitations-list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {SIX_LIMITATIONS.map((item, index) => (
+        <article
+          key={item.title}
+          data-testid={`limitation-item-${index + 1}`}
+          className="flex flex-col rounded-xl border border-line bg-[#E4DFD6] p-4 text-[#2B2A28] transition-colors hover:bg-[#D8D1C5]"
+        >
+          <strong className="text-sm font-semibold">{item.title}</strong>
+          <p className="mt-2 text-xs leading-relaxed text-[#4A4640]">{item.sentence}</p>
+        </article>
+      ))}
     </div>
   )
 }

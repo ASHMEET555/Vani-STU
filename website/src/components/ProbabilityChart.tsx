@@ -8,10 +8,10 @@ interface ProbabilityChartProps {
 }
 
 const COLORS = {
-  speech: '#3D6647',       // Muted Forest Green
-  nonspeech: '#B88775',    // Muted Clay / Red
-  pause: '#C08A3E',        // Warm Amber / Gold
-  end: '#4A6E82',          // Muted Slate Blue
+  speech: '#7F9183',    // sage
+  nonspeech: '#B88775', // clay
+  pause: '#C9A227',     // ochre
+  end: '#6B7A8A',       // slate
 }
 
 export default function ProbabilityChart({ timeline, currentTime, onScrub }: ProbabilityChartProps) {
@@ -119,20 +119,20 @@ export default function ProbabilityChart({ timeline, currentTime, onScrub }: Pro
 
   return (
     <div
-      className="rounded-2xl border border-line bg-panel p-5 sm:p-6"
+      className="rounded-2xl border border-line bg-[#E4DFD6] p-5 sm:p-6"
       data-testid="probability-chart"
     >
       <div className="mb-4">
-        <h3 className="text-base font-semibold text-ink">
+        <h3 className="text-base font-semibold text-[#2B2A28]">
           Four-class probabilities over time · {timeline.scenario_id}
         </h3>
-        <p className="mt-1 font-mono text-xs text-ink-faint">
+        <p className="mt-1 font-mono text-xs text-[#4A4640]">
           {timeline.total_frames} frames · {timeline.sampling_rate_hz} Hz · {timeline.hop_length_ms} ms hop
         </p>
       </div>
 
       {/* SVG Timeline Chart */}
-      <div className="relative overflow-hidden rounded-xl border border-line/60 bg-canvas p-2">
+      <div className="relative overflow-hidden rounded-xl border border-[#CDC6BA] bg-[#FBFAF7] p-2">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
@@ -156,7 +156,7 @@ export default function ProbabilityChart({ timeline, currentTime, onScrub }: Pro
                   y1={y}
                   x2={width - padding.right}
                   y2={y}
-                  stroke="#DDD8CE"
+                  stroke="#CDC6BA"
                   strokeWidth="1"
                   strokeDasharray={val === 0 || val === 1 ? undefined : '3 3'}
                 />
@@ -164,7 +164,7 @@ export default function ProbabilityChart({ timeline, currentTime, onScrub }: Pro
                   x={padding.left - 6}
                   y={y + 3}
                   textAnchor="end"
-                  className="fill-ink-faint font-mono text-[9px]"
+                  className="fill-[#4A4640] font-mono text-[9px]"
                 >
                   {val.toFixed(2)}
                 </text>
@@ -191,7 +191,7 @@ export default function ProbabilityChart({ timeline, currentTime, onScrub }: Pro
                   x={x}
                   y={height - padding.bottom + 15}
                   textAnchor="middle"
-                  className="fill-ink-faint font-mono text-[9px]"
+                  className="fill-[#4A4640] font-mono text-[9px]"
                 >
                   {t}s
                 </text>
@@ -222,43 +222,43 @@ export default function ProbabilityChart({ timeline, currentTime, onScrub }: Pro
       <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono">
         <div className="flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: COLORS.speech }} />
-          <span className="text-ink">P(SPEECH)</span>
+          <span className="text-[#2B2A28]">P(SPEECH)</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: COLORS.nonspeech }} />
-          <span className="text-ink">P(NON_SPEECH)</span>
+          <span className="text-[#2B2A28]">P(NON_SPEECH)</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: COLORS.pause }} />
-          <span className="text-ink">P(THINKING_PAUSE)</span>
+          <span className="text-[#2B2A28]">P(THINKING_PAUSE)</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: COLORS.end }} />
-          <span className="text-ink">P(END_OF_TURN)</span>
+          <span className="text-[#2B2A28]">P(END_OF_TURN)</span>
         </div>
       </div>
 
       {/* Realtime Playhead Metrics Box */}
       {activeFrame && (
         <div
-          className="mt-4 rounded-xl border border-line bg-canvas p-3 font-mono text-[11px] leading-relaxed text-ink-muted"
+          className="mt-4 rounded-xl border border-line bg-[#FBFAF7] p-3 font-mono text-[11px] leading-relaxed text-[#4A4640]"
           data-testid="probability-playhead-stats"
         >
-          <span className="text-ink">playhead {currentTime.toFixed(2)} s</span> · frame{' '}
+          <span className="text-[#2B2A28]">playhead {currentTime.toFixed(2)} s</span> · frame{' '}
           {activeFrame.frame_index}/{frames.length - 1} ·{' '}
-          <span className="text-[#3D6647] font-medium">P(SPEECH) {activeFrame.p_speech.toFixed(4)}</span> ·{' '}
+          <span className="text-[#7F9183] font-medium">P(SPEECH) {activeFrame.p_speech.toFixed(4)}</span> ·{' '}
           <span className="text-[#B88775] font-medium">P(NON_SPEECH) {activeFrame.p_nonspeech.toFixed(4)}</span> ·{' '}
-          <span className="text-[#C08A3E] font-medium">P(THINKING_PAUSE) {activeFrame.p_pause.toFixed(4)}</span> ·{' '}
-          <span className="text-[#4A6E82] font-semibold">P(END_OF_TURN) {activeFrame.p_end.toFixed(4)}</span> · state{' '}
-          <span className="text-ink font-semibold">{activeFrame.state || 'LISTENING'}</span> · action{' '}
-          <span className="text-ink font-semibold">{activeFrame.action || 'none'}</span>
+          <span className="text-[#C9A227] font-medium">P(THINKING_PAUSE) {activeFrame.p_pause.toFixed(4)}</span> ·{' '}
+          <span className="text-[#6B7A8A] font-semibold">P(END_OF_TURN) {activeFrame.p_end.toFixed(4)}</span> · state{' '}
+          <span className="text-[#2B2A28] font-semibold">{activeFrame.state || 'LISTENING'}</span> · action{' '}
+          <span className="text-[#2B2A28] font-semibold">{activeFrame.action || 'none'}</span>
         </div>
       )}
 
       {/* Descriptive Text Summary */}
       {summaryStats && (
-        <p className="mt-4 text-xs leading-relaxed text-ink-muted">
-          <strong className="text-ink">Text summary.</strong> {frames.length} frames sampled at{' '}
+        <p className="mt-4 text-xs leading-relaxed text-[#4A4640]">
+          <strong className="text-[#2B2A28]">Text summary.</strong> {frames.length} frames sampled at{' '}
           {timeline.sampling_rate_hz} Hz ({timeline.hop_length_ms} ms hop) over {duration.toFixed(2)} s of
           caller-channel audio. Mean probability per series: P(SPEECH) {summaryStats.meanSpeech}, P(NON_SPEECH){' '}
           {summaryStats.meanNonspeech}, P(THINKING_PAUSE) {summaryStats.meanPause}, P(END_OF_TURN){' '}

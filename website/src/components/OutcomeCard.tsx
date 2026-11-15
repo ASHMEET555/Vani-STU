@@ -79,9 +79,6 @@ export default function OutcomeCard({ system, scenario, metrics }: OutcomeCardPr
         <p className="mt-4 border-t border-sage/30 pt-3 font-mono text-[11px]">
           added latency on the test split: median {ms(metrics.phase5_system_comparison_v2_recommended.systems.VaniSTU.median_added_latency_ms)}
           {' · '}p90 {ms(metrics.phase5_system_comparison_v2_recommended.systems.VaniSTU.p90_added_latency_ms)}
-          <span className="block mt-1 opacity-80">
-            definition: latency beyond the labelled turn end · sample size {metrics.phase5_system_comparison_v2_recommended.systems.VaniSTU.total_turn_ends} turn ends · source {metrics.phase5_system_comparison_v2_recommended.source_file}
-          </span>
         </p>
       )}
     </article>

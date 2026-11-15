@@ -12,7 +12,7 @@ export default function Footer({ variant }: FooterProps) {
   const models = ['models.stt', 'models.tts', 'models.llm'].map((key) => ({
     key,
     text: copyText(copy, key),
-    source: copy?.entries.find((entry) => entry.key === key)?.source ?? 'not available',
+    origin: (copy?.entries.find((entry) => entry.key === key) as any)?.source ?? 'not available',
   }))
   const licences = ['credits.licence.code', 'credits.licence.esc50', 'credits.licence.bitext'].map((key) => ({
     key,
@@ -35,7 +35,7 @@ export default function Footer({ variant }: FooterProps) {
             {models.map((model) => (
               <li key={model.key}>
                 {model.text}
-                <span className="mt-0.5 block font-mono text-[10px] text-ink-faint">{model.source}</span>
+                <span className="mt-0.5 block font-mono text-[10px] text-ink-faint">{model.origin}</span>
               </li>
             ))}
           </ul>
