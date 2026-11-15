@@ -97,10 +97,9 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
   }, [beats, cumulative.offsets])
 
   useEffect(() => {
-    if (!reducedMotion) return
+    if (!reducedMotion || playing) return
     setClock(stillTime)
-    setPlaying(false)
-  }, [reducedMotion, stillTime])
+  }, [reducedMotion, playing, stillTime])
 
   // Silent looping storyboard: a requestAnimationFrame clock over the JSON durations.
   useEffect(() => {
@@ -143,17 +142,16 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
     }
   }, [playing, beatStart])
 
-  // Starting, pausing and moving between beats all drive the shared audio element.
+  // Play audio when advancing beats while playing
   useEffect(() => {
     const audio = audioRef.current
     if (!audio || !activeBeat) return
-    if (!playing) {
-      audio.pause()
-      return
+    if (playing) {
+      audio.currentTime = 0
+      audio.playbackRate = 1
+      void audio.play().catch(() => setPlaying(false))
     }
-    audio.playbackRate = 1
-    void audio.play().catch(() => setPlaying(false))
-  }, [playing, beatIndex, activeBeat])
+  }, [beatIndex])
 
   const handleEnded = () => {
     if (beatIndex + 1 < beats.length) {
@@ -168,17 +166,23 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
   }
 
   const toggle = () => {
-    if (reducedMotion) return
-    setPlaying((current) => {
-      const willPlay = !current
-      if (willPlay) {
-        const audio = audioRef.current
-        if (audio) {
-          audio.currentTime = timeInBeat
-        }
+    const audio = audioRef.current
+    if (!audio) return
+
+    if (playing) {
+      audio.pause()
+      setPlaying(false)
+    } else {
+      audio.playbackRate = 1
+      if (Math.abs(audio.currentTime - timeInBeat) > 0.3) {
+        audio.currentTime = timeInBeat
       }
-      return willPlay
-    })
+      void audio.play().catch((err) => {
+        console.error('Audio play failed:', err)
+        setPlaying(false)
+      })
+      setPlaying(true)
+    }
   }
 
   // Space toggles playback, as the brief requires. Ignored while typing.
@@ -317,10 +321,9 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
         <button
           type="button"
           onClick={toggle}
-          disabled={reducedMotion}
           data-testid="phone-demo-play-button"
-          aria-label={playing ? 'Pause the recorded scenario audio' : 'Play the recorded scenario audio'}
-          className="rounded-full bg-sage px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-sage-deep disabled:cursor-not-allowed disabled:opacity-60"
+          aria-label={playing ? 'Pause recorded replay audio' : 'Play recorded replay audio'}
+          className="rounded-full bg-sage px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-sage-deep"
         >
           {playing ? 'Pause replay' : 'Play replay'}
         </button>
@@ -334,10 +337,9 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
         )}
       </div>
 
-      {reducedMotion && (
+      {reducedMotion && !playing && (
         <p className="mt-2 text-xs text-ink-muted" data-testid="phone-demo-reduced-motion">
-          Reduced-motion is on, so the storyboard is shown as a still frame at the baseline's early commit point and
-          playback is off.
+          Reduced-motion is on: storyboard looping is paused. Press Play to listen to recorded audio.
         </p>
       )}
 
