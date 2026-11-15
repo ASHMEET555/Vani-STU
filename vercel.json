@@ -1,0 +1,16 @@
+{
+  "framework": "vite",
+  "installCommand": "cd website && npm install",
+  "buildCommand": "cd website && npm run build",
+  "outputDirectory": "website/dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/website/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/website/dist/$1"
+    }
+  ]
+}
