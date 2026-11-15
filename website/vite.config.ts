@@ -8,10 +8,10 @@ import path from 'node:path'
 function getGeminiApiKey(): string {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY
   const candidates = [
-    path.resolve(__dirname, 'server', '.env'),
-    path.resolve(__dirname, '.env'),
-    path.resolve(__dirname, '..', '.env'),
-    path.resolve(__dirname, '..', 'backend', '.env'),
+    path.resolve(import.meta.dirname, 'server', '.env'),
+    path.resolve(import.meta.dirname, '.env'),
+    path.resolve(import.meta.dirname, '..', '.env'),
+    path.resolve(import.meta.dirname, '..', 'backend', '.env'),
   ]
   for (const file of candidates) {
     if (fs.existsSync(file)) {
@@ -40,12 +40,12 @@ const GROUNDING_FILES = [
 ]
 
 function buildContext(): string {
-  const briefDir = path.resolve(__dirname, '..', 'website_brief')
+  const briefDir = path.resolve(import.meta.dirname, '..', 'website_brief')
   const chunks: string[] = []
   for (const name of GROUNDING_FILES) {
     const p = path.join(briefDir, name)
     if (!fs.existsSync(p)) {
-      chunks.append?.(`[${name}: not available]`) ?? chunks.push(`[${name}: not available]`)
+      chunks.push(`[${name}: not available]`)
       continue
     }
     const text = fs.readFileSync(p, 'utf8')
@@ -64,7 +64,7 @@ function geminiDevMiddleware() {
         if (url === '/api/health' && req.method === 'GET') {
           const key = getGeminiApiKey()
           const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
-          const briefDir = path.resolve(__dirname, '..', 'website_brief')
+          const briefDir = path.resolve(import.meta.dirname, '..', 'website_brief')
           const groundingFiles = GROUNDING_FILES.filter((f) => fs.existsSync(path.join(briefDir, f)))
           res.setHeader('Content-Type', 'application/json')
           res.end(
