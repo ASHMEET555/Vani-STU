@@ -174,8 +174,9 @@ export default function PhoneDemo({ scenarios, metrics }: PhoneDemoProps) {
       setPlaying(false)
     } else {
       audio.playbackRate = 1
-      if (Math.abs(audio.currentTime - timeInBeat) > 0.3) {
-        audio.currentTime = timeInBeat
+      if (audio.currentTime >= scenario.duration_sec - 0.5 || audio.ended) {
+        audio.currentTime = 0
+        setClock(beatStart)
       }
       void audio.play().catch((err) => {
         console.error('Audio play failed:', err)
